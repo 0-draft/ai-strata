@@ -777,6 +777,8 @@
   title_ja: OpenAI が ChatGPT に canvas を導入
   summary_en: A side-by-side editing surface for writing and code, rolled out in beta to Plus and Team users.
   summary_ja: 文章とコードを横並びで編集する画面。Plus と Team ユーザーにベータ提供した。
+  context_en: Canvas opens on its own when ChatGPT judges it useful, and users can highlight a section for targeted edits or run shortcuts such as changing reading level or reviewing code. Anthropic's Artifacts had put generated content in a side panel in June.
+  context_ja: canvas は ChatGPT が役立つと判断すると自動で開き、範囲を選んで部分的に直させたり、読みやすさの調整やコードレビューなどのショートカットを使ったりできる。生成物をサイドパネルに出す仕組みは、6 月に Anthropic が Artifacts で始めていた。
   source: https://openai.com/index/introducing-canvas/
   evidence: We're introducing canvas, a new interface for working with ChatGPT on writing and coding projects that go beyond simple chat.
   tags:
