@@ -853,7 +853,7 @@
   subject: anthropic-honeytokens
   title_en: Anthropic describes honeytokens that halt agents which read planted data
   title_ja: Anthropic が、エージェントが罠データを読むと実行を止める honeytoken を解説
-  summary_en: Anthropic combines honeytokens with inference hooks so a model request is refused once an agent reads a planted string. In its Siren sandbox-escape tests, Anthropic says this would have stopped about 93% of escapes.
+  summary_en: Anthropic combines honeytokens with inference hooks so a model request is refused once an agent reads a planted string. Replaying recorded Siren sandbox-escape sessions, Anthropic estimates this would have stopped about 93% of escapes.
   summary_ja: Anthropic は honeytoken と推論フックを組み合わせ、エージェントが仕掛けた文字列を読むと応答を打ち切る。Siren の評価記録に当てはめると、脱出の約 93% を止められたはずだと同社は試算する。
   source: https://www.anthropic.com/research/honeytokens
   evidence: The honeytokens in our evaluation would have stopped about 93% of all escapes
