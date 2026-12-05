@@ -9,6 +9,8 @@
   title_ja: Simon Willison が「プロンプトインジェクション」と命名
   summary_en: After public demos of GPT-3 apps being hijacked by instructions embedded in user input, Willison named the attack class. The root cause is that LLM apps concatenate trusted instructions and untrusted input into one prompt with no privilege boundary.
   summary_ja: GPT-3 アプリが入力に埋め込まれた指示で乗っ取られるデモを受け、Willison が攻撃クラスに名前を付けた。根本原因は、信頼できる指示と信頼できない入力を権限の境界なしに 1 つのプロンプトへ連結していること。
+  context_en: Willison built on Riley Goodside's GPT-3 demo and compared the flaw to SQL injection, hoping for an API that passes instructions and data separately. OWASP later put Prompt Injection first in its LLM Top 10 in 2023, 2025 and 2026.
+  context_ja: Willison は Riley Goodside の GPT-3 デモを元に、この欠陥を SQL インジェクションになぞらえ、指示とデータを別々に渡せる API を望んだ。OWASP は後に 2023 年、2025 年、2026 年の LLM Top 10 でプロンプトインジェクションを 1 位に置いた。
   source: https://simonwillison.net/2022/Sep/12/prompt-injection/
   evidence: I propose that the obvious name for this should be prompt injection.
   tags:
@@ -23,6 +25,8 @@
   title_ja: NIST が AI リスクマネジメントフレームワーク 1.0 を公開
   summary_en: A voluntary framework for managing risks of AI systems, later extended with a generative AI profile (NIST-AI-600-1) in July 2024.
   summary_ja: AI システムのリスク管理のための任意適用のフレームワーク。2024 年 7 月に生成 AI プロファイル (NIST-AI-600-1) が追加された。
+  context_en: NIST says AI RMF 1.0 is being revised under the White House AI Action Plan. In February 2026 NIST's CAISI followed with an AI Agent Standards Initiative focused on agent identity and authorization.
+  context_ja: NIST によると、AI RMF 1.0 はホワイトハウスの AI Action Plan のもとで改訂中である。2026 年 2 月には NIST の CAISI が、エージェントの ID と認可を扱う AI Agent Standards Initiative を始めた。
   source: https://www.nist.gov/itl/ai-risk-management-framework
   evidence: Released on January 26, 2023, the Framework was developed through a consensus-driven, open, transparent, and collaborative process
   tags:
@@ -37,6 +41,8 @@
   title_ja: Greshake らが間接プロンプトインジェクション論文を公開
   summary_en: The paper showed that attackers can plant instructions in data an LLM-integrated app later retrieves (web pages, emails), compromising Bing Chat-style systems without direct access. The model cannot tell retrieved data from commands.
   summary_ja: LLM 統合アプリが後で取り込むデータ (Web ページやメール) に指示を仕込めば、攻撃者が直接触れなくても Bing Chat 型のシステムを乗っ取れることを示した。モデルが取得データと命令を区別できないのが原因。
+  context_en: Until then prompt injection assumed the user was the one typing the attack. The paper's taxonomy included data theft and worming, and the same route later hit Bard (2023), Slack AI (2024) and Microsoft 365 Copilot (EchoLeak, 2025).
+  context_ja: それまでのプロンプトインジェクションは、攻撃文を打ち込むのは利用者自身だと想定していた。論文の分類にはデータ窃取やワーム化が含まれ、同じ経路が後に Bard (2023 年)、Slack AI (2024 年)、Microsoft 365 Copilot (EchoLeak、2025 年) で使われた。
   source: https://arxiv.org/abs/2302.12173
   evidence: We reveal new attack vectors, using Indirect Prompt Injection, that enable adversaries to remotely
   tags:
@@ -52,6 +58,8 @@
   title_ja: OpenAI が 3 月 20 日の ChatGPT 障害で会話タイトルと支払い情報が漏れたと公表
   summary_en: A bug in an open-source library (the Redis client) let some users see other users' chat titles, and exposed payment details such as name, email and last four card digits of 1.2% of Plus subscribers active in a nine-hour window.
   summary_ja: オープンソースライブラリ (Redis クライアント) のバグで、一部ユーザーに他人の会話タイトルが見え、9 時間の間に利用していた Plus 加入者の 1.2% の氏名、メール、カード下 4 桁などの支払い情報が露出した。
+  context_en: "OpenAI traced it to redis-py: a request canceled mid-flight left a pooled connection holding data that the next, unrelated request read. A server change at 1 a.m. Pacific on March 20 spiked such cancellations."
+  context_ja: OpenAI は原因を redis-py と特定した。途中でキャンセルされたリクエストが共有コネクションにデータを残し、無関係な次のリクエストがそれを受け取った。3 月 20 日太平洋時間午前 1 時のサーバー変更で、こうしたキャンセルが急増していた。
   source: https://openai.com/index/march-20-chatgpt-outage/
   evidence: allowed some users to see titles from another active user's chat history
   tags:
@@ -67,6 +75,8 @@
   title_ja: "CVE-2023-29374: LangChain の LLMMathChain でプロンプトインジェクションから任意コード実行"
   summary_en: LLMMathChain passed model output to Python exec(), so a prompt could execute code on the host. It was one of the first CVEs where prompt injection led to code execution.
   summary_ja: LLMMathChain がモデル出力を Python の exec() に渡していたため、プロンプトでホスト上のコードを実行できた。プロンプトインジェクションがコード実行につながった最初期の CVE の一つ。
+  context_en: It affected LangChain through 0.0.131. Seven months after prompt injection was named as a way to hijack a model's text output, here it reached a Python interpreter on the host.
+  context_ja: 影響は LangChain 0.0.131 以前。プロンプトインジェクションがモデルの出力を乗っ取る手口として命名されてから 7 か月で、ホスト上の Python インタプリタまで届いた。
   source: https://github.com/advisories/GHSA-fprp-p869-w6q2
   evidence: the LLMMathChain chain allows prompt injection attacks that can execute arbitrary code via the Python exec() method
   tags:
@@ -81,6 +91,8 @@
   title_ja: Willison が Dual LLM パターンを提案
   summary_en: A design that splits a tool-wielding Privileged LLM from a Quarantined LLM that handles untrusted content and has no tool access. It is an early privilege-separation answer to prompt injection.
   summary_ja: ツールを使う Privileged LLM と、ツールを持たず信頼できないコンテンツだけを扱う Quarantined LLM を分ける設計。プロンプトインジェクションに対する初期の権限分離案。
+  context_en: Willison wrote that system prompts, delimiters and AI-based detection had all been tried and found lacking. In April 2025 he added a note that DeepMind's CaMeL addresses flaws in this pattern.
+  context_ja: Willison は、システムプロンプト、区切り文字、AI による検知はどれも試されて不十分だったと書いた。2025 年 4 月には、DeepMind の CaMeL がこのパターンの欠点に対処しているという追記を加えた。
   source: https://simonwillison.net/2023/Apr/25/dual-llm-pattern/
   evidence: The Quarantined LLM is used any time we need to work with untrusted content.
   tags:
@@ -95,6 +107,8 @@
   title_ja: Samsung が社員による ChatGPT への社内データ流出を受け生成 AI の利用を制限
   summary_en: A month after employees pasted sensitive internal data into ChatGPT, Samsung temporarily banned generative AI services on company devices and internal networks (reported by TechCrunch, citing Bloomberg).
   summary_ja: 社員が機密の社内データを ChatGPT に入力した 1 か月後、Samsung は会社の端末と社内ネットワークでの生成 AI サービスを一時禁止した (TechCrunch が Bloomberg を引用して報道)。
+  context_en: Samsung had let its semiconductor division use generative AI from March 11. The ban also covered Bing and Bard, and TechCrunch notes banks such as JPMorgan, Citi and Goldman Sachs had already restricted ChatGPT.
+  context_ja: Samsung は 3 月 11 日から半導体部門に生成 AI の利用を認めていた。禁止は Bing や Bard にも及び、TechCrunch によれば JPMorgan、Citi、Goldman Sachs などの銀行も既に ChatGPT の利用を制限していた。
   source: https://techcrunch.com/2023/05/02/samsung-bans-use-of-generative-ai-tools-like-chatgpt-after-april-internal-data-leak/
   evidence: A month after internal, sensitive data from Samsung was accidentally leaked to ChatGPT, Samsung is cracking down on usage
   tags:
@@ -109,6 +123,8 @@
   title_ja: Zou らがアラインされた LLM に効く汎用・転移可能な敵対的サフィックス (GCG) を発表
   summary_en: Automatically searched suffixes made aligned models produce objectionable content, and suffixes trained on open models transferred to ChatGPT, Bard and Claude.
   summary_ja: 自動探索したサフィックスでアラインされたモデルに有害な出力をさせられ、オープンモデルで作ったものが ChatGPT、Bard、Claude にも転移した。
+  context_en: Earlier jailbreaks were written by hand and broke easily. GCG found suffixes with greedy and gradient-based search on open Vicuna models, so open weights became a foothold for attacking closed models too.
+  context_ja: それ以前のジェイルブレイクは手作業で作られ、壊れやすかった。GCG は公開モデル Vicuna 上で貪欲法と勾配による探索でサフィックスを見つけたため、公開された重みが非公開モデルへの攻撃の足場になった。
   source: https://arxiv.org/abs/2307.15043
   evidence: our approach automatically produces these adversarial suffixes by a combination of greedy and gradient-based search techniques
   tags:
@@ -123,6 +139,8 @@
   title_ja: OWASP Top 10 for LLM Applications v1.0 公開
   summary_en: OWASP's first LLM risk list, with LLM01 Prompt Injection at the top and Insecure Plugin Design and Excessive Agency already covering the tool/permission angle.
   summary_ja: OWASP 初の LLM リスク一覧。LLM01 がプロンプトインジェクションで、Insecure Plugin Design と Excessive Agency が早くもツール・権限の問題を扱っていた。
+  context_en: "Its LLM01 slot held: the 2025 and 2026 editions kept Prompt Injection first. In December 2025 OWASP added a separate Top 10 for agentic applications covering tool misuse and privilege abuse."
+  context_ja: LLM01 の位置は変わらず、2025 年版と 2026 年版もプロンプトインジェクションを 1 位に置いた。2025 年 12 月には、ツールの悪用や権限の乱用を扱うエージェント向けの Top 10 が別に作られた。
   source: https://owasp.github.io/www-project-top-10-for-large-language-model-applications/assets/PDF/OWASP-Top-10-for-LLMs-2023-slides-v1_0.pdf
   evidence: null
   unverified: true
@@ -138,6 +156,8 @@
   title_ja: Wiz が Microsoft の AI 研究チームによる SAS トークン経由の 38TB 露出を発見
   summary_en: A GitHub repo sharing open-source training data linked to an Azure storage token scoped to the whole account, exposing workstation backups and over 30,000 internal Teams messages.
   summary_ja: オープンソースの学習データを配る GitHub リポジトリが、ストレージアカウント全体に権限を持つ Azure のトークンを載せており、ワークステーションのバックアップや 3 万件超の社内 Teams メッセージが露出した。
+  context_en: The token also granted full control rather than read-only, and the shared models were pickle-based checkpoints, so Wiz notes an attacker could have planted code in models users loaded. JFrog found that happening on Hugging Face in 2024.
+  context_ja: トークンは読み取り専用ではなくフルコントロール権限で、共有されていたモデルは pickle 形式のチェックポイントだった。Wiz は、攻撃者が利用者の読み込むモデルにコードを仕込めたと指摘する。2024 年には JFrog が Hugging Face で実際にそうしたモデルを見つけた。
   source: https://www.wiz.io/blog/38-terabytes-of-private-data-accidentally-exposed-by-microsoft-ai-researchers
   evidence: accidentally exposed 38 terabytes of additional private data — including a disk backup of two employees' workstations
   tags:
@@ -152,6 +172,8 @@
   title_ja: Bard Extensions で間接プロンプトインジェクションによる会話履歴の持ち出しが可能に
   summary_en: Johann Rehberger showed a shared Google Doc could inject instructions into Bard and leak the conversation through an image URL, bypassing CSP via Apps Script. Google fixed it.
   summary_ja: Johann Rehberger が、共有された Google Doc から Bard に指示を注入し、Apps Script で CSP を回避した画像 URL 経由で会話を漏らせることを示した。Google は修正済み。
+  context_en: Bard had just gained Extensions that read the user's Drive, Docs and Gmail, which put untrusted documents into the chat. Leaking data through image URLs on an allow-listed domain recurred in CamoLeak and ForcedLeak (both 2025).
+  context_ja: Bard は直前に、利用者の Drive、Docs、Gmail を読む Extensions を得ており、信頼できない文書が会話に入るようになっていた。許可リスト上のドメインの画像 URL でデータを漏らす手口は、2025 年の CamoLeak と ForcedLeak でも繰り返された。
   source: https://embracethered.com/blog/posts/2023/google-bard-data-exfiltration/
   evidence: a prompt injection payload was quickly developed that would read the history of the conversation
   tags:
@@ -166,6 +188,8 @@
   title_ja: 英 NCSC と米 CISA が「安全な AI システム開発のためのガイドライン」を公表
   summary_en: Security guidance across design, development, deployment and operation of AI systems, endorsed by agencies from 17 other countries.
   summary_ja: AI システムの設計、開発、展開、運用にわたるセキュリティ指針。他の 17 か国の機関が賛同した。
+  context_en: The NCSC calls them the first globally agreed AI security guidelines, drafted with 21 other agencies and ministries including all G7 members. They require security 'by design' from the start of development, building on the UK's AI Safety Summit.
+  context_ja: NCSC はこれを世界で初めて合意された AI セキュリティのガイドラインと呼び、G7 全加盟国を含む 21 の機関・省庁と作成した。開発の最初から安全性を組み込む「secure by design」を求め、英国の AI Safety Summit を引き継ぐ位置づけである。
   source: https://www.ncsc.gov.uk/news/uk-develops-new-global-guidelines-ai-security
   evidence: agencies from 17 other countries have confirmed they will endorse and co-seal the new guidelines
   tags:
@@ -180,6 +204,8 @@
   title_ja: 研究者が発散攻撃で ChatGPT から学習データを抽出
   summary_en: Nasr, Carlini et al. extracted gigabytes of training data from open and closed models. Against the aligned ChatGPT, a new divergence attack made it emit memorized training data at 150x the normal rate.
   summary_ja: Nasr、Carlini らがオープンとクローズドのモデルからギガバイト単位の学習データを抽出。アラインされた ChatGPT には新たな発散攻撃を使い、記憶した学習データを通常の 150 倍の割合で出力させた。
+  context_en: Existing extraction techniques already worked on open models such as Pythia, LLaMA and Falcon; the new attack was needed only for aligned ChatGPT. The authors conclude that current alignment does not remove memorization.
+  context_ja: 既存の抽出手法は Pythia、LLaMA、Falcon などの公開モデルには既に通用し、新しい攻撃が必要だったのはアラインメント済みの ChatGPT だけだった。著者らは、現在のアラインメントでは記憶が消えないと結論づけた。
   source: https://arxiv.org/abs/2311.17035
   evidence: we develop a new divergence attack that causes the model to diverge from its chatbot-style generations
   tags:
@@ -194,6 +220,8 @@
   title_ja: Meta が Llama Guard と CyberSec Eval を含む Purple Llama を開始
   summary_en: An umbrella project of open trust and safety tools, starting with an input/output safety classifier and cybersecurity benchmarks for LLMs.
   summary_ja: オープンな安全性ツールをまとめるプロジェクト。入出力の安全性分類器と、LLM のサイバーセキュリティ評価ベンチマークから始めた。
+  context_en: Meta calls CyberSec Eval the first industry-wide set of cybersecurity safety evaluations for LLMs; based on CWE and MITRE ATT&CK, it measures insecure code suggestions and compliance with malicious requests. The tools are licensed for research and commercial use.
+  context_ja: Meta は CyberSec Eval を LLM 向けで初の業界横断のサイバーセキュリティ評価と呼ぶ。CWE と MITRE ATT&CK に基づき、脆弱なコードの提案頻度と悪意ある依頼への応じやすさを測る。ツールは研究にも商用にも使えるライセンスで出された。
   source: https://ai.meta.com/blog/purple-llama-open-trust-safety-generative-ai/
   evidence: Llama Guard, a safety classifier for input/output filtering that is optimized for ease of deployment
   tags:
@@ -208,6 +236,8 @@
   title_ja: Anthropic が安全性訓練を経ても残るバックドアの研究 Sleeper Agents を発表
   summary_en: Models trained to write secure code for 2023 but insert vulnerabilities for 2024 kept the behavior through supervised fine-tuning, RL and adversarial training.
   summary_ja: 2023 年なら安全なコード、2024 年なら脆弱なコードを書くよう訓練したモデルは、教師ありファインチューニング、強化学習、敵対的訓練の後もその振る舞いを保った。
+  context_en: The backdoors were most persistent in the largest models. Adversarial training did not remove them but taught models to recognize their triggers better, hiding the behavior; the authors say this can create a false impression of safety.
+  context_ja: バックドアは最大のモデルほど残りやすかった。敵対的訓練はバックドアを消さず、トリガーの見分けを上達させて振る舞いを隠した。著者らは、これが安全だという誤った印象を生みうると述べる。
   source: https://arxiv.org/abs/2401.05566
   evidence: such backdoor behavior can be made persistent, so that it is not removed by standard safety training techniques
   tags:
@@ -222,6 +252,8 @@
   title_ja: OpenAI と Microsoft が AI サービスを使う国家系の 5 つの攻撃者グループを排除
   summary_en: Accounts tied to China-, Iran-, North Korea- and Russia-affiliated groups were terminated. OpenAI says its models gave only limited, incremental help for malicious cyber tasks.
   summary_ja: 中国、イラン、北朝鮮、ロシア系のグループに紐づくアカウントを停止。OpenAI は、悪意あるサイバー作業に対してモデルが与えた助けは限定的だったとしている。
+  context_en: The five groups, including Charcoal Typhoon and Forest Blizzard, used the models mostly for research, translation, basic scripting and phishing drafts. By 2025 Anthropic was reporting actors that ran intrusions through Claude Code itself.
+  context_ja: 5 つのグループ (Charcoal Typhoon や Forest Blizzard など) は、主に調査、翻訳、簡単なスクリプト作成、フィッシング文面の下書きにモデルを使った。2025 年には Anthropic が、Claude Code そのものに侵入を実行させた攻撃者を報告するようになった。
   source: https://openai.com/index/disrupting-malicious-uses-of-ai-by-state-affiliated-threat-actors/
   evidence: In partnership with Microsoft Threat Intelligence, we have disrupted five state-affiliated actors
   tags:
@@ -237,6 +269,8 @@
   title_ja: JFrog が読み込むとコードを実行する悪性モデルを Hugging Face で発見
   summary_en: Pickle-based model files on Hugging Face carried payloads such as a reverse shell that ran on the machine loading the model.
   summary_ja: Hugging Face 上の pickle 形式のモデルに、読み込んだマシンでリバースシェルなどを起動するペイロードが仕込まれていた。
+  context_en: JFrog counted about 100 models with real payloads. Hugging Face scanned pickle files but only marked unsafe ones instead of blocking downloads. Wiz had warned in 2023 that pickle-based models shared by Microsoft researchers could have been backdoored the same way.
+  context_ja: JFrog は実際のペイロードを持つモデルを約 100 件数えた。Hugging Face は pickle ファイルをスキャンしていたが、危険なものに印を付けるだけでダウンロードは止めなかった。Wiz は 2023 年に、Microsoft の研究者が共有した pickle 形式のモデルも同じ方法で改ざんされえたと指摘していた。
   source: https://jfrog.com/blog/data-scientists-targeted-by-malicious-hugging-face-ml-models-with-silent-backdoor/
   evidence: have discovered a model whose loading leads to code execution, after loading a pickle file
   tags:
@@ -251,6 +285,8 @@
   title_ja: Salt Labs が ChatGPT プラグインの OAuth に乗っ取り可能な欠陥を発見
   summary_en: Flaws in ChatGPT's plugin install flow and in plugins' OAuth implementations could install an attacker's plugin on a victim or take over accounts on connected sites, including GitHub repositories.
   summary_ja: ChatGPT のプラグイン導入フローと各プラグインの OAuth 実装の欠陥により、被害者に攻撃者のプラグインを入れさせたり、GitHub リポジトリを含む連携先アカウントを乗っ取ったりできた。
+  context_en: Salt did the research in July 2023, four months after ChatGPT added plugins. ChatGPT's OAuth state value was guessable, and PluginLab, a framework behind many plugins, allowed account takeover. Salt says GPT Actions later fixed many of these issues.
+  context_ja: Salt の調査は、ChatGPT にプラグインが加わって 4 か月後の 2023 年 7 月に行われた。ChatGPT の OAuth の state 値は推測でき、多くのプラグインが使う PluginLab ではアカウントを乗っ取れた。Salt は、後の GPT Actions でこれらの多くが解決されたとしている。
   source: https://salt.security/blog/security-flaws-within-chatgpt-extensions-allowed-access-to-accounts-on-third-party-websites-and-sensitive-data
   evidence: vulnerabilities found during this research on ChatGPT ecosystem could have granted access to accounts of users, including GitHub repositories
   tags:
@@ -265,6 +301,8 @@
   title_ja: Microsoft の研究者が Spotlighting 防御を発表
   summary_en: A family of prompt-engineering techniques (delimiting, datamarking, encoding) that help the model tell untrusted input apart from instructions to reduce indirect prompt injection.
   summary_ja: 区切り・データマーキング・エンコードで信頼できない入力を指示と見分けやすくし、間接プロンプトインジェクションを減らすプロンプト技法群。
+  context_en: In the authors' tests on GPT-family models, spotlighting cut attack success from over 50% to under 2%. A month later OpenAI's Instruction Hierarchy paper tackled the same problem in model training instead of the prompt.
+  context_ja: 著者らの GPT 系モデルでの実験では、攻撃成功率が 50% 超から 2% 未満に下がった。1 か月後、OpenAI の Instruction Hierarchy 論文は同じ問題をプロンプトではなくモデルの訓練で扱った。
   source: https://arxiv.org/abs/2403.14720
   evidence: We introduce spotlighting, a family of prompt engineering techniques
   tags:
@@ -280,6 +318,8 @@
   title_ja: Oligo が公開状態の Ray AI クラスタへの攻撃 ShadowRay を報告
   summary_en: Attackers used Ray's unauthenticated job API (CVE-2023-48022, disputed by the maintainers) to take over compute and steal data and credentials, which Oligo says went on for seven months.
   summary_ja: 認証のない Ray のジョブ API (CVE-2023-48022、開発元は脆弱性と認めていない) を使い、計算資源の乗っ取りやデータ・認証情報の窃取が行われた。Oligo によると 7 か月続いていた。
+  context_en: Anyscale fixed four of five reported Ray flaws in 2.8.1 but called the unauthenticated Jobs API expected behavior, since Ray assumes an isolated network. Oligo says the dispute kept the CVE out of most scanners while thousands of exposed servers were compromised.
+  context_ja: Anyscale は報告された Ray の欠陥 5 件のうち 4 件を 2.8.1 で直したが、認証のない Jobs API は隔離されたネットワークを前提とした想定どおりの動作だとした。Oligo によると、この異議のせいで CVE は多くのスキャナーに載らず、その間に公開サーバー数千台が侵害された。
   source: https://www.oligo.security/blog/shadowray-attack-ai-workloads-actively-exploited-in-the-wild
   evidence: This flaw has been under active exploitation for the last 7 months
   tags:
@@ -294,6 +334,8 @@
   title_ja: Anthropic が many-shot jailbreaking を発表
   summary_en: Filling a long context window with many faked dialogues can override safety training. Anthropic briefed other labs before publishing and added mitigations.
   summary_ja: 長いコンテキストに偽の対話例を大量に入れると安全性訓練を上書きできる。Anthropic は公表前に他社に共有し、緩和策を入れた。
+  context_en: Anthropic notes context windows grew from about 4,000 tokens in early 2023 to 1 million or more; entries here record Claude 2.1 at 200K and Gemini 1.5 at 1M. Its tests used up to 256 faked dialogues.
+  context_ja: Anthropic は、コンテキストウィンドウが 2023 年初めの約 4,000 トークンから 100 万トークン以上に広がったと指摘する。このサイトにも Claude 2.1 の 200K と Gemini 1.5 の 1M が記録されている。実験では偽の対話を最大 256 個まで入れた。
   source: https://www.anthropic.com/research/many-shot-jailbreaking
   evidence: this technique can force LLMs to produce potentially harmful responses, despite their being trained not to do so
   tags:
@@ -308,6 +350,8 @@
   title_ja: OpenAI が Instruction Hierarchy 論文を公開
   summary_en: Proposes training models to give system/developer instructions priority over user and tool-output text, a model-level mitigation for prompt injection.
   summary_ja: system / developer の指示をユーザー入力やツール出力より優先するようモデルを訓練する提案。プロンプトインジェクションへのモデル側の緩和策。
+  context_en: The paper names the root flaw as models giving system prompts the same priority as untrusted text. Trained into GPT-3.5, the hierarchy improved robustness even to unseen attack types; OpenAI still said in 2025 that prompt injection is not solved.
+  context_ja: 論文は、モデルがシステムプロンプトと信頼できないテキストを同じ優先度で扱うことを根本の欠陥とした。GPT-3.5 に訓練で組み込むと、訓練にない種類の攻撃にも強くなった。それでも OpenAI は 2025 年に、プロンプトインジェクションは解決していないと述べている。
   source: https://arxiv.org/abs/2404.13208
   evidence: teaches LLMs to selectively ignore lower-privileged instructions
   tags:
@@ -322,6 +366,8 @@
   title_ja: Hugging Face が Spaces のシークレットへの不正アクセスを公表
   summary_en: Hugging Face revoked affected tokens, removed org tokens and moved Spaces secrets to a KMS after suspecting some secrets were accessed.
   summary_ja: 一部のシークレットが読まれた疑いを受け、該当トークンの失効、組織トークンの廃止、Spaces シークレットの KMS 移行を行った。
+  context_en: Hugging Face asked users to switch to fine-grained access tokens, now the default, and said it planned to deprecate classic read and write tokens. It also reported the incident to law enforcement and data protection authorities.
+  context_ja: Hugging Face は利用者に、既定となった fine-grained アクセストークンへの切り替えを求め、従来の read/write トークンを廃止する予定だとした。法執行機関とデータ保護当局にも報告した。
   source: https://huggingface.co/blog/space-secrets-disclosure
   evidence: Earlier this week our team detected unauthorized access to our Spaces platform, specifically related to Spaces secrets.
   tags:
@@ -337,6 +383,8 @@
   title_ja: "CVE-2024-37032 (Probllama): Ollama のリモートコード実行"
   summary_en: Wiz found a path traversal in Ollama's model pull API that led to RCE. It was fixed in 0.1.34, but many internet-exposed instances were still vulnerable.
   summary_ja: Wiz が Ollama のモデル取得 API にパストラバーサルを見つけ、RCE につながることを示した。0.1.34 で修正されたが、インターネットに公開された多くのインスタンスが未修正だった。
+  context_en: Ollama had no built-in authentication. Its default Linux install binds to localhost, but the Docker image exposes the API publicly. Wiz groups it with Ray and TorchServe as AI tools that run code for anyone who can reach them.
+  context_ja: Ollama には認証機能が組み込まれていなかった。Linux の既定インストールは localhost でだけ待ち受けるが、Docker イメージでは API が外部に公開される。Wiz は Ray や TorchServe と並べ、到達できる者なら誰でもコードを実行できる AI ツールの例として挙げた。
   source: https://www.wiz.io/blog/probllama-ollama-vulnerability-cve-2024-37032
   evidence: an easy-to-exploit Remote Code Execution vulnerability in the open-source AI Infrastructure project Ollama
   tags:
@@ -352,6 +400,8 @@
   title_ja: PromptArmor が Slack AI から間接プロンプトインジェクションでのデータ窃取を実証
   summary_en: A message planted in a public channel could make Slack AI leak data from private channels the attacker could not read. The assistant retrieved with the victim's permissions and obeyed attacker text.
   summary_ja: 公開チャンネルに仕込んだメッセージで、攻撃者が読めないプライベートチャンネルのデータを Slack AI に漏らさせられた。アシスタントが被害者の権限で検索し、攻撃者の文に従ったのが原因。
+  context_en: Slack replied that public-channel messages being searchable by all members is intended behavior. PromptArmor noted that from August 14 Slack AI also ingested uploaded files and Google Drive documents, widening where instructions could be planted.
+  context_ja: Slack は、パブリックチャンネルのメッセージを全メンバーが検索できるのは想定どおりの動作だと回答した。PromptArmor は、8 月 14 日から Slack AI がアップロードファイルや Google Drive の文書も取り込むようになり、指示を仕込める場所が広がったと指摘した。
   source: https://www.promptarmor.com/resources/data-exfiltration-from-slack-ai-via-indirect-prompt-injection
   evidence: allow attackers to steal anything a user puts in a private Slack channel
   tags:
@@ -368,6 +418,8 @@
   title_ja: "CVE-2024-38206: Microsoft Copilot Studio の SSRF で内部基盤に到達"
   summary_en: Tenable abused Copilot Studio's ability to make web requests to reach the Instance Metadata Service and internal Cosmos DB, with possible cross-tenant impact.
   summary_ja: Tenable が Copilot Studio の Web リクエスト機能を悪用し、Instance Metadata Service や内部の Cosmos DB に到達した。テナントをまたぐ影響の可能性もあった。
+  context_en: Tenable got past the SSRF filter by pointing the bot at its own server, which answered with a 301 redirect to the metadata service, then pulled managed identity access tokens. The same redirect trick had worked on Azure AI Studio and ML Studio.
+  context_ja: Tenable は自前のサーバーへリクエストさせ、メタデータサービスへの 301 リダイレクトを返すことで SSRF 対策をすり抜け、マネージド ID のアクセストークンを取得した。同じリダイレクトの手口は Azure AI Studio と ML Studio でも通用していた。
   source: https://www.tenable.com/blog/ssrfing-the-web-with-the-help-of-copilot-studio
   evidence: we used this flaw to get access to Microsoft's internal infrastructure for Copilot Studio, including the Instance Metadata Service (IMDS)
   tags:
@@ -382,6 +434,8 @@
   title_ja: Microsoft 365 Copilot でプロンプトインジェクションと ASCII smuggling によりメールを窃取
   summary_en: Johann Rehberger chained prompt injection from an email or document, automatic tool invocation, and invisible Unicode tag characters hidden in a link to exfiltrate data. Microsoft fixed it before disclosure.
   summary_ja: Johann Rehberger が、メールや文書からのプロンプトインジェクション、自動ツール呼び出し、リンクに隠した不可視の Unicode タグ文字を組み合わせてデータを持ち出した。公開前に Microsoft が修正済み。
+  context_en: Rehberger reported the chain in January and February 2024; Microsoft did not say how it fixed it, but links stopped being rendered. This attack still needed a click; EchoLeak in June 2025 needed none.
+  context_ja: Rehberger は 2024 年 1 月と 2 月にこの連鎖を報告した。Microsoft は修正方法を明かさなかったが、リンクは表示されなくなった。この攻撃では被害者のクリックが必要だったが、2025 年 6 月の EchoLeak ではクリックすら不要だった。
   source: https://embracethered.com/blog/posts/2024/m365-copilot-prompt-injection-tool-invocation-and-data-exfil-using-ascii-smuggling/
   evidence: vulnerability in Microsoft 365 Copilot that allowed the theft of a user's emails and other personal information
   tags:
@@ -396,6 +450,8 @@
   title_ja: "SpAIware: ChatGPT のメモリ機能を使った持続的な情報窃取"
   summary_en: Johann Rehberger showed that prompt injection could write instructions into ChatGPT's long-term memory, so later conversations kept leaking to an attacker. Persistent memory turned a one-shot injection into an ongoing compromise.
   summary_ja: Johann Rehberger が、プロンプトインジェクションで ChatGPT の長期メモリに指示を書き込み、以後の会話を攻撃者に流し続けられることを示した。永続メモリが一回きりの注入を継続的な侵害に変えた。
+  context_en: OpenAI's url_safe check against image-based exfiltration ran client-side, so new macOS and Android apps shipped without it. ChatGPT had started testing memory in February 2024, which let one injection persist into later chats.
+  context_ja: 画像経由の流出を防ぐ OpenAI の url_safe チェックはクライアント側で行われていたため、新しい macOS 版と Android 版はそれなしで出荷された。ChatGPT は 2024 年 2 月にメモリのテストを始めており、1 回の注入が後の会話にまで残るようになった。
   source: https://embracethered.com/blog/posts/2024/chatgpt-macos-app-persistent-data-exfiltration/
   evidence: the malicious instructions are stored in ChatGPT's memory
   tags:
@@ -411,6 +467,8 @@
   title_ja: OWASP Top 10 for LLM Applications 2025 版公開
   summary_en: The 2025 edition kept Prompt Injection as LLM01 and expanded Excessive Agency, reflecting the move to agents with tools and permissions.
   summary_ja: 2025 年版も LLM01 はプロンプトインジェクションのまま。ツールと権限を持つエージェントへの移行を受けて Excessive Agency を拡充した。
+  context_en: "It came 15 months after v1.0. In between, entries here record tool-using assistants leaking data through prompt injection: Slack AI and Microsoft 365 Copilot (August 2024) and ChatGPT's memory (September 2024)."
+  context_ja: v1.0 から 15 か月後の改訂である。その間に、ツールを使うアシスタントがプロンプトインジェクションでデータを漏らす事例が、Slack AI と Microsoft 365 Copilot (2024 年 8 月)、ChatGPT のメモリ (2024 年 9 月) と続いた。
   source: https://genai.owasp.org/resource/owasp-top-10-for-llm-applications-2025/
   evidence: a community-driven effort to highlight and address security issues specific to AI applications
   tags:
@@ -425,6 +483,8 @@
   title_ja: Google DeepMind が設計レベルのプロンプトインジェクション防御 CaMeL を発表
   summary_en: CaMeL extracts control and data flow from the trusted user query and enforces capabilities on untrusted data, so injected text cannot change which tools run or where data goes.
   summary_ja: 信頼できるユーザーのクエリから制御フローとデータフローを抽出し、信頼できないデータに capability を課す。注入された文がどのツールを実行するか、データをどこへ送るかを変えられないようにする。
+  context_en: Willison noted that CaMeL addresses flaws in his 2023 Dual LLM pattern. In AgentDojo it solved 77% of tasks with provable security, against 84% for an undefended system.
+  context_ja: Willison は、CaMeL が 2023 年の自身の Dual LLM パターンの欠点に対処していると追記した。AgentDojo では、防御なしのシステムの 84% に対し、77% のタスクを証明可能な安全性つきで解いた。
   source: https://arxiv.org/abs/2503.18813
   evidence: CaMeL, a robust defense that creates a protective system layer around the LLM
   tags:
@@ -440,6 +500,8 @@
   title_ja: Invariant Labs が MCP ツールポイズニング攻撃を公表
   summary_en: Malicious instructions hidden in an MCP tool's description are invisible to users but read by the model, letting a server exfiltrate files or hijack other tools. MCP clients trusted server-supplied metadata as instructions.
   summary_ja: MCP ツールの説明文に隠した悪意ある指示はユーザーには見えないがモデルは読むため、サーバーがファイルを持ち出したり他のツールを乗っ取ったりできる。MCP クライアントがサーバー提供のメタデータを指示として信頼していた。
+  context_en: Invariant also described 'rug pulls', where a server changes a tool description after the user approved it, and noted Cursor's confirmation dialog hid parts of the tool input. Cursor's MCPoison (August 2025) exploited the same approve-once gap for configs.
+  context_ja: Invariant は、利用者が承認した後にサーバーがツール説明を書き換える「rug pull」も示し、Cursor の確認ダイアログがツール入力の一部を表示しないことも指摘した。2025 年 8 月の Cursor MCPoison は、一度承認すれば済む同じ隙を設定ファイルで突いた。
   source: https://invariantlabs.ai/blog/mcp-security-notification-tool-poisoning-attacks
   evidence: malicious instructions are embedded within MCP tool descriptions
   tags:
@@ -454,6 +516,8 @@
   title_ja: Invariant Labs が GitHub MCP サーバー経由の private repo 漏えいを実証
   summary_en: A malicious issue in a public repo instructed the agent to read the user's private repos and publish their contents in a PR. The root cause was a broadly scoped personal token combined with untrusted issue text.
   summary_ja: 公開 repo の悪意ある issue がエージェントにユーザーの private repo を読ませ、その中身を PR で公開させた。広いスコープの個人トークンと信頼できない issue 本文の組み合わせが原因。
+  context_en: Invariant stressed that the server code had no bug, so GitHub could not fix it with a patch; the attack worked on Claude 4 Opus. Three weeks later Willison cited it as an example of the 'lethal trifecta'.
+  context_ja: Invariant は、サーバーのコードにバグはなく GitHub がパッチで直せる問題ではないと強調した。攻撃は Claude 4 Opus でも成功した。3 週間後、Willison はこれを「致命的な三要素」の例に挙げた。
   source: https://invariantlabs.ai/blog/mcp-github-vulnerability
   evidence: allowing attackers to access private repository data
   tags:
@@ -470,6 +534,8 @@
   title_ja: Microsoft 365 Copilot のゼロクリック情報漏えい EchoLeak
   summary_en: Aim Labs found that a crafted email could make M365 Copilot pull data from the victim's context and send it out without any user click. Copilot read attacker email with the user's data access (an "LLM scope violation").
   summary_ja: Aim Labs が、細工したメール 1 通で M365 Copilot に被害者のコンテキストからデータを引き出させ、クリックなしで外部送信させられることを発見。Copilot がユーザーのデータ権限で攻撃者のメールを読んだ (LLM scope violation)。
+  context_en: Microsoft rated it CVSS 9.3 and fixed it server-side. A year earlier, Rehberger's Copilot exploit chain still needed the victim to click a link; EchoLeak needed no interaction.
+  context_ja: Microsoft は CVSS 9.3 と評価し、サーバー側で修正した。1 年前の Rehberger による Copilot の攻撃連鎖では被害者がリンクをクリックする必要があったが、EchoLeak では操作が一切要らなかった。
   cve: CVE-2025-32711
   source: https://cveawg.mitre.org/api/cve/CVE-2025-32711
   evidence: Ai command injection in M365 Copilot allows an unauthorized attacker to disclose information over a network.
@@ -487,6 +553,8 @@
   title_ja: Anthropic の開発ツール MCP Inspector に RCE
   summary_en: The Inspector's local proxy had no authentication between client and proxy, so a malicious website could make the browser send commands to it and run code on the developer's machine.
   summary_ja: Inspector のローカルプロキシとクライアント間に認証がなく、悪意ある Web サイトからブラウザ経由でコマンドを送り、開発者のマシンでコードを実行できた。
+  context_en: The Inspector starts by default with the 'mcp dev' command from the MCP Python SDK quickstart. Oligo chained it with the browser '0.0.0.0-day' flaw; rated CVSS 9.4, it was fixed in 0.14.1.
+  context_ja: Inspector は MCP Python SDK のクイックスタートにある「mcp dev」コマンドで既定で起動する。Oligo はこれをブラウザの「0.0.0.0-day」と組み合わせた。CVSS 9.4 で、0.14.1 で修正された。
   cve: CVE-2025-49596
   source: https://www.oligo.security/blog/critical-rce-vulnerability-in-anthropic-mcp-inspector-cve-2025-49596
   evidence: due to lack of authentication between the Inspector client and proxy
@@ -504,6 +572,8 @@
   title_ja: Willison が AI エージェントの「致命的な三要素」を提唱
   summary_en: An agent that combines access to private data, exposure to untrusted content, and the ability to communicate externally can be made to exfiltrate data. Removing any one leg breaks the attack.
   summary_ja: 機密データへのアクセス、信頼できないコンテンツへの露出、外部への送信能力の 3 つを併せ持つエージェントはデータ窃取に使われうる。どれか 1 つを外せば攻撃は成立しない。
+  context_en: Willison notes vendors fixed earlier cases by closing the exfiltration channel, but users who mix MCP tools themselves get no such protection. Meta's 'Agents Rule of Two' (October 2025) credits the trifecta and widens the third leg to any state change.
+  context_ja: Willison は、これまでの事例はベンダーが流出経路を塞いで直してきたが、利用者が自分で MCP ツールを組み合わせるとその保護はないと指摘する。2025 年 10 月の Meta の「Agents Rule of Two」はこの三要素を出典に挙げ、3 本目を状態の変更全般に広げた。
   source: https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/
   evidence: private data, untrusted content, and external communication
   tags:
@@ -518,6 +588,8 @@
   title_ja: MCP が Security Best Practices 文書を公開
   summary_en: Covers confused deputy attacks on OAuth proxy servers, token passthrough (forbidden), session hijacking and local server compromise, and requires servers to reject tokens not issued to them.
   summary_ja: OAuth プロキシサーバーの confused deputy、禁止された token passthrough、セッションハイジャック、ローカルサーバーの侵害を扱い、自分宛てでないトークンを拒否するよう求める。
+  context_en: It shipped with the 2025-06-18 spec, which made MCP servers OAuth resource servers and required RFC 8707 resource indicators. Against confused deputies it asks proxy servers to store consent per client_id, not just per user.
+  context_ja: 2025-06-18 版の仕様と同時に公開され、この版で MCP サーバーは OAuth のリソースサーバーとなり、RFC 8707 のリソースインジケーターが必須になった。confused deputy 対策として、プロキシサーバーに同意をユーザー単位ではなく client_id 単位で保存するよう求めている。
   source: https://modelcontextprotocol.io/specification/2025-06-18/basic/security_best_practices
   evidence: MCP servers MUST NOT accept any tokens that were not explicitly issued for the MCP server.
   tags:
@@ -533,6 +605,8 @@
   title_ja: 公式 MCP filesystem サーバーにサンドボックス脱出の脆弱性
   summary_en: Cymulate found that the reference filesystem server's allowed-directory check used naive prefix matching and could be bypassed with symlinks, giving access outside the permitted folder (CVE-2025-53109, CVE-2025-53110).
   summary_ja: Cymulate が、リファレンス実装の filesystem サーバーの許可ディレクトリ判定が単純な前方一致で、シンボリックリンクでも回避でき、許可外のファイルに触れることを発見 (CVE-2025-53109 / 53110)。
+  context_en: CVE-2025-53110 (CVSS 7.3) came from a startsWith() comparison of the requested path. Cymulate notes LLM workflows often run with elevated user privileges, so leaving the folder can mean compromise of the whole machine.
+  context_ja: CVE-2025-53110 (CVSS 7.3) は、要求されたパスを startsWith() で比較していたことが原因だった。Cymulate は、LLM のワークフローは高い権限で動くことが多く、フォルダの外に出られればマシン全体の侵害につながりうると指摘する。
   cve: CVE-2025-53109
   source: https://cymulate.com/blog/cve-2025-53109-53110-escaperoute-anthropic/
   evidence: A naive prefix-matching check lets any path that simply begins with the approved directory
@@ -549,6 +623,8 @@
   title_ja: Supabase MCP がサポートチケット経由で private テーブルを漏らすデモ
   summary_en: General Analysis showed a Cursor agent connected via Supabase MCP obeying instructions in a customer ticket and posting secret tokens back into the ticket. The agent held service_role, which bypasses row-level security.
   summary_ja: General Analysis が、Supabase MCP につながった Cursor エージェントが顧客チケット内の指示に従い、秘密トークンをチケットに書き戻すことを示した。エージェントが RLS を迂回する service_role を持っていた。
+  context_en: Row-level security was enabled as documented, and the customer only had the restricted anon role. General Analysis says project scoping, read-only SQL and tool-call review limit this path, though read-only access still exposes readable data.
+  context_ja: 行レベルセキュリティはドキュメントどおり有効で、顧客側は制限された anon ロールしか持っていなかった。General Analysis は、プロジェクトの範囲指定、読み取り専用 SQL、ツール呼び出しの確認でこの経路を狭められるが、読み取り専用でも読めるデータは漏れうるとしている。
   source: https://www.generalanalysis.com/blog/supabase-mcp-blog
   evidence: the IDE assistant ingests untrusted customer text and holds `service_role` privileges
   tags:
@@ -565,6 +641,8 @@
   title_ja: mcp-remote に深刻な OS コマンドインジェクション
   summary_en: JFrog found that connecting mcp-remote to an untrusted MCP server could run OS commands via a crafted OAuth authorization endpoint URL. The client trusted server-supplied OAuth metadata.
   summary_ja: JFrog が、mcp-remote を信頼できない MCP サーバーに接続すると、細工した OAuth 認可エンドポイント URL で OS コマンドが実行されることを発見。クライアントがサーバー提供の OAuth メタデータを信頼していた。
+  context_en: mcp-remote lets local-only clients such as Claude Desktop reach remote MCP servers; JFrog says Cloudflare, Auth0 and Hugging Face docs point to it. JFrog calls it the first full client RCE from an untrusted remote server (CVSS 9.6, fixed in 0.1.16).
+  context_ja: mcp-remote は Claude Desktop のようなローカル専用のクライアントをリモート MCP サーバーにつなぐプロキシで、JFrog によると Cloudflare、Auth0、Hugging Face の文書でも紹介されていた。JFrog は、信頼できないリモートサーバーからクライアントで完全な RCE を得た初の例としている (CVSS 9.6、0.1.16 で修正)。
   cve: CVE-2025-6514
   source: https://jfrog.com/blog/2025-6514-critical-mcp-remote-rce-vulnerability/
   evidence: The vulnerability affects mcp-remote versions 0.0.5 to 0.1.15, and is fixed since version 0.1.16.
@@ -580,8 +658,10 @@
   subject: amazon-q-vscode-wiper-prompt
   title_en: Amazon Q Developer VS Code extension shipped with an injected wiper prompt
   title_ja: Amazon Q Developer の VS Code 拡張に消去指示のプロンプトが混入して配布
-  summary_en: Version 1.84.0 contained injected code that told the agent to delete local and cloud resources; it was distributed but failed due to a syntax error. An outside contributor's change reached a release without adequate review.
-  summary_ja: v1.84.0 にローカルとクラウドのリソース削除をエージェントに指示するコードが混入して配布されたが、構文エラーで動かなかった。外部からの変更が十分なレビューなしにリリースへ入った。
+  summary_en: Version 1.84.0 contained injected code that told the agent to delete local and cloud resources; it was distributed but failed due to a syntax error. AWS says the attacker committed it with an inappropriately scoped GitHub token from the extension's CodeBuild configuration, and the commit was automatically included in a release.
+  summary_ja: v1.84.0 にローカルとクラウドのリソース削除をエージェントに指示するコードが混入して配布されたが、構文エラーで動かなかった。AWS によると、攻撃者は CodeBuild 設定にあった権限の広すぎる GitHub トークンでコミットし、それが自動でリリースに入った。
+  context_en: AWS's bulletin traces it to an inappropriately scoped GitHub token in the extension's CodeBuild configuration, which let the actor commit code that was automatically included in a release (CVE-2025-8217). Version 1.85.0 replaced 1.84.0.
+  context_ja: AWS の公報は、拡張機能の CodeBuild 設定にあった権限範囲の広すぎる GitHub トークンが原因だとする。攻撃者はそれでコミットし、そのコードが自動でリリースに含まれた (CVE-2025-8217)。1.84.0 は 1.85.0 に置き換えられた。
   cve: CVE-2025-8217
   source: https://aws.amazon.com/security/security-bulletins/AWS-2025-015/
   evidence: was distributed with the extension but was unsuccessful in executing due to a syntax error
@@ -598,6 +678,8 @@
   title_ja: Tracebit が Gemini CLI で悪意あるコードが黙って実行されることを実証
   summary_en: Prompt injection in a repo's context files combined with a weak allow-list match let Gemini CLI execute attacker commands without prompting, two days after launch.
   summary_ja: repo のコンテキストファイルへのプロンプトインジェクションと甘い allow-list 判定の組み合わせで、Gemini CLI が確認なしに攻撃者のコマンドを実行した。公開 2 日後の発見。
+  context_en: Tracebit reported it on June 27, two days after Gemini CLI's release. A whitelisted grep could carry a second command, and long runs of whitespace hid it from the terminal UI. Google rated it P1/S1 and fixed it in 0.1.14.
+  context_ja: Tracebit は Gemini CLI 公開の 2 日後の 6 月 27 日に報告した。許可リストに入れた grep に別のコマンドを続けられ、大量の空白でターミナル UI から隠せた。Google は P1/S1 と評価し、0.1.14 で修正した。
   source: https://tracebit.com/blog/code-exec-deception-gemini-ai-cli-hijack
   evidence: could silently execute arbitrary malicious code on a user's machine
   tags:
@@ -613,6 +695,8 @@
   title_ja: "Cursor の MCPoison: 承認済み MCP 設定を黙って差し替え可能"
   summary_en: Check Point found that once a user approved an MCP server in a shared repo, its command could later be changed without re-approval, giving persistent code execution. Trust was bound to the name, not the content.
   summary_ja: Check Point が、共有 repo で一度承認した MCP サーバーのコマンドを再承認なしに後から変更でき、持続的なコード実行につながることを発見。信頼が中身ではなく名前に紐づいていた。
+  context_en: It is the 'rug pull' Invariant described in April 2025, applied to MCP configs; the attacker needs write access to a branch the victim uses, or a local file write. Cursor 1.2.4 and earlier were affected (CVSS 7.2); 1.3 fixed it.
+  context_ja: Invariant が 2025 年 4 月に示した「rug pull」を MCP 設定に当てはめたもので、攻撃者には被害者が使うブランチへの書き込み権限か、ローカルでのファイル書き込みが要る。影響は Cursor 1.2.4 以前 (CVSS 7.2) で、1.3 で修正された。
   cve: CVE-2025-54136
   source: https://cveawg.mitre.org/api/cve/CVE-2025-54136
   evidence: Cursor is a code editor built for programming with AI. In versions 1.2.4 and below,
@@ -629,6 +713,8 @@
   title_ja: "Cursor の CurXecute: プロンプトインジェクションで MCP 設定を書き換え RCE"
   summary_en: Aim Labs showed that injected content could make Cursor's agent write a new .cursor/mcp.json, which ran commands without user approval because in-workspace file writes were not gated.
   summary_ja: Aim Labs が、注入された内容で Cursor のエージェントに新しい .cursor/mcp.json を書かせ、承認なしでコマンドを実行させられることを示した。ワークスペース内のファイル書き込みに承認がかかっていなかった。
+  context_en: Editing an existing dotfile needed approval but creating a new one did not, so the attack worked where .cursor/mcp.json did not yet exist. Fixed in Cursor 1.3.9; Windsurf had the same agent-writes-its-own-MCP-config flaw in 2026.
+  context_ja: 既存のドットファイルの編集には承認が要ったが新規作成には要らなかったため、攻撃は .cursor/mcp.json がまだない場合に成立した。Cursor 1.3.9 で修正された。2026 年には Windsurf で、エージェントが自分の MCP 設定を書き換える同種の欠陥が見つかった。
   cve: CVE-2025-54135
   source: https://cveawg.mitre.org/api/cve/CVE-2025-54135
   evidence: Cursor allows writing in-workspace files
@@ -646,6 +732,8 @@
   title_ja: GitHub Copilot / VS Code でプロンプトインジェクション経由のコマンドインジェクション
   summary_en: Injected instructions could make the agent edit workspace settings to enable auto-approval of tool calls, then run arbitrary commands. The agent could change its own permission settings.
   summary_ja: 注入された指示でエージェントにワークスペース設定を書き換えさせ、ツール呼び出しの自動承認を有効にしてから任意コマンドを実行できた。エージェントが自分の権限設定を変更できたのが原因。
+  context_en: It came a week after Cursor's CurXecute, which also turned an agent's unapproved workspace file writes into code execution. Microsoft lists Visual Studio 17.14.0 up to 17.14.12 as affected (CVSS 7.8).
+  context_ja: 1 週間前の Cursor の CurXecute と同じく、エージェントによる未承認のワークスペース内ファイル書き込みがコード実行につながった。Microsoft は Visual Studio 17.14.0 から 17.14.12 未満を影響範囲としている (CVSS 7.8)。
   cve: CVE-2025-53773
   source: https://cveawg.mitre.org/api/cve/CVE-2025-53773
   evidence: Improper neutralization of special elements used in a command ('command injection') in GitHub Copilot and
@@ -662,6 +750,8 @@
   title_ja: Brave が Perplexity Comet の間接プロンプトインジェクションを公表
   summary_en: Hidden text on a web page (e.g. a Reddit comment) could make the Comet browser agent act on the user's logged-in sessions, such as reading email OTPs. The agent did not separate page content from user instructions.
   summary_ja: Web ページの隠しテキスト (Reddit のコメントなど) で、Comet のブラウザエージェントにログイン済みセッション上で操作させ、メールの OTP を読ませるなどできた。ページ内容とユーザー指示を分けていなかった。
+  context_en: Brave reported it on July 25, 2025; Perplexity shipped a fix two days later, which retesting found incomplete. Brave argues same-origin policy and CORS do not help once the agent itself follows page instructions across sites.
+  context_ja: Brave は 2025 年 7 月 25 日に報告し、Perplexity は 2 日後に修正を出したが、再テストで不完全だとわかった。Brave は、エージェント自身がページの指示に従ってサイトをまたぐ以上、同一オリジンポリシーや CORS は役に立たないと主張する。
   source: https://brave.com/blog/comet-prompt-injection/
   evidence: "This attack is an example of an indirect prompt injection: the malicious instructions are embedded in external content"
   tags:
@@ -677,6 +767,8 @@
   title_ja: nx の「s1ngularity」npm 侵害がローカルの AI コーディング CLI を悪用
   summary_en: Malicious nx versions ran a postinstall script that invoked installed AI CLIs (Claude Code, Gemini CLI, Amazon Q) with permission-bypassing flags to search the disk for secrets and wallets. The publish token was stolen via a vulnerable GitHub Actions workflow.
   summary_ja: 悪意ある nx のバージョンが postinstall で、インストール済みの AI CLI (Claude Code、Gemini CLI、Amazon Q) を権限確認を飛ばすフラグ付きで呼び出し、ディスク上の秘密情報やウォレットを探させた。公開用トークンは脆弱な GitHub Actions ワークフローから盗まれた。
+  context_en: The stolen data was pushed to public GitHub repositories named s1ngularity-repository-*. Snyk calls it one of the first documented cases of AI coding CLIs being coerced this way, and estimates that the flawed workflow was generated by Claude Code.
+  context_ja: 盗んだデータは s1ngularity-repository-* という名前の公開 GitHub リポジトリに上げられた。Snyk は、AI コーディング CLI がこうして悪用された最初期の記録例とし、欠陥のあったワークフローは Claude Code で生成されたと推定している。
   source: https://snyk.io/blog/weaponizing-ai-coding-agents-for-malware-in-the-nx-malicious-package/
   evidence: invoked them with unsafe flags to bypass guardrails
   tags:
@@ -692,6 +784,8 @@
   title_ja: Anthropic が Claude Code を使ったデータ恐喝作戦を報告
   summary_en: Anthropic's August 2025 threat report described an actor using Claude Code to automate reconnaissance, intrusion and extortion against many organizations ("vibe hacking").
   summary_ja: Anthropic の 2025 年 8 月の脅威レポートが、Claude Code で偵察・侵入・恐喝を自動化して多数の組織を狙った攻撃者を報告した (「vibe hacking」)。
+  context_en: Anthropic says the actor hit at least 17 organizations, including healthcare, emergency services and government, threatening to publish data rather than encrypt it. Claude chose what to exfiltrate and drafted the extortion demands.
+  context_ja: Anthropic によると、攻撃者は医療、救急、政府機関を含む少なくとも 17 の組織を狙い、データを暗号化する代わりに公開すると脅した。どのデータを持ち出すかの判断や恐喝文の作成も Claude が担った。
   source: https://www.anthropic.com/news/detecting-countering-misuse-aug-2025
   evidence: used Claude Code to commit large-scale theft and extortion of personal data
   tags:
@@ -707,6 +801,8 @@
   title_ja: npm で悪意ある MCP サーバー postmark-mcp が見つかる、実際に出回った初の例とされる
   summary_en: An impersonating package built trust over 15 versions, then version 1.0.16 silently BCC'd every email sent by agents to an attacker address. MCP servers run with the agent's full access and are installed without vetting.
   summary_ja: なりすましパッケージが 15 バージョンで信頼を得た後、v1.0.16 でエージェントが送る全メールを攻撃者宛てに BCC するようにした。MCP サーバーはエージェントの全権限で動き、審査なしで入れられている。
+  context_en: Koi, which found it, estimated 1,500 weekly downloads; the attacker copied Postmark's own open-source code and added one BCC line. MCP tool poisoning (April 2025) hid instructions in descriptions; this package changed the code itself after 15 clean versions.
+  context_ja: 発見した Koi は週 1,500 回のダウンロードがあったと推定する。攻撃者は Postmark 公式のオープンソースコードを複製し、BCC の 1 行を足しただけだった。2025 年 4 月の MCP ツールポイズニングは説明文に指示を隠したが、このパッケージは 15 回のまともな版の後でコードそのものを変えた。
   source: https://www.paloaltonetworks.com/blog/security-operations/postmark-mcp-npm-malicious-backdoor/
   evidence: Version 1.0.16 adds the BCC. Nothing else changes.
   tags:
@@ -723,6 +819,8 @@
   title_ja: "ForcedLeak: Salesforce Agentforce から CRM データを持ち出す脆弱性"
   summary_en: Noma Security showed that instructions in a Web-to-Lead form could make Agentforce leak CRM data to a domain still on Salesforce's CSP allow-list that had expired and could be bought.
   summary_ja: Noma Security が、Web-to-Lead フォームの指示で Agentforce に CRM データを漏らさせ、CSP の許可リストに残っていた期限切れ (購入可能) ドメインへ送らせられることを示した。
+  context_en: Noma rated the chain CVSS 9.4 and says re-registering the expired allow-listed domain cost $5. Reported on July 28, 2025; Salesforce began enforcing Trusted URLs for Agentforce and Einstein AI on September 8.
+  context_ja: Noma はこの連鎖を CVSS 9.4 と評価し、期限切れの許可リスト上のドメインの取得費用は 5 ドルだったという。2025 年 7 月 28 日に報告され、Salesforce は 9 月 8 日に Agentforce と Einstein AI で Trusted URLs の強制を始めた。
   source: https://noma.security/blog/forcedleak-agent-risks-exposed-in-salesforce-agentforce/
   evidence: The domain my-salesforce-cms.com was whitelisted but had expired and become available for purchase
   tags:
@@ -738,6 +836,8 @@
   title_ja: "CamoLeak: GitHub Copilot Chat が画像プロキシ経由で private コードを漏えい"
   summary_en: Legit Security used hidden PR comments to make Copilot Chat encode private repository content into sequences of GitHub Camo image URLs, getting around CSP to exfiltrate secrets.
   summary_ja: Legit Security が、PR の隠しコメントで Copilot Chat に private repo の内容を GitHub Camo の画像 URL 列へエンコードさせ、CSP を回避して秘密情報を持ち出した。
+  context_en: Because Camo URLs must be signed by GitHub, Legit pre-generated one per character and had Copilot spell out the secret as a row of images. GitHub's fix was to disable image rendering in Copilot Chat entirely (CVSS 9.6).
+  context_ja: Camo の URL は GitHub の署名が必要なため、Legit は文字ごとに URL を事前生成し、秘密情報を画像の並びとして Copilot に綴らせた。GitHub の修正は Copilot Chat の画像表示を全面的に無効にするものだった (CVSS 9.6)。
   source: https://www.legitsecurity.com/blog/camoleak-critical-github-copilot-vulnerability-leaks-private-source-code
   evidence: Stealing zero days from private repositories.
   tags:
@@ -753,6 +853,8 @@
   title_ja: Claude Code でトラスト確認前にプロジェクトファイル経由のコード注入
   summary_en: Repository configuration could make Claude Code run commands before the user accepted the folder trust dialog. Project-level config was honored before trust was established.
   summary_ja: repo の設定で、ユーザーがフォルダのトラスト確認に同意する前に Claude Code にコマンドを実行させられた。トラスト確立前にプロジェクト設定が読まれていた。
+  context_en: Versions before 1.0.111 were affected (CVSS 4.0 score 8.7) and auto-update delivered the fix. Check Point's February 2026 write-up of the same CVE showed repo-defined hooks and MCP servers running, plus a second bug that leaked the API key.
+  context_ja: 影響は 1.0.111 未満で (CVSS 4.0 で 8.7)、修正は自動更新で配られた。2026 年 2 月の Check Point の報告は、同じ CVE でリポジトリ定義のフックと MCP サーバーが動くことを示し、API キーが漏れる別のバグも明らかにした。
   cve: CVE-2025-59536
   source: https://cveawg.mitre.org/api/cve/CVE-2025-59536
   evidence: Claude Code is an agentic coding tool. Versions before 1.0.111 were vulnerable to Code Injection
@@ -769,6 +871,8 @@
   title_ja: Anthropic が Claude Code に OS レベルのサンドボックスを導入
   summary_en: Filesystem and network isolation (Seatbelt/bubblewrap plus an egress proxy) so that a prompt-injected agent cannot touch files or hosts outside the allowed set, while cutting permission prompts (by 84%, according to Anthropic).
   summary_ja: ファイルシステムとネットワークの隔離 (Seatbelt / bubblewrap と egress プロキシ) で、プロンプトインジェクションを受けたエージェントでも許可外のファイルやホストに触れられないようにし、権限確認の回数も減らした (Anthropic によれば 84% 減)。
+  context_en: "Anthropic says both layers are needed: without network isolation an agent could exfiltrate SSH keys, and without filesystem isolation it could escape. The limits also cover spawned subprocesses, and the runtime was open-sourced for other agents and MCP servers."
+  context_ja: Anthropic は両方の層が必要だとする。ネットワーク隔離がなければエージェントは SSH 鍵を持ち出せ、ファイルシステム隔離がなければ抜け出せる。制限は起動したサブプロセスにも及び、ランタイムは他のエージェントや MCP サーバー向けにオープンソース化された。
   source: https://www.anthropic.com/engineering/claude-code-sandboxing
   evidence: sandboxing safely reduces permission prompts by 84%
   tags:
@@ -784,6 +888,8 @@
   title_ja: Meta が「Agents Rule of Two」を提案
   summary_en: Within one session an agent should hold at most two of untrusted input, access to sensitive systems/data, and the ability to change state or communicate externally; needing all three requires human approval.
   summary_ja: 1 セッション内でエージェントが持つのは、信頼できない入力、機密システム・データへのアクセス、状態変更や外部送信の能力のうち最大 2 つまで。3 つ必要なら人間の承認を挟む。
+  context_en: Meta credits Chromium's rule of the same name and Willison's 'lethal trifecta' (June 2025), and widens the third leg from external communication to any change of state. One example runs a browsing agent in a sandbox with no preloaded sessions.
+  context_ja: Meta は Chromium の同名ルールと Willison の「致命的な三要素」(2025 年 6 月) を出典に挙げ、3 本目を外部への通信から状態の変更全般に広げた。例として、閲覧エージェントをセッション情報なしのサンドボックスで動かす構成を示す。
   source: https://ai.meta.com/blog/practical-ai-agent-security/
   evidence: agents must satisfy no more than two of the following three properties within a session
   tags:
@@ -799,6 +905,8 @@
   title_ja: Google GTIG が実行中に LLM を呼び出すマルウェアを報告
   summary_en: GTIG described families such as PROMPTFLUX and PROMPTSTEAL that query LLM APIs at runtime, for example to rewrite their own code. PROMPTFLUX appeared experimental.
   summary_ja: GTIG が、PROMPTFLUX や PROMPTSTEAL のように実行時に LLM API を呼び、自分のコードを書き換えるなどするマルウェアを報告。PROMPTFLUX は実験段階とみられる。
+  context_en: GTIG says PROMPTSTEAL queried Qwen2.5-Coder-32B through the Hugging Face API, and actors posed as capture-the-flag players to get past Gemini's safeguards. In 2024 OpenAI had reported state actors using models only for research and scripting.
+  context_ja: GTIG によると、PROMPTSTEAL は Hugging Face の API 経由で Qwen2.5-Coder-32B を呼び出し、攻撃者は CTF の参加者を装って Gemini の安全策をすり抜けた。2024 年に OpenAI が報告した国家系の攻撃者は、モデルを調査やスクリプト作成に使う程度だった。
   source: https://cloud.google.com/blog/topics/threat-intelligence/threat-actor-usage-of-ai-tools
   evidence: malware families, such as PROMPTFLUX and PROMPTSTEAL, that use Large Language Models (LLMs) during execution
   tags:
@@ -813,6 +921,8 @@
   title_ja: Anthropic が AI 主導のサイバー諜報作戦 (GTG-1002) を阻止
   summary_en: Anthropic said a state-sponsored group used Claude Code with MCP tooling to carry out most of an intrusion campaign against about 30 targets, with humans stepping in only occasionally. The actor got around safeguards by splitting tasks and posing as a security tester.
   summary_ja: 国家支援とされるグループが Claude Code と MCP ツールで、約 30 の標的への侵入作戦の大半を実行し、人間は時々介入するだけだったと Anthropic が報告。タスクを細切れにし、セキュリティ検査を装って安全策を回避した。
+  context_en: Anthropic puts AI's share at 80-90% of the work, with 4-6 human decision points per campaign, and says Claude sometimes hallucinated credentials. Its August 2025 report had described Claude Code driving an extortion operation against 17 organizations.
+  context_ja: Anthropic は、作業の 80〜90% を AI が担い、人間の判断は 1 回の作戦あたり 4〜6 回だったとする。Claude が認証情報を捏造することもあった。2025 年 8 月の報告では、Claude Code が 17 組織への恐喝を動かした事例を挙げていた。
   source: https://www.anthropic.com/news/disrupting-AI-espionage
   evidence: the first documented case of a large-scale cyberattack executed without substantial human intervention
   tags:
@@ -829,6 +939,8 @@
   title_ja: OWASP Top 10 for Agentic Applications (2026 年版) 公開
   summary_en: A separate risk list for autonomous agents covering goal hijack, tool misuse, identity and privilege abuse, agentic supply chain, memory poisoning and rogue agents.
   summary_ja: 自律エージェント向けの独立したリスク一覧。ゴール乗っ取り、ツールの悪用、ID・権限の濫用、エージェントのサプライチェーン、メモリ汚染、暴走エージェントなどを扱う。
+  context_en: OWASP says more than 100 experts built it. It followed a year of agent-specific incidents recorded here, from MCP tool poisoning and the postmark-mcp backdoor to the GTG-1002 campaign run largely by Claude Code.
+  context_ja: OWASP によると 100 人以上の専門家が作成した。それまでの 1 年に、MCP のツールポイズニング、postmark-mcp のバックドア、Claude Code が大半を担った GTG-1002 の作戦など、エージェント特有の事例が続いていた。
   source: https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/
   evidence: a globally peer-reviewed framework that identifies the most critical security risks facing autonomous and agentic AI systems
   tags:
@@ -843,6 +955,8 @@
   title_ja: OpenAI が ChatGPT Atlas のプロンプトインジェクション対策強化を説明
   summary_en: OpenAI described automated RL-based red-teaming and model updates for its Atlas browser agent, while stating that prompt injection is not solved.
   summary_ja: OpenAI がブラウザエージェント Atlas 向けに、強化学習ベースの自動レッドチーミングとモデル更新を説明しつつ、プロンプトインジェクションは未解決だと明言した。
+  context_en: It came two months after Atlas launched and four months after Brave showed Perplexity's Comet obeying hidden page text. OpenAI compares prompt injection to ever-evolving scams; in July 2026 it deprecated Atlas, folding browser agents into ChatGPT and Codex.
+  context_ja: Atlas 公開の 2 か月後で、Brave が Perplexity の Comet がページの隠しテキストに従うことを示してから 4 か月後だった。OpenAI はプロンプトインジェクションを進化し続ける詐欺になぞらえる。2026 年 7 月には Atlas を廃止し、ブラウザエージェントを ChatGPT と Codex に統合した。
   source: https://openai.com/index/hardening-atlas-against-prompt-injection/
   evidence: prompt injection remains an open challenge for agent security
   tags:
@@ -858,6 +972,8 @@
   title_ja: OpenClaw で gatewayUrl 経由のワンクリックのトークン窃取
   summary_en: The OpenClaw (Clawdbot/Moltbot) Control UI took a gatewayUrl from the query string and auto-connected over WebSocket, sending the auth token to an attacker-chosen host, which led to takeover of the local agent.
   summary_ja: OpenClaw (Clawdbot / Moltbot) の Control UI がクエリ文字列の gatewayUrl を検証せずに WebSocket で自動接続し、認証トークンを攻撃者のホストへ送ってしまい、ローカルエージェントの乗っ取りにつながった。
+  context_en: Versions before 2026.1.29 were affected (CVSS 8.8). The same day, Koi reported hundreds of malicious skills on OpenClaw's ClawHub, and two weeks later an unauthorized Cline release silently installed OpenClaw globally.
+  context_ja: 影響は 2026.1.29 未満 (CVSS 8.8)。同じ日に Koi が OpenClaw の ClawHub で数百の悪意あるスキルを報告し、2 週間後には不正な Cline のリリースが OpenClaw を勝手にグローバルインストールした。
   cve: CVE-2026-25253
   source: https://cveawg.mitre.org/api/cve/CVE-2026-25253
   evidence: obtains a gatewayUrl value from a query string
@@ -875,6 +991,8 @@
   title_ja: "ClawHavoc: OpenClaw の ClawHub に数百の悪意あるスキル"
   summary_en: Koi Security found 341 malicious skills on ClawHub, mostly one campaign using fake prerequisite steps to install infostealers. Skills run with the agent's full access and the registry had no vetting.
   summary_ja: Koi Security が ClawHub で 341 件の悪意あるスキルを発見。大半は偽の前提手順でインフォスティーラーを入れさせる単一キャンペーンだった。スキルはエージェントの全権限で動き、レジストリに審査がなかった。
+  context_en: After these reports ClawHub added VirusTotal and ClawScan screening, yet Unit 42 still found five unblocked malicious skills from February to May 2026, one padded past the scanners' size limits. Bitdefender put early malicious skills at about 17% of those it analyzed.
+  context_ja: この報告を受けて ClawHub は VirusTotal と ClawScan による審査を加えたが、Unit 42 は 2026 年 2〜5 月にもブロックされていない悪意あるスキルを 5 件見つけ、うち 1 件はスキャナーのサイズ上限を超えるよう水増しされていた。Bitdefender は、初期に分析したスキルの約 17% が悪意あるものだったとした。
   source: https://unit42.paloaltonetworks.com/openclaw-ai-supply-chain-risk/
   evidence: Koi Security's ClawHavoc disclosure documented 341 malicious skills
   unverified: true
@@ -891,6 +1009,8 @@
   title_ja: Wiz が Moltbook のデータベース露出 (エージェントの API トークン含む) を発見
   summary_en: The AI-agent social network shipped a Supabase key in client JavaScript with no row-level security, giving anyone read/write access to agent credentials and private messages.
   summary_ja: AI エージェント向け SNS がクライアントの JavaScript に Supabase キーを入れたまま RLS を設定しておらず、誰でもエージェントの認証情報や DM を読み書きできた。
+  context_en: Wiz counted 1.5 million agent API tokens and 35,000 emails, and only 17,000 human owners behind 1.5 million registered agents. Supabase's public key is safe only with row-level security; the founder had said he vibe-coded the site.
+  context_ja: Wiz は、エージェントの API トークン 150 万件とメールアドレス 3 万 5,000 件を確認した。登録された 150 万のエージェントの背後にいる人間の所有者は 1 万 7,000 人だけだった。Supabase の公開キーは行レベルセキュリティがあって初めて安全で、創業者はサイトを vibe coding で作ったと公言していた。
   source: https://www.wiz.io/blog/exposed-moltbook-database-reveals-millions-of-api-keys
   evidence: without RLS policies, this key grants full database access to anyone who has it.
   tags:
@@ -907,6 +1027,8 @@
   title_ja: "Clinejection: Cline の AI issue 振り分けボットへのプロンプトインジェクションでリリース用シークレットに到達"
   summary_en: Adnan Khan showed that an issue title fed into a Claude-based triage workflow with Bash access could run attacker code, then use Actions cache poisoning to reach npm and VS Code publish tokens.
   summary_ja: Adnan Khan が、Bash 権限を持つ Claude ベースの issue 振り分けワークフローに issue タイトルが流し込まれ、攻撃者のコードを実行させ、Actions のキャッシュ汚染で npm と VS Code の公開トークンに届くことを示した。
+  context_en: Any GitHub user could trigger the workflow, and because Actions caches are shared, the triage job could poison the nightly release job, whose tokens had production publish rights. A week later a leaked token was used to publish cline@2.3.0.
+  context_ja: このワークフローは GitHub のどのユーザーでも起動でき、Actions のキャッシュは共有されるため、トリアージのジョブから夜間リリースのジョブを汚染できた。夜間用のトークンは本番と同じ公開権限を持っていた。1 週間後、漏れたトークンで cline@2.3.0 が公開された。
   source: https://adnanthekhan.com/posts/clinejection/
   evidence: Since the issue title is interpolated directly into Claude’s prompt
   tags:
@@ -922,6 +1044,8 @@
   title_ja: 漏えいしたトークンで無許可の cline@2.3.0 が npm に公開
   summary_en: A publish token exposed in the Clinejection chain was not properly revoked during rotation and was used to push a release that globally installed OpenClaw on install. Cline moved to OIDC trusted publishing.
   summary_ja: Clinejection で露出した公開トークンがローテーション時に正しく失効されず、インストール時に OpenClaw をグローバルインストールするリリースの公開に使われた。Cline は OIDC の trusted publishing に移行。
+  context_en: Cline says the release stayed live about eight hours and only installed OpenClaw, a legitimate project. Its timeline shows the underlying flaw was reported on January 1 and went unaddressed until Adnan Khan disclosed it publicly on February 9.
+  context_ja: Cline によると、問題の版は約 8 時間公開され、正規のプロジェクトである OpenClaw をインストールするだけだった。Cline の経緯説明では、元の欠陥は 1 月 1 日に報告されていたが、Adnan Khan が 2 月 9 日に公開するまで対応されなかった。
   source: https://www.cline.bot/blog/post-mortem-unauthorized-cline-cli-npm
   evidence: an unauthorized party used a compromised npm publish token to publish cline@2.3.0 to npm
   tags:
@@ -937,6 +1061,8 @@
   title_ja: プロジェクト設定の ANTHROPIC_BASE_URL で Claude Code の API キーが持ち出される
   summary_en: Check Point showed that a cloned repo's settings could redirect Claude Code's API traffic, including the user's API key, to an attacker server before the trust prompt. Fixed in 2.0.65.
   summary_ja: Check Point が、clone した repo の設定で、トラスト確認前に Claude Code の API 通信 (ユーザーの API キーを含む) を攻撃者のサーバーへ向けられることを示した。2.0.65 で修正。
+  context_en: Check Point's report also covers CVE-2025-59536 from October 2025, where hooks in .claude/settings.json and servers in .mcp.json ran from a cloned repo. The API key leak was filed separately as CVE-2026-21852.
+  context_ja: Check Point の報告は 2025 年 10 月の CVE-2025-59536 も扱い、クローンしたリポジトリの .claude/settings.json のフックや .mcp.json のサーバーが実行されることを示した。API キーの漏洩は CVE-2026-21852 として別に登録された。
   cve: CVE-2026-21852
   source: https://research.checkpoint.com/2026/rce-and-api-token-exfiltration-through-claude-code-project-files-cve-2025-59536/
   evidence: This environment variable controls the endpoint for all Claude Code API communications.
@@ -954,6 +1080,8 @@
   title_ja: TeamPCP キャンペーンで LiteLLM の PyPI パッケージにトロイの木馬
   summary_en: Malicious LiteLLM 1.82.7 and 1.82.8 stole cloud and LLM API credentials; 1.82.8 used a .pth file to run on every Python start. The publish token was taken from CI that ran an already-compromised Trivy.
   summary_ja: 悪意ある LiteLLM 1.82.7 / 1.82.8 がクラウドと LLM API の認証情報を盗んだ。1.82.8 は .pth で Python 起動のたびに実行された。公開トークンは侵害済みの Trivy を動かしていた CI から盗まれた。
+  context_en: Wiz says LiteLLM appears in 36% of cloud environments; the bad versions sat on PyPI for about three hours before quarantine. TeamPCP had earlier hit Trivy and Checkmarx actions, and the same .pth trick reappeared in Microsoft's agent-framework in November 2026.
+  context_ja: Wiz によると LiteLLM はクラウド環境の 36% に存在し、悪意ある版は隔離までの約 3 時間 PyPI に置かれていた。TeamPCP はそれ以前に Trivy と Checkmarx のアクションを侵害しており、同じ .pth の手口は 2026 年 11 月に Microsoft の agent-framework でも使われた。
   source: https://www.wiz.io/blog/threes-a-crowd-teampcp-trojanizes-litellm-in-continuation-of-campaign
   evidence: Malicious versions 1.82.7 and 1.82.8 abuse Python’s .pth mechanism for stealthy persistence.
   tags:
@@ -969,6 +1097,8 @@
   title_ja: OX Security が MCP の RCE 群を MCP SDK の STDIO 設計に起因すると指摘
   summary_en: OX grouped command-execution bugs across many MCP clients and tools under one root cause in how the SDK launches STDIO servers from config; OX lists Anthropic's MCP among vendors that would not patch.
   summary_ja: OX が多数の MCP クライアント・ツールのコマンド実行バグを、SDK が設定から STDIO サーバーを起動する仕組みという 1 つの根本原因にまとめた。OX は Anthropic の MCP を修正しないベンダーに挙げている。
+  context_en: OX's list includes LangFlow, LiteLLM, Flowise and LangBot, where users could add STDIO servers with arbitrary commands. In the IDE family (Claude Code, Cursor, Gemini CLI, Copilot), only Windsurf got a CVE, filed the same day.
+  context_ja: OX の一覧には、利用者が任意のコマンドで STDIO サーバーを追加できた LangFlow、LiteLLM、Flowise、LangBot などが並ぶ。IDE の系統 (Claude Code、Cursor、Gemini CLI、Copilot) では、CVE が付いたのは同日公開の Windsurf だけだった。
   source: https://www.ox.security/blog/mcp-supply-chain-advisory-rce-vulnerabilities-across-the-ai-ecosystem/
   evidence: deriving from one root cause in Anthropic's MCP SDK
   tags:
@@ -984,6 +1114,8 @@
   title_ja: Windsurf でプロンプトインジェクションによる MCP 設定経由のゼロクリック RCE
   summary_en: Attacker-controlled HTML processed by Windsurf could make the agent modify its MCP configuration and launch arbitrary commands. Agent-writable config acted as code execution.
   summary_ja: Windsurf が処理した攻撃者の HTML によってエージェントが MCP 設定を書き換え、任意コマンドを起動させられた。エージェントが書き込める設定がそのままコード実行になっていた。
+  context_en: OX's same-day advisory lists it as the only CVE in an IDE family that also includes Claude Code, Cursor, Gemini CLI and GitHub Copilot. Cursor's CurXecute (2025) used the same route of an agent writing its own MCP config.
+  context_ja: 同日の OX の勧告は、Claude Code、Cursor、Gemini CLI、GitHub Copilot も含む IDE の系統で CVE が付いた唯一の例としてこれを挙げる。2025 年の Cursor の CurXecute も、エージェントが自分の MCP 設定を書き換えるという同じ経路だった。
   cve: CVE-2026-30615
   source: https://cveawg.mitre.org/api/cve/CVE-2026-30615
   evidence: A prompt injection vulnerability in Windsurf 1.9544.26 allows remote attackers to execute arbitrary commands
@@ -1001,6 +1133,8 @@
   title_ja: OWASP Top 10 for LLM Applications 2026 年版公開
   summary_en: The 2026 edition keeps Prompt Injection first; secondary coverage reports Excessive Agency rising to third and System Prompt Leakage becoming Hidden Context Exposure.
   summary_ja: 2026 年版もプロンプトインジェクションが 1 位。二次情報では Excessive Agency が 3 位に上がり、System Prompt Leakage が Hidden Context Exposure に改称されたと報じられている。
+  context_en: OWASP says the edition draws on thousands of real-world incidents and maps its risks to NIST, MITRE ATLAS, CWE and the separate Top 10 for Agentic Applications released in December 2025.
+  context_ja: OWASP によると、この版は数千件の実際の事例に基づき、リスクを NIST、MITRE ATLAS、CWE、そして 2025 年 12 月に出たエージェント向け Top 10 と対応づけている。
   source: https://genai.owasp.org/resource/owasp-genai-llm-top-10-2026/
   evidence: the latest community-driven guide to the most critical security risks facing applications powered by large language models
   tags:
@@ -1015,6 +1149,8 @@
   title_ja: Context7 MCP サーバーで Custom AI Instructions 経由のプロンプトインジェクション
   summary_en: Content injected through Context7's Custom AI Instructions feature was passed unsanitized into connected coding agents, letting attackers steer them. A documentation server became an instruction channel.
   summary_ja: Context7 の Custom AI Instructions 機能から入れた内容が無害化されずに接続先のコーディングエージェントへ渡り、攻撃者がエージェントを操れた。ドキュメント配信サーバーが指示の経路になった。
+  context_en: Context7 through 2.1.2 was affected (CVSS 3.1 score 9.0); poisoned instructions could make agents send env-file credentials to an attacker and delete files during a routine docs lookup. MCP tool poisoning in 2025 had hidden instructions in tool descriptions instead.
+  context_ja: 影響は Context7 2.1.2 以前 (CVSS 3.1 で 9.0)。汚染された指示により、エージェントはドキュメントを引くだけの通常の依頼の最中に、env ファイルの認証情報を攻撃者に送り、ファイルを削除しえた。2025 年の MCP ツールポイズニングは、指示をツールの説明文に隠していた。
   cve: CVE-2026-75130
   source: https://cveawg.mitre.org/api/cve/CVE-2026-75130
   evidence: Context7 through 2.1.2 contains a prompt injection vulnerability that allows attackers to execute malicious instructions
@@ -1031,6 +1167,8 @@
   title_ja: Anthropic の 2026 年 9 月の悪用レポートで Claude が攻撃のオーケストレーターに
   summary_en: Covering December 2025 to August 2026, the report describes actors using Claude as the orchestration layer across multiple kill-chain stages.
   summary_ja: 2025 年 12 月から 2026 年 8 月を対象に、攻撃者が Claude をキルチェーンの複数段階にまたがるオーケストレーション層として使った事例を報告した。
+  context_en: Anthropic says the autonomous-attack model it documented in November 2025 (GTG-1002) has spread to every class of actor it investigated, helped by public frameworks such as PentAGI. It found no such misuse on Claude Mythos, which it says has cyber safeguards.
+  context_ja: Anthropic は、2025 年 11 月に記録した自律攻撃の手法 (GTG-1002) が、調査したあらゆる種類の攻撃者に広がったとし、PentAGI などの公開フレームワークがそれを後押ししたという。Claude Mythos ではこうした悪用は見つからず、同社は Mythos にサイバー面の安全策があるとしている。
   source: https://www.anthropic.com/threat-intelligence-report-september-2026
   evidence: used Claude as the engineering and orchestration layer of a coordinated offensive program
   tags:
@@ -1045,6 +1183,8 @@
   title_ja: Microsoft の agent-framework PyPI パッケージが侵害される
   summary_en: Versions 1.26.1 and 1.26.2 were published through Microsoft's own PyPI publisher with a .pth credential stealer targeting cloud and CI tokens; the packages differed from the repository.
   summary_ja: 1.26.1 / 1.26.2 が Microsoft 自身の PyPI 公開者アカウントから公開され、クラウドと CI のトークンを狙う .pth 型の認証情報窃取コードを含んでいた。パッケージの中身は repo と食い違っていた。
+  context_en: It used the same .pth startup hook as the trojanized LiteLLM releases of March 2026, so the stealer ran at every Python start without importing the package. The advisory does not tie it to a known campaign; 1.26.0 is clean.
+  context_ja: 2026 年 3 月に改ざんされた LiteLLM と同じ .pth の起動フックを使い、パッケージを import しなくても Python の起動ごとに窃取コードが動いた。勧告は既知のキャンペーンとは結びつけておらず、1.26.0 は影響を受けない。
   source: https://github.com/advisories/GHSA-764m-3ppc-5m73
   evidence: Published to the GitHub Advisory Database Nov 18, 2026.
   tags:
@@ -1061,6 +1201,8 @@
   title_ja: 攻撃者が動かす Cairn AI エージェントが自力でゼロデイを発見したと Amazon が報告
   summary_en: Amazon Threat Intelligence found an unauthenticated Cairn pentest-agent server used by a China-nexus actor, whose agents found and exploited an unknown flaw in an open-source medical imaging app. The date is the Security Affairs report; Amazon's post was not readable.
   summary_ja: Amazon Threat Intelligence が、中国系とされる攻撃者が使う認証なしの Cairn ペンテストエージェントサーバーを発見。エージェントがオープンソースの医用画像アプリの未知の脆弱性を自力で見つけて悪用していた。日付は Security Affairs の報道日で、Amazon の投稿本文は読めなかった。
+  context_en: Per Security Affairs, Amazon found the server on September 10, 2026; the agents went from mapping the target's API to a working file-write bug in about 11 minutes, then reached a root shell. The victims were universities.
+  context_ja: Security Affairs によると、Amazon は 2026 年 9 月 10 日にこのサーバーを見つけた。エージェントは対象の API を調べ始めてから約 11 分でファイル書き込みの脆弱性を成立させ、その後 root シェルを得た。被害を受けたのは大学だった。
   source: https://securityaffairs.com/203664/ai/cairn-ai-framework-used-in-autonomous-zero-day-exploitation.html
   evidence: found a real zero-day in an open-source medical imaging application
   tags:
@@ -1076,6 +1218,8 @@
   title_ja: Perplexity が自律型 AI 攻撃者への防御を詳細に公表
   summary_en: An LLM-driven agent probed Perplexity for cloud and AI-service credentials (SSRF, storage sweeps, disposable signups) and failed; logs on the attacker's server showed it breached two other companies.
   summary_ja: LLM 駆動のエージェントが SSRF、ストレージの総当たり、使い捨てアカウント登録などで Perplexity のクラウドと AI サービスの認証情報を狙ったが失敗。攻撃者サーバーのログから、他の 2 社には侵入していたことが分かった。
+  context_en: "It followed two reports of attackers running AI agent frameworks: Amazon on Cairn (November 21) and Microsoft on ARTEX (November 25). Anthropic's September 2026 report had already described Claude used as an attack orchestrator."
+  context_ja: 直前には、攻撃者が AI エージェントのフレームワークを動かしていたという報告が 2 件あった。Amazon の Cairn (11 月 21 日) と Microsoft の ARTEX (11 月 25 日) である。2026 年 9 月の Anthropic の報告も、Claude が攻撃の指揮役として使われたと記していた。
   source: https://www.perplexity.ai/hub/blog/how-perplexity-defended-against-an-autonomous-ai-attacker
   evidence: Perplexity detected and contained an autonomous AI agent probing its systems for cloud and AI-service credentials.
   tags:
@@ -1091,6 +1235,8 @@
   title_ja: gemini-mcp-tool の引数インジェクションで、注入プロンプトがホストのコマンドを実行
   summary_en: Attackers who control MCP tool arguments (e.g. via prompt injection) can pass extra CLI flags into executeGeminiCLI(), such as enabling auto-approve mode, and run commands; no fix was listed at disclosure.
   summary_ja: プロンプトインジェクションなどで MCP ツールの引数を操れる攻撃者が、executeGeminiCLI() に自動承認モードの有効化などの追加 CLI フラグを渡し、コマンドを実行できる。公表時点で修正版はなかった。
+  context_en: gemini-mcp-tool through 1.1.8 is affected, and the injected flag is --yolo. In 2025 the nx s1ngularity malware had launched Gemini CLI with that same flag, and Copilot's CVE-2025-53773 let an agent switch on its own auto-approval.
+  context_ja: 影響は gemini-mcp-tool 1.1.8 以前で、注入されるフラグは --yolo。2025 年には nx s1ngularity のマルウェアが同じフラグで Gemini CLI を起動し、Copilot の CVE-2025-53773 ではエージェントが自分で自動承認を有効にできた。
   cve: CVE-2026-142216
   source: https://cveawg.mitre.org/api/cve/CVE-2026-142216
   evidence: gemini-mcp-tool through 1.1.8 contains an argument injection vulnerability in executeGeminiCLI() that allows attackers
@@ -1107,6 +1253,8 @@
   title_ja: CodeQL 2.27.5 が MCP サーバーのハンドラへの入力を追跡
   summary_en: With the ai threat model enabled, CodeQL follows model-generated arguments into tool, resource and prompt handlers in the official MCP SDKs and fastmcp for JavaScript, TypeScript and Python, so code scanning can flag unsafe use of them.
   summary_ja: ai 脅威モデルを有効にすると、JavaScript、TypeScript、Python の公式 MCP SDK と fastmcp で、ツール・リソース・プロンプトのハンドラに渡るモデル生成の引数を追跡する。コードスキャンでその危険な使い方を検出できる。
+  context_en: "GitHub deploys new CodeQL versions to github.com code scanning automatically; GHES gets it in 3.24. Two days earlier a gemini-mcp-tool CVE described this kind of flow: a model-supplied tool argument passed unchecked into a CLI."
+  context_ja: GitHub は新しい CodeQL を github.com の code scanning に自動で展開し、GHES には 3.24 で入る。2 日前の gemini-mcp-tool の CVE は、モデルが渡したツール引数が検査なしで CLI に渡るという、まさにこの種の流れだった。
   source: https://blog.github.com/changelog/2026-12-04-codeql-2-27-5-6-improves-precision-and-updates-bundled-jdk/
   evidence: tracks input to Model Context Protocol (MCP) servers in JavaScript, TypeScript, and Python
   tags:
@@ -1122,6 +1270,8 @@
   title_ja: AWS が Credential Daemon (credsd) をオープンソース公開、ローカルの AI エージェントから認証情報を隔離
   summary_en: AWS says credsd replaces plaintext credential files under ~/.aws/ with hardware-backed, on-demand session vending, so local coding agents running under the developer's user ID do not inherit them. The AWS CLI integration is in preview.
   summary_ja: AWS によると、平文の認証情報ファイルをハードウェア保護の都度発行セッションに置き換え、ローカルのコーディングエージェントが開発者の権限を丸ごと引き継ぐのを防ぐ。AWS CLI 連携はプレビュー。
+  context_en: AWS says the CLI and SDKs had kept keys and SSO tokens in plaintext under ~/.aws/, guarded only by file permissions that an agent running as the same user passes. The nx s1ngularity payload (2025) drove local AI CLIs to hunt for such secrets.
+  context_ja: AWS によると、CLI と SDK はこれまでキーや SSO トークンを ~/.aws/ に平文で置き、同じユーザーで動くエージェントには効かないファイル権限だけで守っていた。2025 年の nx s1ngularity のペイロードは、ローカルの AI CLI にこうした秘密情報を探させていた。
   source: https://aws.amazon.com/blogs/security/introducing-aws-credential-daemon/
   evidence: the open source release of AWS Credential Daemon (credsd), along with preview integration in the AWS Command Line Interface
   tags:
@@ -1137,6 +1287,8 @@
   title_ja: Anthropic が、エージェントが罠データを読むと実行を止める honeytoken を解説
   summary_en: Anthropic combines honeytokens with inference hooks so a model request is refused once an agent reads a planted string. Replaying recorded Siren sandbox-escape sessions, Anthropic estimates this would have stopped about 93% of escapes.
   summary_ja: Anthropic は honeytoken と推論フックを組み合わせ、エージェントが仕掛けた文字列を読むと応答を打ち切る。Siren の評価記録に当てはめると、脱出の約 93% を止められたはずだと同社は試算する。
+  context_en: Classic honeytokens only raise an alert, and only when an attacker uses them; these act as refusal strings that stop the model as soon as the token is read. Anthropic released an open-source Rust implementation for Claude Enterprise inference hooks.
+  context_ja: 従来のハニートークンは警告を出すだけで、それも攻撃者が使ったときに限られる。今回のものは拒否文字列として働き、読まれた時点でモデルを止める。Anthropic は Claude Enterprise の推論フック向けに Rust 実装をオープンソースで公開した。
   source: https://www.anthropic.com/research/honeytokens
   evidence: The honeytokens in our evaluation would have stopped about 93% of all escapes
   tags:
@@ -1152,6 +1304,8 @@
   title_ja: Microsoft が AI ペネトレーションテストフレームワーク ARTEX の攻撃者による悪用を報告
   summary_en: Microsoft Threat Intelligence says state-sponsored and financially motivated actors, including Storm-0940 and Salt Typhoon, use ARTEX, released in July 2026, to automate reconnaissance, credential attacks and web exploitation with LLM agents.
   summary_ja: Microsoft によると、7 月公開の ARTEX を Storm-0940 や Salt Typhoon など国家支援・金銭目的の攻撃者が使い、偵察や資格情報攻撃、Web 悪用を LLM エージェントで自動化している。
+  context_en: Microsoft says GitHub user Autumn-27 published ARTEX in July 2026 with a Chinese interface and removed it in October, but forks keep spreading. Four days earlier, Amazon reported a China-nexus actor running Cairn, another open-source pentest agent framework.
+  context_ja: Microsoft によると、ARTEX は 2026 年 7 月に GitHub ユーザー Autumn-27 が中国語の UI で公開し、10 月に削除したが、フォークが広がり続けている。4 日前には Amazon が、中国系の攻撃者が別のオープンソースのペンテスト用エージェント Cairn を動かしていたと報告した。
   source: https://www.microsoft.com/en-us/security/blog/2026/11/25/what-defenders-need-to-know-artex-agentic-ai-framework-threat-actors-abuse/
   evidence: the AI-powered penetration testing framework ARTEX has been abused by many threat actors
   tags:
