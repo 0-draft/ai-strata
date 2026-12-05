@@ -10,8 +10,10 @@ name: Weekly entries
 #
 # Needs the secret CLAUDE_CODE_OAUTH_TOKEN (`claude setup-token`). Opening the
 # PR with GITHUB_TOKEN needs Settings > Actions > General > "Allow GitHub
-# Actions to create and approve pull requests". Such a PR does not trigger
-# other workflows: close and reopen it to run the PR checks.
+# Actions to create and approve pull requests". Such a PR does not fire
+# pull_request workflows, so the open job dispatches the PR checks and the
+# Claude review on the branch itself (workflow_dispatch is the one event a
+# GITHUB_TOKEN may start).
 
 on:
   schedule:
@@ -117,6 +119,7 @@ jobs:
     permissions:
       contents: write
       pull-requests: write
+      actions: write  # dispatch the PR checks and the Claude review
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
@@ -148,6 +151,8 @@ jobs:
           git diff --cached --quiet && { echo "nothing to commit"; exit 0; }
           git commit -m "chore(entries): draft $week ($(cat work/count) new)"
           git push -u origin "$branch"
-          gh pr create --draft --base main --head "$branch" \
-            --title "Entries for $week" --body-file work/pr.md \
+          url=$(gh pr create --draft --base main --head "$branch" \
+            --title "Entries for $week" --body-file work/pr.md) \
             || { git push origin --delete "$branch"; exit 1; }
+          gh workflow run pr-checks.yml --ref "$branch"
+          gh workflow run claude-review.yml --ref main -f pr="${url##*/}"
