@@ -908,3 +908,37 @@
     - fapi
     - consultation
     - ai-agents
+
+- date: 2026-12-04
+  track: agent-auth
+  kind: product
+  subject: aws
+  title_en: AWS IAM previews unique identities for AI agents and workloads
+  title_ja: AWS IAM が AI エージェントとワークロード固有の ID をプレビュー
+  summary_en: AWS says IAM agent and workload identity gives each agent a SPIFFE-based identity, checked by STS before short-lived credentials are issued. The preview covers EKS and Bedrock AgentCore; CloudTrail records the workload identifier.
+  summary_ja: AWS によると、IAM agent and workload identity で各エージェントに SPIFFE ベースの ID を割り当て、STS が検証した上で短命の認証情報を発行し、CloudTrail がワークロード ID を記録する。プレビューは EKS と Bedrock AgentCore が対象。
+  source: https://aws.amazon.com/blogs/security/aws-iam-now-gives-each-ai-agent-and-workload-its-own-identity-preview/
+  evidence: a unique identity in AWS Identity and Access Management (IAM) with IAM agent and workload identity
+  tags:
+    - aws
+    - iam
+    - workload-identity
+    - spiffe
+    - agentcore
+
+- date: 2026-11-25
+  track: agent-auth
+  kind: product
+  subject: aws
+  title_en: AWS Sign-In adds Enterprise-Managed Authorization for agent access to AWS MCP Server
+  title_ja: AWS Sign-In が AWS MCP Server 向けに Enterprise-Managed Authorization に対応
+  summary_en: AWS says organizations can authorize AI agents to reach AWS MCP Server through an enterprise IdP such as Okta, using ID-JAG. Access stays bounded by the IAM role's policies, with no separate user consent flow.
+  summary_ja: AWS によると、Okta など企業 IdP が ID-JAG で AI エージェントの AWS MCP Server へのアクセスを許可する。権限は IAM ロールのポリシーで制限され、個別の同意画面は不要。
+  source: https://aws.amazon.com/blogs/security/secure-agentic-access-to-aws-with-enterprise-managed-authorization/
+  evidence: AWS Sign-In is introducing support for Enterprise-Managed Authorization (EMA) using the Identity Assertion JWT Authorization Grant (ID-JAG)
+  tags:
+    - aws
+    - mcp
+    - id-jag
+    - ema
+    - okta
