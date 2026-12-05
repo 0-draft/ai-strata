@@ -6,6 +6,7 @@
 import { readFileSync, readdirSync, existsSync } from "node:fs";
 import { join } from "node:path";
 import { parse } from "yaml";
+import { sourceKind, SOURCE_KINDS, type SourceKind } from "./source.ts";
 
 // Paths are relative to the repo root: npm scripts, Astro and CI all run there
 // (the bundled prerender chunk has no stable import.meta.url to walk up from).
@@ -36,6 +37,8 @@ export interface StrataEvent {
   /** Why it mattered or how it connects, grounded in the source or other entries. Optional. */
   context?: { en: string; ja: string };
   source: string;
+  /** What kind of page the source is: from its host, or `source_kind` in the YAML. */
+  sourceKind: SourceKind;
   evidence: string | null;
   cve?: string;
   tags: string[];
@@ -167,6 +170,12 @@ function loadEvents(p: Problems, today: string): StrataEvent[] {
       if (e.date_precision !== undefined && e.date_precision !== "month") p.add(at, "date_precision is only 'month'");
       if (e.date_precision === "month" && !e.date.endsWith("-01")) p.add(at, "month precision dates use day 01");
       if (e.tags !== undefined && !Array.isArray(e.tags)) p.add(at, "tags must be a list");
+      // Tags become topic URLs, so they must be plain path segments.
+      if (Array.isArray(e.tags)) {
+        for (const tg of e.tags) if (typeof tg !== "string" || !/^[a-z0-9][a-z0-9.+-]*$/.test(tg)) p.add(at, `bad tag ${tg}`);
+        if (new Set(e.tags).size !== e.tags.length) p.add(at, "repeated tag");
+      }
+      if (e.source_kind !== undefined && !SOURCE_KINDS.includes(e.source_kind)) p.add(at, `source_kind must be one of ${SOURCE_KINDS.join(", ")}`);
       if ((e.context_en === undefined) !== (e.context_ja === undefined)) p.add(at, "context_en and context_ja go together");
       if (e.context_en !== undefined && (!str(e.context_en) || !str(e.context_ja))) p.add(at, "context must be text");
       if (str(e.context_en) && e.context_en.split(/\s+/).length > 60) p.add(at, "context_en is over 60 words");
@@ -190,6 +199,7 @@ function loadEvents(p: Problems, today: string): StrataEvent[] {
         summary: { en: e.summary_en, ja: e.summary_ja },
         context: str(e.context_en) ? { en: e.context_en, ja: e.context_ja } : undefined,
         source: e.source,
+        sourceKind: e.source_kind ?? (url(e.source) ? sourceKind(e.source) : "company"),
         evidence: e.evidence ?? null,
         cve: e.cve,
         tags: e.tags ?? [],

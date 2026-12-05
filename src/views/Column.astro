@@ -2,7 +2,7 @@
 import { strata, TRACKS, quarterOf, quartersBetween, isoWeek, type StrataEvent } from "../lib/data.ts";
 import { UI, TRACK_LABEL, KIND_LABEL, href, fmtDate, fmtQuarter, fmtWeek, type Lang } from "../lib/i18n.ts";
 import { related } from "../lib/graph.ts";
-import { host, sourceKind, SOURCE_KIND_LABEL } from "../lib/source.ts";
+import { host, SOURCE_KIND_LABEL } from "../lib/source.ts";
 import Drawer from "../components/Drawer.astro";
 import EntryCard from "../components/EntryCard.astro";
 import Strip from "../components/Strip.astro";
@@ -52,9 +52,9 @@ const payload = Object.fromEntries(
       context: e.context?.[lang] ?? null,
       source: e.source,
       host: host(e.source),
-      sourceKind: SOURCE_KIND_LABEL[sourceKind(e.source)][lang],
+      sourceKind: SOURCE_KIND_LABEL[e.sourceKind][lang],
       page: href(lang, `entries/${e.id}/`),
-      related: related(e, 4).map((r) => ({ id: r.id, track: r.track, date: fmtDate(r.date, lang, r.precision), title: r.title[lang], page: href(lang, `entries/${r.id}/`) })),
+      related: related(e, 4).map((r) => r.id),
       evidence: e.evidence,
       cve: e.cve ?? null,
       tags: e.tags,
@@ -185,12 +185,16 @@ const payload = Object.fromEntries(
     const words = find.value.toLowerCase().split(/\s+/).filter(Boolean);
     column?.classList.toggle("filtering", words.length > 0);
     let n = 0;
+    let shown = 0;
     for (const b of beds) {
       const hit = words.length > 0 && words.every((w) => (b.dataset.text ?? "").includes(w));
       b.classList.toggle("hit", hit);
+      const lane = b.closest<HTMLElement>("[data-track]")?.dataset.track;
+      if (column?.classList.contains(`off-${lane}`)) continue;
+      shown++;
       if (hit) n++;
     }
-    if (hits) hits.textContent = words.length ? (lang === "ja" ? `${beds.length} 件中 ${n} 件` : `${n} of ${beds.length}`) : "";
+    if (hits) hits.textContent = words.length ? (lang === "ja" ? `${shown} 件中 ${n} 件` : `${n} of ${shown}`) : "";
   });
 
   // Track chips hide a lane's beds without removing the lane, so the bands keep their shape.
@@ -199,6 +203,7 @@ const payload = Object.fromEntries(
       const on = chip.getAttribute("aria-pressed") !== "true";
       chip.setAttribute("aria-pressed", String(on));
       column?.classList.toggle(`off-${chip.dataset.track}`, !on);
+      find?.dispatchEvent(new Event("input"));
     });
   }
 </script>

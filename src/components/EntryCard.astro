@@ -3,7 +3,7 @@
 // "brief" is title and summary (topic pages, the landing page).
 import type { StrataEvent } from "../lib/data.ts";
 import { TRACK_LABEL, KIND_LABEL, href, fmtDate, UI, type Lang } from "../lib/i18n.ts";
-import { host, sourceKind, SOURCE_KIND_LABEL } from "../lib/source.ts";
+import { host, SOURCE_KIND_LABEL } from "../lib/source.ts";
 
 interface Props {
   event: StrataEvent;
@@ -15,7 +15,7 @@ interface Props {
 const { event: e, lang, variant = "brief", showTrack = true, headingLevel = 3 } = Astro.props;
 const t = UI[lang];
 const H = `h${headingLevel}` as "h2" | "h3" | "h4";
-const kind = sourceKind(e.source);
+const kind = e.sourceKind;
 ---
 
 <article class={`card ${variant}`} id={variant === "full" ? e.id : undefined} data-track={e.track}>

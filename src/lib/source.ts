@@ -23,7 +23,9 @@ const HOSTS: Record<Exclude<SourceKind, "company">, string[]> = {
     "linuxfoundation.org",
     "aaif.io",
     "a2a-protocol.org",
-    "csrc.nist.gov",
+    "nist.gov",
+    "ncsc.gov.uk",
+    "cisa.gov",
     "atlas.mitre.org",
   ],
   advisory: ["cveawg.mitre.org", "cve.org", "nvd.nist.gov", "msrc.microsoft.com"],
@@ -47,6 +49,7 @@ const HOSTS: Record<Exclude<SourceKind, "company">, string[]> = {
     "adnanthekhan.com",
     "simonwillison.net",
     "kai-greshake.de",
+    "tenable.com",
     "labs.zenity.io",
     "aim.security",
     "trailofbits.com",
@@ -92,6 +95,8 @@ const HOSTS: Record<Exclude<SourceKind, "company">, string[]> = {
     "menlovc.com",
     "soumu.go.jp",
     "stlouisfed.org",
+    "gallup.com",
+    "a16z.com",
   ],
 };
 
@@ -102,11 +107,15 @@ export function host(url: string): string {
   return new URL(url).hostname.replace(/^www\./, "");
 }
 
+export const SOURCE_KINDS: readonly SourceKind[] = ["company", "standard", "advisory", "research", "press", "survey"];
+
 export function sourceKind(url: string): SourceKind {
   const h = host(url);
   if (BY_HOST.has(h)) return BY_HOST.get(h)!;
   // github.com/advisories and GHSA pages are advisories; other GitHub pages are the company's own.
   if (h === "github.com" && /\/(advisories|security\/advisories)\//.test(url)) return "advisory";
+  // The protocol projects' own repositories are the project, not a company.
+  if (h === "github.com" && /^https?:\/\/github\.com\/(a2aproject|modelcontextprotocol)\//.test(url)) return "standard";
   for (const [k, v] of BY_HOST) if (h.endsWith(`.${k}`)) return v;
   return "company";
 }

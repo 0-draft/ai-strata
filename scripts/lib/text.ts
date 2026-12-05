@@ -82,6 +82,10 @@ export interface Fetched {
  * pages (soumu.go.jp) are still Shift_JIS, and res.text() would garble them.
  */
 export function decode(bytes: Uint8Array, contentType: string): string {
+  // A byte-order mark wins over the header, as it does in browsers.
+  if (bytes[0] === 0xef && bytes[1] === 0xbb && bytes[2] === 0xbf) return new TextDecoder("utf-8").decode(bytes);
+  if (bytes[0] === 0xff && bytes[1] === 0xfe) return new TextDecoder("utf-16le").decode(bytes);
+  if (bytes[0] === 0xfe && bytes[1] === 0xff) return new TextDecoder("utf-16be").decode(bytes);
   const fromHeader = /charset=["']?([\w-]+)/i.exec(contentType)?.[1];
   const head = new TextDecoder("latin1").decode(bytes.subarray(0, 4096));
   const fromMeta = /<meta[^>]+charset=["']?([\w-]+)/i.exec(head)?.[1];

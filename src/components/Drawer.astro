@@ -69,7 +69,8 @@ const t = UI[lang];
     (field("page") as HTMLAnchorElement).href = e.page;
     field("relwrap").hidden = !e.related.length;
     field("related").replaceChildren(
-      ...e.related.map((r: any) => {
+      ...e.related.map((rid: string) => {
+        const r = { id: rid, ...events[rid] };
         const li = document.createElement("li");
         li.dataset.track = r.track;
         const time = document.createElement("span");
@@ -83,10 +84,15 @@ const t = UI[lang];
         return li;
       }),
     );
-    opener?.removeAttribute("aria-expanded");
-    opener = from;
-    from.setAttribute("aria-expanded", "true");
+    // A related link inside the drawer is not an opener: it is gone once the
+    // list is rebuilt, and Escape should return focus to the bed it came from.
+    if (!drawer.contains(from)) {
+      opener?.removeAttribute("aria-expanded");
+      opener = from;
+      from.setAttribute("aria-expanded", "true");
+    }
     drawer.hidden = false;
+    drawer.scrollTop = 0;
     drawer.querySelector<HTMLElement>("[data-close]")!.focus({ preventScroll: true });
     return true;
   }

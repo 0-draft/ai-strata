@@ -1,7 +1,7 @@
 ---
 import { strata, isoWeek, quarterOf, type StrataEvent } from "../lib/data.ts";
 import { related, topicSet } from "../lib/graph.ts";
-import { sourceKind, SOURCE_KIND_LABEL } from "../lib/source.ts";
+import { host as hostOf, SOURCE_KIND_LABEL } from "../lib/source.ts";
 import { UI, TRACK_LABEL, KIND_LABEL, href, fmtDate, fmtWeek, fmtQuarter, type Lang } from "../lib/i18n.ts";
 
 interface Props {
@@ -23,8 +23,10 @@ const relIds = new Set(rel.map((r) => r.id));
 const t0 = Date.parse(e.date);
 const around = events
   .filter((o) => o.id !== e.id && o.track !== e.track && !relIds.has(o.id) && Math.abs(Date.parse(o.date) - t0) <= 10 * 86400000)
-  .slice(0, 6);
-const host = new URL(e.source).hostname.replace(/^www\./, "");
+  .sort((a, b) => Math.abs(Date.parse(a.date) - t0) - Math.abs(Date.parse(b.date) - t0))
+  .slice(0, 6)
+  .sort((a, b) => a.date.localeCompare(b.date));
+const host = hostOf(e.source);
 ---
 
 <article class="wrap entry" data-track={e.track}>
@@ -55,7 +57,7 @@ const host = new URL(e.source).hostname.replace(/^www\./, "");
   <figure class="quote">
     <blockquote class={e.evidence ? "" : "missing"}>{e.evidence ?? t.unverified}</blockquote>
     <figcaption>
-      <span>{t.quoted}: <a href={e.source} rel="noopener" target="_blank">{host}</a> · {SOURCE_KIND_LABEL[sourceKind(e.source)][lang]}</span>
+      <span>{t.quoted}: <a href={e.source} rel="noopener" target="_blank">{host}</a> · {SOURCE_KIND_LABEL[e.sourceKind][lang]}</span>
       <span class="url">{e.source}</span>
     </figcaption>
   </figure>

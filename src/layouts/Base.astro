@@ -26,7 +26,8 @@ const nav = [
   ["about", "about/"],
 ] as const;
 const { events } = strata();
-const lastEntry = events.reduce((m, e) => (e.date > m ? e.date : m), "");
+const newest = events.reduce((m, e) => (e.date > m.date ? e : m), events[0]);
+const lastEntry = newest.date;
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 const canonical = new URL(href(lang, path), Astro.site ?? "https://0-draft.github.io");
 ---
@@ -52,7 +53,7 @@ const canonical = new URL(href(lang, path), Astro.site ?? "https://0-draft.githu
       <div class="brand">
         <a class="mark" href={href(lang)} aria-label={t.siteName} set:html={markSvg} />
         <p class="fresh kicker">
-          {t.lastEntry} <time datetime={lastEntry}>{fmtDate(lastEntry, lang)}</time>
+          {t.lastEntry} <time datetime={lastEntry}>{fmtDate(lastEntry, lang, newest.precision)}</time>
         </p>
       </div>
       <nav aria-label={lang === "ja" ? "サイト内" : "Site"}>

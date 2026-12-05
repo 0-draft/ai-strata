@@ -27,7 +27,7 @@ const near = [...co.entries()].filter(([tg, n]) => pages.has(tg) && n >= 2).sort
   <h1>{topic.tag}</h1>
   <p class="facts">
     <span class="num">{t.events(topic.events.length)}</span>
-    <span class="kicker">{fmtDate(topic.first, lang)} – {fmtDate(topic.last, lang)}</span>
+    <span class="kicker">{fmtDate(topic.first, lang, topic.events[0].precision)} – {fmtDate(topic.last, lang, topic.events.at(-1)!.precision)}</span>
   </p>
   <ul class="split">
     {

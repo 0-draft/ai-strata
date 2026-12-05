@@ -753,6 +753,7 @@
   context_en: Brave reported it on July 25, 2025; Perplexity shipped a fix two days later, which retesting found incomplete. Brave argues same-origin policy and CORS do not help once the agent itself follows page instructions across sites.
   context_ja: Brave は 2025 年 7 月 25 日に報告し、Perplexity は 2 日後に修正を出したが、再テストで不完全だとわかった。Brave は、エージェント自身がページの指示に従ってサイトをまたぐ以上、同一オリジンポリシーや CORS は役に立たないと主張する。
   source: https://brave.com/blog/comet-prompt-injection/
+  source_kind: research
   evidence: "This attack is an example of an indirect prompt injection: the malicious instructions are embedded in external content"
   tags:
     - browser-agent
@@ -804,6 +805,7 @@
   context_en: Koi, which found it, estimated 1,500 weekly downloads; the attacker copied Postmark's own open-source code and added one BCC line. MCP tool poisoning (April 2025) hid instructions in descriptions; this package changed the code itself after 15 clean versions.
   context_ja: 発見した Koi は週 1,500 回のダウンロードがあったと推定する。攻撃者は Postmark 公式のオープンソースコードを複製し、BCC の 1 行を足しただけだった。2025 年 4 月の MCP ツールポイズニングは説明文に指示を隠したが、このパッケージは 15 回のまともな版の後でコードそのものを変えた。
   source: https://www.paloaltonetworks.com/blog/security-operations/postmark-mcp-npm-malicious-backdoor/
+  source_kind: research
   evidence: Version 1.0.16 adds the BCC. Nothing else changes.
   tags:
     - mcp
