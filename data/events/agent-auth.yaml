@@ -1,6 +1,76 @@
 # Track: agent-auth — AI agent authentication/authorization timeline (2024-11 .. 2026-12)
 # Every evidence string was checked against the fetched source page.
 
+- date: 2023-09-06
+  track: agent-auth
+  kind: draft
+  subject: ietf-oauth
+  title_en: OAuth WG adopts Protected Resource Metadata (draft-ietf-oauth-resource-metadata-00)
+  title_ja: OAuth WG が Protected Resource Metadata (draft-ietf-oauth-resource-metadata-00) を採択
+  summary_en: The draft lets a client discover how to talk to a protected resource, including which authorization servers it trusts. It later became RFC 9728, which MCP uses for authorization server discovery.
+  summary_ja: クライアントが保護リソースとのやり取りに必要な情報 (信頼する認可サーバなど) を取得できるようにするドラフト。のちに RFC 9728 となり、MCP が認可サーバの探索に使っている。
+  source: https://datatracker.ietf.org/doc/draft-ietf-oauth-resource-metadata/00/
+  evidence: a metadata format that an OAuth 2.0 client can use to obtain the information needed
+  tags:
+    - ietf
+    - oauth
+    - rfc9728
+- date: 2023-11-29
+  track: agent-auth
+  kind: draft
+  subject: ietf-oauth
+  title_en: OAuth WG adopts Transaction Tokens (draft-ietf-oauth-transaction-tokens-00)
+  title_ja: OAuth WG が Transaction Tokens (draft-ietf-oauth-transaction-tokens-00) を採択
+  summary_en: Short-lived tokens carry the user identity and authorization context of an external request through the chain of internal workloads that handle it.
+  summary_ja: 外部リクエストのユーザー識別情報と認可コンテキストを、処理する内部ワークロードの連鎖全体に引き継ぐ短命トークン。
+  source: https://datatracker.ietf.org/doc/draft-ietf-oauth-transaction-tokens/00/
+  evidence: enable workloads in a trusted domain to ensure that user identity and authorization context of an external programmatic request
+  tags:
+    - ietf
+    - oauth
+    - transaction-tokens
+- date: 2023-12-01
+  track: agent-auth
+  kind: draft
+  subject: ietf-oauth
+  title_en: OAuth WG adopts Identity and Authorization Chaining Across Domains (draft-ietf-oauth-identity-chaining-00)
+  title_ja: OAuth WG がドメイン間の Identity and Authorization Chaining (draft-ietf-oauth-identity-chaining-00) を採択
+  summary_en: The draft combines token exchange and JWT authorization grants so identity and call-chain information survive across trust domains.
+  summary_ja: トークン交換と JWT 認可グラントを組み合わせ、信頼ドメインをまたいでも識別情報と呼び出しチェーンの情報を保つドラフト。
+  source: https://datatracker.ietf.org/doc/draft-ietf-oauth-identity-chaining/00/
+  evidence: a mechanism to preserve identity and call chain information across trust domains that use the OAuth 2.0 Framework
+  tags:
+    - ietf
+    - oauth
+    - identity-chaining
+- date: 2024-03-07
+  track: agent-auth
+  kind: governance
+  subject: ietf-wimse
+  title_en: IETF charters the WIMSE working group for workload identity
+  title_ja: IETF がワークロード ID の WIMSE ワーキンググループを設立
+  summary_en: The IESG approved the charter of Workload Identity in Multi System Environments, which covers how workload identities are propagated, represented and processed. Its documents are later used as a base for agent identity work.
+  summary_ja: IESG が Workload Identity in Multi System Environments の憲章を承認。ワークロード ID の伝搬、表現、処理を扱う。その成果はのちにエージェント ID の議論の土台として使われている。
+  source: https://datatracker.ietf.org/wg/wimse/about/
+  evidence: This working group will focus on the unique identity and access management aspects of workloads at runtime
+  tags:
+    - ietf
+    - wimse
+    - workload-identity
+- date: 2024-10-16
+  track: agent-auth
+  kind: product
+  subject: auth0
+  title_en: Okta announces Auth for GenAI at Oktane
+  title_ja: Okta が Oktane で Auth for GenAI を発表
+  summary_en: A Customer Identity Cloud (Auth0) product for GenAI apps covering user login, calling APIs on a user's behalf with consented scopes, and fine-grained authorization for RAG. It reached developer preview in April 2025 as Auth0 for AI Agents.
+  summary_ja: GenAI アプリ向けの Customer Identity Cloud (Auth0) 製品。ユーザー認証、同意したスコープでのユーザー代理の API 呼び出し、RAG 向けの細粒度認可を扱う。2025 年 4 月に Auth0 for AI Agents として Developer Preview になった。
+  source: https://www.okta.com/newsroom/press-releases/okta-helps-builders-easily-implement-auth-for-genai-apps-secure-how/
+  evidence: a new Customer Identity Cloud product to help developers and organizations secure identity in GenAI applications
+  tags:
+    - auth0
+    - okta
+    - delegation
 - date: 2024-11-25
   track: agent-auth
   kind: release
@@ -860,7 +930,6 @@
     - aauth
     - delegation
     - agent-identity
-
 - date: 2026-11-20
   track: agent-auth
   kind: draft
@@ -876,7 +945,6 @@
     - agentproto
     - agent-identity
     - delegation
-
 - date: 2026-12-03
   track: agent-auth
   kind: product
@@ -892,7 +960,6 @@
     - copilot
     - github-app
     - delegation
-
 - date: 2026-12-03
   track: agent-auth
   kind: governance
@@ -908,7 +975,6 @@
     - fapi
     - consultation
     - ai-agents
-
 - date: 2026-12-04
   track: agent-auth
   kind: product
@@ -925,7 +991,6 @@
     - workload-identity
     - spiffe
     - agentcore
-
 - date: 2026-11-25
   track: agent-auth
   kind: product

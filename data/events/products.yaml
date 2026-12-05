@@ -15,6 +15,20 @@
     - chatgpt
     - chat
     - launch
+- date: 2023-02-01
+  track: products
+  kind: pricing
+  subject: openai
+  title_en: OpenAI launches ChatGPT Plus at $20 a month
+  title_ja: OpenAI が月額 20 ドルの ChatGPT Plus を開始
+  summary_en: The first paid ChatGPT plan offers access during peak times, faster responses and priority access to new features, while free access continues.
+  summary_ja: ChatGPT 初の有料プラン。混雑時のアクセス、高速な応答、新機能の優先提供が付く。無料版も継続。
+  source: https://openai.com/index/chatgpt-plus/
+  evidence: The new subscription plan, ChatGPT Plus, will be available for $20/month
+  tags:
+    - chatgpt
+    - pricing
+    - subscription
 - date: 2023-02-06
   track: products
   kind: agent
@@ -191,6 +205,62 @@
   tags:
     - llama
     - open-weights
+- date: 2023-07-18
+  track: products
+  kind: pricing
+  subject: microsoft
+  title_en: Microsoft prices Microsoft 365 Copilot at $30 per user per month
+  title_ja: Microsoft が Microsoft 365 Copilot を 1 ユーザー月額 30 ドルに設定
+  summary_en: At Inspire, Microsoft set the commercial price of Microsoft 365 Copilot and put Bing Chat Enterprise into preview.
+  summary_ja: Inspire で Microsoft 365 Copilot の法人向け価格を発表し、Bing Chat Enterprise をプレビュー公開した。
+  source: https://blogs.microsoft.com/blog/2023/07/18/furthering-our-ai-ambitions-announcing-bing-chat-enterprise-and-microsoft-365-copilot-pricing/
+  evidence: Microsoft 365 Copilot will be available for commercial customers for $30 per user per month
+  tags:
+    - copilot
+    - microsoft
+    - pricing
+    - enterprise
+- date: 2023-08-28
+  track: products
+  kind: platform
+  subject: openai
+  title_en: OpenAI launches ChatGPT Enterprise
+  title_ja: OpenAI が ChatGPT Enterprise を開始
+  summary_en: A business tier with enterprise security and privacy controls, unlimited faster GPT-4, longer context and advanced data analysis. OpenAI says teams in over 80% of Fortune 500 companies had adopted ChatGPT.
+  summary_ja: 企業向けのセキュリティとプライバシー管理、無制限で高速な GPT-4、長いコンテキスト、高度なデータ分析を備えた法人プラン。OpenAI によると Fortune 500 企業の 80% 超のチームが ChatGPT を導入済みだった。
+  source: https://openai.com/index/introducing-chatgpt-enterprise/
+  evidence: offers enterprise-grade security and privacy, unlimited higher-speed GPT-4 access
+  tags:
+    - chatgpt
+    - enterprise
+- date: 2023-09-19
+  track: products
+  kind: agent
+  subject: google
+  title_en: Bard Extensions connect Bard to Gmail, Docs, Drive and other Google services
+  title_ja: Bard Extensions で Bard が Gmail、Docs、Drive などの Google サービスとつながる
+  summary_en: Bard could pull information from a user's Gmail, Docs and Drive as well as Maps, YouTube, Flights and Hotels inside one conversation.
+  summary_ja: 1 つの会話の中で、ユーザーの Gmail、Docs、Drive や Maps、YouTube、Flights、Hotels から情報を取り出せるようになった。
+  source: https://blog.google/products/bard/google-bard-new-features-update-sept-2023/
+  evidence: Today we're launching Bard Extensions in English, a completely new way to interact and collaborate with Bard
+  tags:
+    - bard
+    - google
+    - tools
+- date: 2023-09-25
+  track: products
+  kind: model
+  subject: openai
+  title_en: ChatGPT can now see, hear and speak
+  title_ja: ChatGPT が画像入力と音声会話に対応
+  summary_en: OpenAI rolled out voice conversations and image input in ChatGPT to Plus and Enterprise users.
+  summary_ja: OpenAI が音声会話と画像入力を ChatGPT の Plus と Enterprise ユーザーに順次提供した。
+  source: https://openai.com/index/chatgpt-can-now-see-hear-and-speak/
+  evidence: We are beginning to roll out new voice and image capabilities in ChatGPT.
+  tags:
+    - chatgpt
+    - multimodal
+    - voice
 - date: 2023-09-27
   track: products
   kind: model
@@ -204,6 +274,20 @@
   tags:
     - mistral
     - open-weights
+- date: 2023-09-28
+  track: products
+  kind: platform
+  subject: aws
+  title_en: Amazon Bedrock becomes generally available
+  title_ja: Amazon Bedrock が一般提供開始
+  summary_en: AWS's managed service for foundation models from AI21 Labs, Anthropic, Cohere, Stability AI and Amazon reached GA, with Llama 2 announced as coming. Agents for Bedrock stayed in preview.
+  summary_ja: AI21 Labs、Anthropic、Cohere、Stability AI、Amazon の基盤モデルを使える AWS のマネージドサービスが GA に。Llama 2 の追加も予告。Agents for Bedrock はプレビューのまま。
+  source: https://aws.amazon.com/blogs/aws/amazon-bedrock-is-now-generally-available-build-and-scale-generative-ai-applications-with-foundation-models/
+  evidence: Today, I'm happy to announce that Amazon Bedrock is now generally available!
+  tags:
+    - aws
+    - cloud
+    - ga
 - date: 2023-11-06
   track: products
   kind: platform
@@ -232,6 +316,20 @@
     - devday
     - assistants-api
     - gpt-4-turbo
+- date: 2023-11-21
+  track: products
+  kind: model
+  subject: anthropic
+  title_en: Anthropic releases Claude 2.1 with a 200K-token context window
+  title_ja: Anthropic が 200K トークンのコンテキストを持つ Claude 2.1 を公開
+  summary_en: Claude 2.1 doubled the context window to 200K tokens and added system prompts and a beta of tool use. Anthropic says false statements fell by half compared with Claude 2.0.
+  summary_ja: コンテキストを 200K トークンに倍増し、システムプロンプトとツール使用のベータを追加。Anthropic によると誤った記述は Claude 2.0 の半分に減った。
+  source: https://www.anthropic.com/news/claude-2-1
+  evidence: an industry-leading 200K token context window, significant reductions in rates of model hallucination
+  tags:
+    - claude
+    - anthropic
+    - long-context
 - date: 2023-12-06
   track: products
   kind: model
@@ -245,6 +343,20 @@
   tags:
     - gemini
     - multimodal
+- date: 2023-12-11
+  track: products
+  kind: model
+  subject: mistral
+  title_en: Mistral AI releases Mixtral 8x7B, an open-weight mixture-of-experts model
+  title_ja: Mistral AI がオープンウェイトの MoE モデル Mixtral 8x7B を公開
+  summary_en: A sparse mixture-of-experts model under Apache 2.0 with 46.7B total parameters, 12.9B used per token. Mistral says it matches or beats GPT-3.5 on most standard benchmarks.
+  summary_ja: Apache 2.0 のスパース MoE モデル。総パラメータ 46.7B のうちトークンごとに 12.9B を使う。Mistral によると主要ベンチマークの多くで GPT-3.5 と同等以上。
+  source: https://mistral.ai/news/mixtral-of-experts
+  evidence: a high-quality sparse mixture of experts model (SMoE) with open weights. Licensed under Apache 2.0.
+  tags:
+    - mistral
+    - open-weights
+    - moe
 - date: 2024-01-10
   track: products
   kind: platform
@@ -273,6 +385,19 @@
     - gemini
     - bard
     - rebrand
+- date: 2024-02-13
+  track: products
+  kind: agent
+  subject: openai
+  title_en: OpenAI starts testing memory in ChatGPT
+  title_ja: OpenAI が ChatGPT のメモリ機能のテストを開始
+  summary_en: ChatGPT began remembering details across conversations, with controls to view, delete or turn off what it remembers.
+  summary_ja: ChatGPT が会話をまたいで情報を覚えるようになった。覚えた内容の確認、削除、無効化もできる。
+  source: https://openai.com/index/memory-and-new-controls-for-chatgpt/
+  evidence: Remembering things you discuss across all chats saves you from having to repeat information
+  tags:
+    - chatgpt
+    - memory
 - date: 2024-02-15
   track: products
   kind: model
@@ -312,6 +437,62 @@
   tags:
     - devin
     - coding-agent
+- date: 2024-03-17
+  track: products
+  kind: model
+  subject: xai
+  title_en: xAI releases the weights of Grok-1
+  title_ja: xAI が Grok-1 の重みを公開
+  summary_en: xAI published the base checkpoint and architecture of Grok-1, a 314B-parameter mixture-of-experts model not fine-tuned for dialogue.
+  summary_ja: 314B パラメータの MoE モデル Grok-1 のベースチェックポイントとアーキテクチャを公開。対話向けの調整はしていない。
+  source: https://x.ai/news/grok-os
+  evidence: Grok-1 is a 314 billion parameter Mixture-of-Experts model trained from scratch by xAI
+  tags:
+    - xai
+    - open-weights
+    - moe
+- date: 2024-04-18
+  track: products
+  kind: model
+  subject: meta
+  title_en: Meta releases Llama 3 in 8B and 70B sizes
+  title_ja: Meta が Llama 3 の 8B と 70B を公開
+  summary_en: The first two Llama 3 models shipped as pretrained and instruction-tuned versions, and Meta AI moved onto Llama 3. Meta calls them the best open source models of their class.
+  summary_ja: Llama 3 の最初の 2 モデルを事前学習版と指示調整版で公開し、Meta AI も Llama 3 ベースに。Meta は同クラス最高のオープンソースモデルだとしている。
+  source: https://ai.meta.com/blog/meta-llama-3/
+  evidence: This release features pretrained and instruction-fine-tuned language models with 8B and 70B parameters
+  tags:
+    - llama
+    - meta
+    - open-weights
+- date: 2024-04-23
+  track: products
+  kind: model
+  subject: microsoft
+  title_en: Microsoft introduces Phi-3 small language models
+  title_ja: Microsoft が小型言語モデル Phi-3 を発表
+  summary_en: Phi-3-mini (3.8B) shipped with 4K and 128K context variants on Azure, Hugging Face and Ollama, aimed at running on laptops and phones.
+  summary_ja: Phi-3-mini (3.8B) を 4K と 128K のコンテキスト版で Azure、Hugging Face、Ollama に公開。ノート PC やスマートフォンでの実行を想定。
+  source: https://azure.microsoft.com/en-us/blog/introducing-phi-3-redefining-whats-possible-with-slms/
+  evidence: Phi-3-mini is available in two context-length variants—4K and 128K tokens.
+  tags:
+    - microsoft
+    - small-model
+    - open-weights
+- date: 2024-04-29
+  track: products
+  kind: agent
+  subject: github
+  title_en: GitHub opens the Copilot Workspace technical preview
+  title_ja: GitHub が Copilot Workspace のテクニカルプレビューを開始
+  summary_en: A task-centric environment where Copilot agents go from an issue to a plan, code and tests in natural language, with the developer editing each step.
+  summary_ja: Issue から計画、コード、テストまでを自然言語で進めるタスク中心の環境。各段階は開発者が編集できる。
+  source: https://github.blog/news-insights/product-news/github-copilot-workspace/
+  evidence: Within Copilot Workspace, developers can now brainstorm, plan, build, test, and run code in natural language.
+  tags:
+    - copilot
+    - github
+    - coding-agent
 - date: 2024-05-13
   track: products
   kind: model
@@ -326,6 +507,62 @@
     - gpt-4o
     - voice
     - multimodal
+- date: 2024-05-14
+  track: products
+  kind: model
+  subject: google
+  title_en: Google I/O 2024 brings Gemini 1.5 Flash and previews Project Astra
+  title_ja: Google I/O 2024 で Gemini 1.5 Flash を発表し、Project Astra を披露
+  summary_en: Gemini 1.5 Flash is a lighter, cheaper model with a 1M-token context, 1.5 Pro gets a 2M-token waitlist, and Project Astra is shown as Google's vision for AI assistants.
+  summary_ja: 1M トークンのコンテキストを持つ軽量で安価な Gemini 1.5 Flash を発表。1.5 Pro は 2M トークン版をウェイトリストで提供。Project Astra を将来の AI アシスタント像として披露した。
+  source: https://blog.google/technology/ai/google-gemini-update-flash-ai-assistant-io-2024/
+  evidence: "today, we're introducing Gemini 1.5 Flash: a model that's lighter-weight than 1.5 Pro"
+  tags:
+    - gemini
+    - google
+    - long-context
+- date: 2024-05-21
+  track: products
+  kind: platform
+  subject: github
+  title_en: GitHub introduces Copilot Extensions
+  title_ja: GitHub が Copilot Extensions を発表
+  summary_en: Third-party tools from Docker, Sentry, Stripe, Azure and others can be called from Copilot Chat, and organizations can build private extensions for internal tools.
+  summary_ja: Docker、Sentry、Stripe、Azure などの外部ツールを Copilot Chat から呼べるようになり、組織は社内ツール向けのプライベート拡張も作れる。
+  source: https://github.blog/news-insights/product-news/introducing-github-copilot-extensions/
+  evidence: Today, we're introducing GitHub Copilot Extensions to bring the world's knowledge into the most widely adopted AI developer tool
+  tags:
+    - copilot
+    - github
+    - tools
+- date: 2024-05-30
+  track: products
+  kind: protocol
+  subject: anthropic
+  title_en: Claude tool use becomes generally available
+  title_ja: Claude のツール使用が一般提供開始
+  summary_en: Tool use reached GA across the Claude 3 family on the Anthropic API, Amazon Bedrock and Google Cloud Vertex AI.
+  summary_ja: ツール使用が Claude 3 ファミリー全体で、Anthropic API、Amazon Bedrock、Google Cloud Vertex AI で GA になった。
+  source: https://www.anthropic.com/news/tool-use-ga
+  evidence: is now generally available across the entire Claude 3 model family on the Anthropic Messages API
+  tags:
+    - claude
+    - tool-use
+    - ga
+- date: 2024-06-10
+  track: products
+  kind: platform
+  subject: apple
+  title_en: Apple announces Apple Intelligence, with ChatGPT built into Siri and system tools
+  title_ja: Apple が Apple Intelligence を発表。Siri やシステム機能に ChatGPT を統合
+  summary_en: On-device and Private Cloud Compute models come to iOS 18, iPadOS 18 and macOS Sequoia, and Siri can hand questions to ChatGPT after asking the user.
+  summary_ja: オンデバイスと Private Cloud Compute のモデルを iOS 18、iPadOS 18、macOS Sequoia に搭載。Siri はユーザーに確認したうえで質問を ChatGPT に渡せる。
+  source: https://www.apple.com/newsroom/2024/06/introducing-apple-intelligence-for-iphone-ipad-and-mac/
+  evidence: Apple is integrating ChatGPT access into experiences within iOS 18, iPadOS 18, and macOS Sequoia
+  tags:
+    - apple
+    - chatgpt
+    - os
 - date: 2024-06-21
   track: products
   kind: model
@@ -340,6 +577,20 @@
     - claude
     - artifacts
     - ui
+- date: 2024-06-25
+  track: products
+  kind: agent
+  subject: anthropic
+  title_en: Anthropic adds Projects to Claude.ai
+  title_ja: Anthropic が Claude.ai に Projects を追加
+  summary_en: Pro and Team users can group chats with a 200K-token knowledge base and custom instructions per project, and share chats with teammates.
+  summary_ja: Pro と Team ユーザーは、200K トークンのナレッジとプロジェクトごとのカスタム指示でチャットをまとめ、チームと共有できる。
+  source: https://www.anthropic.com/news/projects
+  evidence: Claude.ai Pro and Team users can now organize their chats into Projects
+  tags:
+    - claude
+    - claude-ai
+    - context
 - date: 2024-07-18
   track: products
   kind: pricing
@@ -366,6 +617,20 @@
   tags:
     - llama
     - open-weights
+- date: 2024-08-06
+  track: products
+  kind: protocol
+  subject: openai
+  title_en: OpenAI adds Structured Outputs to its API
+  title_ja: OpenAI が API に Structured Outputs を追加
+  summary_en: Responses and function calls can be constrained to match a developer-supplied JSON Schema exactly, going beyond the earlier JSON mode.
+  summary_ja: 応答や関数呼び出しを開発者指定の JSON Schema に厳密に一致させられるようになった。従来の JSON モードより一歩進んだ。
+  source: https://openai.com/index/introducing-structured-outputs-in-the-api/
+  evidence: model outputs now reliably adhere to developer-supplied JSON Schemas
+  tags:
+    - api
+    - function-calling
+    - openai
 - date: 2024-09-12
   track: products
   kind: model
@@ -379,6 +644,46 @@
   tags:
     - o1
     - reasoning
+- date: 2024-09-19
+  track: products
+  kind: model
+  subject: alibaba
+  title_en: Alibaba's Qwen team releases Qwen2.5 open-weight models
+  title_ja: Alibaba の Qwen チームが Qwen2.5 のオープンウェイトモデルを公開
+  summary_en: Qwen2.5 shipped in many sizes alongside Qwen2.5-Coder and Qwen2.5-Math, mostly under Apache 2.0. The team calls it possibly the largest open source release in history.
+  summary_ja: Qwen2.5 を多数のサイズで公開し、Qwen2.5-Coder と Qwen2.5-Math も同時に出した。大半は Apache 2.0。チームは史上最大級のオープンソース公開だとしている。
+  source: https://qwenlm.github.io/blog/qwen2.5/
+  evidence: Our latest release features the LLMs Qwen2.5, along with specialized models for coding, Qwen2.5-Coder, and mathematics, Qwen2.5-Math
+  tags:
+    - qwen
+    - open-weights
+- date: 2024-10-01
+  track: products
+  kind: platform
+  subject: openai
+  title_en: OpenAI opens the Realtime API in public beta
+  title_ja: OpenAI が Realtime API をパブリックベータで公開
+  summary_en: At DevDay 2024, paid developers got low-latency speech-to-speech over a persistent connection, similar to ChatGPT's Advanced Voice Mode.
+  summary_ja: DevDay 2024 で、有料開発者が常時接続の低遅延な音声対音声 API を使えるようになった。ChatGPT の Advanced Voice Mode に近い体験。
+  source: https://openai.com/index/introducing-the-realtime-api/
+  evidence: introducing a public beta of the Realtime API, enabling all paid developers to build low-latency, multimodal experiences
+  tags:
+    - openai
+    - voice
+    - devday
+- date: 2024-10-03
+  track: products
+  kind: agent
+  subject: openai
+  title_en: OpenAI introduces canvas in ChatGPT
+  title_ja: OpenAI が ChatGPT に canvas を導入
+  summary_en: A side-by-side editing surface for writing and code, rolled out in beta to Plus and Team users.
+  summary_ja: 文章とコードを横並びで編集する画面。Plus と Team ユーザーにベータ提供した。
+  source: https://openai.com/index/introducing-canvas/
+  evidence: We're introducing canvas, a new interface for working with ChatGPT on writing and coding projects that go beyond simple chat.
+  tags:
+    - chatgpt
+    - ui
 - date: 2024-10-22
   track: products
   kind: agent
@@ -432,6 +737,19 @@
     - windsurf
     - ide
     - coding-agent
+- date: 2024-11-20
+  track: products
+  kind: model
+  subject: deepseek
+  title_en: DeepSeek previews its R1-Lite reasoning model
+  title_ja: DeepSeek が推論モデル R1-Lite をプレビュー公開
+  summary_en: DeepSeek-R1-Lite-Preview went live on chat.deepseek.com with a visible thought process. DeepSeek claims o1-preview-level results on AIME and MATH and promised open-source models.
+  summary_ja: 思考過程が見える DeepSeek-R1-Lite-Preview を chat.deepseek.com で公開。DeepSeek は AIME と MATH で o1-preview 並みとし、オープンソース版を予告した。
+  source: https://api-docs.deepseek.com/news/news1120
+  evidence: o1-preview-level performance on AIME & MATH benchmarks
+  tags:
+    - deepseek
+    - reasoning
 - date: 2024-12-05
   track: products
   kind: pricing
@@ -445,6 +763,20 @@
   tags:
     - pricing
     - subscription
+- date: 2024-12-09
+  track: products
+  kind: model
+  subject: openai
+  title_en: OpenAI releases Sora to ChatGPT Plus and Pro users
+  title_ja: OpenAI が Sora を ChatGPT Plus と Pro ユーザーに公開
+  summary_en: Sora Turbo became a standalone video product at sora.com, generating clips up to 1080p and 20 seconds.
+  summary_ja: Sora Turbo を sora.com で単体の動画生成製品として公開。最大 1080p、20 秒の動画を生成できる。
+  source: https://openai.com/index/sora-is-here/
+  evidence: We're releasing it today as a standalone product at Sora.com to ChatGPT Plus and Pro users.
+  tags:
+    - openai
+    - multimodal
+    - launch
 - date: 2024-12-11
   track: products
   kind: model
@@ -458,6 +790,20 @@
   tags:
     - gemini
     - agents
+- date: 2024-12-17
+  track: products
+  kind: model
+  subject: openai
+  title_en: OpenAI brings o1 to the API with function calling and Structured Outputs
+  title_ja: OpenAI が関数呼び出しと Structured Outputs 対応の o1 を API に提供
+  summary_en: The o1 reasoning model reached the API for tier-5 developers, alongside cheaper Realtime API audio, WebRTC support and preference fine-tuning.
+  summary_ja: 推論モデル o1 を Tier 5 の開発者向けに API で提供。あわせて Realtime API の音声値下げ、WebRTC 対応、Preference Fine-Tuning も発表した。
+  source: https://openai.com/index/o1-and-new-tools-for-developers/
+  evidence: OpenAI o1 in the API, with support for function calling, developer messages, Structured Outputs, and vision capabilities
+  tags:
+    - o1
+    - reasoning
+    - api
 - date: 2024-12-18
   track: products
   kind: pricing
@@ -1299,7 +1645,6 @@
     - copilot
     - pricing
     - multi-agent
-
 - date: 2026-12-03
   track: products
   kind: platform

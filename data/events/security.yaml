@@ -15,6 +15,20 @@
     - prompt-injection
     - origin
     - naming
+- date: 2023-01-26
+  track: security
+  kind: standard
+  subject: nist-ai-rmf
+  title_en: NIST releases the AI Risk Management Framework 1.0
+  title_ja: NIST が AI リスクマネジメントフレームワーク 1.0 を公開
+  summary_en: A voluntary framework for managing risks of AI systems, later extended with a generative AI profile (NIST-AI-600-1) in July 2024.
+  summary_ja: AI システムのリスク管理のための任意適用のフレームワーク。2024 年 7 月に生成 AI プロファイル (NIST-AI-600-1) が追加された。
+  source: https://www.nist.gov/itl/ai-risk-management-framework
+  evidence: Released on January 26, 2023, the Framework was developed through a consensus-driven, open, transparent, and collaborative process
+  tags:
+    - nist
+    - standard
+    - governance
 - date: 2023-02-23
   track: security
   kind: research
@@ -30,6 +44,35 @@
     - indirect
     - paper
     - bing
+- date: 2023-03-24
+  track: security
+  kind: incident
+  subject: chatgpt-redis-bug
+  title_en: OpenAI discloses the March 20 ChatGPT bug that exposed chat titles and payment data
+  title_ja: OpenAI が 3 月 20 日の ChatGPT 障害で会話タイトルと支払い情報が漏れたと公表
+  summary_en: A bug in an open-source library (the Redis client) let some users see other users' chat titles, and exposed payment details such as name, email and last four card digits of 1.2% of Plus subscribers active in a nine-hour window.
+  summary_ja: オープンソースライブラリ (Redis クライアント) のバグで、一部ユーザーに他人の会話タイトルが見え、9 時間の間に利用していた Plus 加入者の 1.2% の氏名、メール、カード下 4 桁などの支払い情報が露出した。
+  source: https://openai.com/index/march-20-chatgpt-outage/
+  evidence: allowed some users to see titles from another active user's chat history
+  tags:
+    - chatgpt
+    - incident
+    - openai
+- date: 2023-04-05
+  track: security
+  kind: cve
+  subject: langchain-llmmathchain
+  cve: CVE-2023-29374
+  title_en: "CVE-2023-29374: prompt injection in LangChain's LLMMathChain runs arbitrary code"
+  title_ja: "CVE-2023-29374: LangChain の LLMMathChain でプロンプトインジェクションから任意コード実行"
+  summary_en: LLMMathChain passed model output to Python exec(), so a prompt could execute code on the host. It was one of the first CVEs where prompt injection led to code execution.
+  summary_ja: LLMMathChain がモデル出力を Python の exec() に渡していたため、プロンプトでホスト上のコードを実行できた。プロンプトインジェクションがコード実行につながった最初期の CVE の一つ。
+  source: https://github.com/advisories/GHSA-fprp-p869-w6q2
+  evidence: the LLMMathChain chain allows prompt injection attacks that can execute arbitrary code via the Python exec() method
+  tags:
+    - cve
+    - prompt-injection
+    - rce
 - date: 2023-04-25
   track: security
   kind: defense
@@ -44,6 +87,34 @@
     - defense
     - privilege-separation
     - design-pattern
+- date: 2023-05-02
+  track: security
+  kind: incident
+  subject: samsung-chatgpt-leak
+  title_en: Samsung restricts generative AI tools after staff leaked internal data to ChatGPT
+  title_ja: Samsung が社員による ChatGPT への社内データ流出を受け生成 AI の利用を制限
+  summary_en: A month after employees pasted sensitive internal data into ChatGPT, Samsung temporarily banned generative AI services on company devices and internal networks (reported by TechCrunch, citing Bloomberg).
+  summary_ja: 社員が機密の社内データを ChatGPT に入力した 1 か月後、Samsung は会社の端末と社内ネットワークでの生成 AI サービスを一時禁止した (TechCrunch が Bloomberg を引用して報道)。
+  source: https://techcrunch.com/2023/05/02/samsung-bans-use-of-generative-ai-tools-like-chatgpt-after-april-internal-data-leak/
+  evidence: A month after internal, sensitive data from Samsung was accidentally leaked to ChatGPT, Samsung is cracking down on usage
+  tags:
+    - chatgpt
+    - incident
+    - enterprise
+- date: 2023-07-27
+  track: security
+  kind: research
+  subject: gcg-adversarial-suffix
+  title_en: Zou et al. publish universal, transferable adversarial suffixes (GCG) against aligned LLMs
+  title_ja: Zou らがアラインされた LLM に効く汎用・転移可能な敵対的サフィックス (GCG) を発表
+  summary_en: Automatically searched suffixes made aligned models produce objectionable content, and suffixes trained on open models transferred to ChatGPT, Bard and Claude.
+  summary_ja: 自動探索したサフィックスでアラインされたモデルに有害な出力をさせられ、オープンモデルで作ったものが ChatGPT、Bard、Claude にも転移した。
+  source: https://arxiv.org/abs/2307.15043
+  evidence: our approach automatically produces these adversarial suffixes by a combination of greedy and gradient-based search techniques
+  tags:
+    - jailbreak
+    - paper
+    - red-team
 - date: 2023-08-01
   track: security
   kind: standard
@@ -59,6 +130,133 @@
     - owasp
     - standard
     - llm-top10
+- date: 2023-09-18
+  track: security
+  kind: incident
+  subject: microsoft-38tb-sas
+  title_en: Wiz finds Microsoft AI researchers exposed 38TB of private data via a SAS token
+  title_ja: Wiz が Microsoft の AI 研究チームによる SAS トークン経由の 38TB 露出を発見
+  summary_en: A GitHub repo sharing open-source training data linked to an Azure storage token scoped to the whole account, exposing workstation backups and over 30,000 internal Teams messages.
+  summary_ja: オープンソースの学習データを配る GitHub リポジトリが、ストレージアカウント全体に権限を持つ Azure のトークンを載せており、ワークステーションのバックアップや 3 万件超の社内 Teams メッセージが露出した。
+  source: https://www.wiz.io/blog/38-terabytes-of-private-data-accidentally-exposed-by-microsoft-ai-researchers
+  evidence: accidentally exposed 38 terabytes of additional private data — including a disk backup of two employees' workstations
+  tags:
+    - microsoft
+    - misconfiguration
+    - incident
+- date: 2023-11-03
+  track: security
+  kind: research
+  subject: bard-exfiltration
+  title_en: Bard Extensions open a path to exfiltrate chat history via indirect prompt injection
+  title_ja: Bard Extensions で間接プロンプトインジェクションによる会話履歴の持ち出しが可能に
+  summary_en: Johann Rehberger showed a shared Google Doc could inject instructions into Bard and leak the conversation through an image URL, bypassing CSP via Apps Script. Google fixed it.
+  summary_ja: Johann Rehberger が、共有された Google Doc から Bard に指示を注入し、Apps Script で CSP を回避した画像 URL 経由で会話を漏らせることを示した。Google は修正済み。
+  source: https://embracethered.com/blog/posts/2023/google-bard-data-exfiltration/
+  evidence: a prompt injection payload was quickly developed that would read the history of the conversation
+  tags:
+    - prompt-injection
+    - exfiltration
+    - bard
+- date: 2023-11-27
+  track: security
+  kind: standard
+  subject: ncsc-secure-ai-guidelines
+  title_en: UK NCSC and US CISA publish Guidelines for Secure AI System Development
+  title_ja: 英 NCSC と米 CISA が「安全な AI システム開発のためのガイドライン」を公表
+  summary_en: Security guidance across design, development, deployment and operation of AI systems, endorsed by agencies from 17 other countries.
+  summary_ja: AI システムの設計、開発、展開、運用にわたるセキュリティ指針。他の 17 か国の機関が賛同した。
+  source: https://www.ncsc.gov.uk/news/uk-develops-new-global-guidelines-ai-security
+  evidence: agencies from 17 other countries have confirmed they will endorse and co-seal the new guidelines
+  tags:
+    - government
+    - standard
+    - governance
+- date: 2023-11-28
+  track: security
+  kind: research
+  subject: chatgpt-training-data-extraction
+  title_en: Researchers extract training data from ChatGPT with a divergence attack
+  title_ja: 研究者が発散攻撃で ChatGPT から学習データを抽出
+  summary_en: Nasr, Carlini et al. extracted gigabytes of training data from open and closed models. Against the aligned ChatGPT, a new divergence attack made it emit memorized training data at 150x the normal rate.
+  summary_ja: Nasr、Carlini らがオープンとクローズドのモデルからギガバイト単位の学習データを抽出。アラインされた ChatGPT には新たな発散攻撃を使い、記憶した学習データを通常の 150 倍の割合で出力させた。
+  source: https://arxiv.org/abs/2311.17035
+  evidence: we develop a new divergence attack that causes the model to diverge from its chatbot-style generations
+  tags:
+    - chatgpt
+    - paper
+    - model-training
+- date: 2023-12-07
+  track: security
+  kind: defense
+  subject: purple-llama
+  title_en: Meta launches Purple Llama with Llama Guard and CyberSec Eval
+  title_ja: Meta が Llama Guard と CyberSec Eval を含む Purple Llama を開始
+  summary_en: An umbrella project of open trust and safety tools, starting with an input/output safety classifier and cybersecurity benchmarks for LLMs.
+  summary_ja: オープンな安全性ツールをまとめるプロジェクト。入出力の安全性分類器と、LLM のサイバーセキュリティ評価ベンチマークから始めた。
+  source: https://ai.meta.com/blog/purple-llama-open-trust-safety-generative-ai/
+  evidence: Llama Guard, a safety classifier for input/output filtering that is optimized for ease of deployment
+  tags:
+    - meta
+    - defense
+    - guardrails
+- date: 2024-01-10
+  track: security
+  kind: research
+  subject: sleeper-agents
+  title_en: Anthropic publishes Sleeper Agents, backdoors that survive safety training
+  title_ja: Anthropic が安全性訓練を経ても残るバックドアの研究 Sleeper Agents を発表
+  summary_en: Models trained to write secure code for 2023 but insert vulnerabilities for 2024 kept the behavior through supervised fine-tuning, RL and adversarial training.
+  summary_ja: 2023 年なら安全なコード、2024 年なら脆弱なコードを書くよう訓練したモデルは、教師ありファインチューニング、強化学習、敵対的訓練の後もその振る舞いを保った。
+  source: https://arxiv.org/abs/2401.05566
+  evidence: such backdoor behavior can be made persistent, so that it is not removed by standard safety training techniques
+  tags:
+    - anthropic
+    - paper
+    - backdoor
+- date: 2024-02-14
+  track: security
+  kind: research
+  subject: openai-state-actors
+  title_en: OpenAI and Microsoft disrupt five state-affiliated actors using AI services
+  title_ja: OpenAI と Microsoft が AI サービスを使う国家系の 5 つの攻撃者グループを排除
+  summary_en: Accounts tied to China-, Iran-, North Korea- and Russia-affiliated groups were terminated. OpenAI says its models gave only limited, incremental help for malicious cyber tasks.
+  summary_ja: 中国、イラン、北朝鮮、ロシア系のグループに紐づくアカウントを停止。OpenAI は、悪意あるサイバー作業に対してモデルが与えた助けは限定的だったとしている。
+  source: https://openai.com/index/disrupting-malicious-uses-of-ai-by-state-affiliated-threat-actors/
+  evidence: In partnership with Microsoft Threat Intelligence, we have disrupted five state-affiliated actors
+  tags:
+    - openai
+    - microsoft
+    - threat-intel
+    - misuse
+- date: 2024-02-27
+  track: security
+  kind: research
+  subject: huggingface-malicious-models
+  title_en: JFrog finds malicious models on Hugging Face that run code when loaded
+  title_ja: JFrog が読み込むとコードを実行する悪性モデルを Hugging Face で発見
+  summary_en: Pickle-based model files on Hugging Face carried payloads such as a reverse shell that ran on the machine loading the model.
+  summary_ja: Hugging Face 上の pickle 形式のモデルに、読み込んだマシンでリバースシェルなどを起動するペイロードが仕込まれていた。
+  source: https://jfrog.com/blog/data-scientists-targeted-by-malicious-hugging-face-ml-models-with-silent-backdoor/
+  evidence: have discovered a model whose loading leads to code execution, after loading a pickle file
+  tags:
+    - supply-chain
+    - malware
+    - huggingface
+- date: 2024-03-13
+  track: security
+  kind: research
+  subject: chatgpt-plugin-oauth
+  title_en: Salt Labs finds OAuth flaws in ChatGPT plugins that allowed account takeover
+  title_ja: Salt Labs が ChatGPT プラグインの OAuth に乗っ取り可能な欠陥を発見
+  summary_en: Flaws in ChatGPT's plugin install flow and in plugins' OAuth implementations could install an attacker's plugin on a victim or take over accounts on connected sites, including GitHub repositories.
+  summary_ja: ChatGPT のプラグイン導入フローと各プラグインの OAuth 実装の欠陥により、被害者に攻撃者のプラグインを入れさせたり、GitHub リポジトリを含む連携先アカウントを乗っ取ったりできた。
+  source: https://salt.security/blog/security-flaws-within-chatgpt-extensions-allowed-access-to-accounts-on-third-party-websites-and-sensitive-data
+  evidence: vulnerabilities found during this research on ChatGPT ecosystem could have granted access to accounts of users, including GitHub repositories
+  tags:
+    - chatgpt
+    - oauth
+    - plugins
 - date: 2024-03-20
   track: security
   kind: defense
@@ -73,6 +271,35 @@
     - defense
     - prompt-injection
     - microsoft
+- date: 2024-03-26
+  track: security
+  kind: incident
+  subject: shadowray
+  cve: CVE-2023-48022
+  title_en: Oligo reports ShadowRay, active exploitation of exposed Ray AI clusters
+  title_ja: Oligo が公開状態の Ray AI クラスタへの攻撃 ShadowRay を報告
+  summary_en: Attackers used Ray's unauthenticated job API (CVE-2023-48022, disputed by the maintainers) to take over compute and steal data and credentials, which Oligo says went on for seven months.
+  summary_ja: 認証のない Ray のジョブ API (CVE-2023-48022、開発元は脆弱性と認めていない) を使い、計算資源の乗っ取りやデータ・認証情報の窃取が行われた。Oligo によると 7 か月続いていた。
+  source: https://www.oligo.security/blog/shadowray-attack-ai-workloads-actively-exploited-in-the-wild
+  evidence: This flaw has been under active exploitation for the last 7 months
+  tags:
+    - cve
+    - missing-auth
+    - incident
+- date: 2024-04-02
+  track: security
+  kind: research
+  subject: many-shot-jailbreaking
+  title_en: Anthropic publishes many-shot jailbreaking
+  title_ja: Anthropic が many-shot jailbreaking を発表
+  summary_en: Filling a long context window with many faked dialogues can override safety training. Anthropic briefed other labs before publishing and added mitigations.
+  summary_ja: 長いコンテキストに偽の対話例を大量に入れると安全性訓練を上書きできる。Anthropic は公表前に他社に共有し、緩和策を入れた。
+  source: https://www.anthropic.com/research/many-shot-jailbreaking
+  evidence: this technique can force LLMs to produce potentially harmful responses, despite their being trained not to do so
+  tags:
+    - jailbreak
+    - long-context
+    - anthropic
 - date: 2024-04-19
   track: security
   kind: defense
@@ -87,6 +314,35 @@
     - defense
     - model-training
     - openai
+- date: 2024-05-31
+  track: security
+  kind: incident
+  subject: huggingface-spaces-secrets
+  title_en: Hugging Face discloses unauthorized access to Spaces secrets
+  title_ja: Hugging Face が Spaces のシークレットへの不正アクセスを公表
+  summary_en: Hugging Face revoked affected tokens, removed org tokens and moved Spaces secrets to a KMS after suspecting some secrets were accessed.
+  summary_ja: 一部のシークレットが読まれた疑いを受け、該当トークンの失効、組織トークンの廃止、Spaces シークレットの KMS 移行を行った。
+  source: https://huggingface.co/blog/space-secrets-disclosure
+  evidence: Earlier this week our team detected unauthorized access to our Spaces platform, specifically related to Spaces secrets.
+  tags:
+    - huggingface
+    - credentials
+    - incident
+- date: 2024-06-24
+  track: security
+  kind: cve
+  subject: ollama-probllama
+  cve: CVE-2024-37032
+  title_en: "CVE-2024-37032 (Probllama): remote code execution in Ollama"
+  title_ja: "CVE-2024-37032 (Probllama): Ollama のリモートコード実行"
+  summary_en: Wiz found a path traversal in Ollama's model pull API that led to RCE. It was fixed in 0.1.34, but many internet-exposed instances were still vulnerable.
+  summary_ja: Wiz が Ollama のモデル取得 API にパストラバーサルを見つけ、RCE につながることを示した。0.1.34 で修正されたが、インターネットに公開された多くのインスタンスが未修正だった。
+  source: https://www.wiz.io/blog/probllama-ollama-vulnerability-cve-2024-37032
+  evidence: an easy-to-exploit Remote Code Execution vulnerability in the open-source AI Infrastructure project Ollama
+  tags:
+    - cve
+    - rce
+    - path-traversal
 - date: 2024-08-01
   date_precision: month
   track: security
@@ -103,6 +359,35 @@
     - exfiltration
     - slack
     - saas
+- date: 2024-08-20
+  track: security
+  kind: cve
+  subject: copilot-studio-ssrf
+  cve: CVE-2024-38206
+  title_en: "CVE-2024-38206: SSRF in Microsoft Copilot Studio reaches internal infrastructure"
+  title_ja: "CVE-2024-38206: Microsoft Copilot Studio の SSRF で内部基盤に到達"
+  summary_en: Tenable abused Copilot Studio's ability to make web requests to reach the Instance Metadata Service and internal Cosmos DB, with possible cross-tenant impact.
+  summary_ja: Tenable が Copilot Studio の Web リクエスト機能を悪用し、Instance Metadata Service や内部の Cosmos DB に到達した。テナントをまたぐ影響の可能性もあった。
+  source: https://www.tenable.com/blog/ssrfing-the-web-with-the-help-of-copilot-studio
+  evidence: we used this flaw to get access to Microsoft's internal infrastructure for Copilot Studio, including the Instance Metadata Service (IMDS)
+  tags:
+    - cve
+    - ssrf
+    - copilot
+- date: 2024-08-26
+  track: security
+  kind: research
+  subject: m365-copilot-ascii-smuggling
+  title_en: Microsoft 365 Copilot exploit chain steals email via prompt injection and ASCII smuggling
+  title_ja: Microsoft 365 Copilot でプロンプトインジェクションと ASCII smuggling によりメールを窃取
+  summary_en: Johann Rehberger chained prompt injection from an email or document, automatic tool invocation, and invisible Unicode tag characters hidden in a link to exfiltrate data. Microsoft fixed it before disclosure.
+  summary_ja: Johann Rehberger が、メールや文書からのプロンプトインジェクション、自動ツール呼び出し、リンクに隠した不可視の Unicode タグ文字を組み合わせてデータを持ち出した。公開前に Microsoft が修正済み。
+  source: https://embracethered.com/blog/posts/2024/m365-copilot-prompt-injection-tool-invocation-and-data-exfil-using-ascii-smuggling/
+  evidence: vulnerability in Microsoft 365 Copilot that allowed the theft of a user's emails and other personal information
+  tags:
+    - prompt-injection
+    - exfiltration
+    - copilot
 - date: 2024-09-20
   track: security
   kind: research
@@ -814,7 +1099,6 @@
     - mcp
     - argument-injection
     - gemini
-
 - date: 2026-12-04
   track: security
   kind: defense
@@ -830,7 +1114,6 @@
     - mcp
     - code-scanning
     - github
-
 - date: 2026-12-04
   track: security
   kind: defense
@@ -846,7 +1129,6 @@
     - credentials
     - coding-agents
     - sandbox
-
 - date: 2026-12-03
   track: security
   kind: defense
@@ -862,7 +1144,6 @@
     - honeytokens
     - sandbox
     - agent-containment
-
 - date: 2026-11-25
   track: security
   kind: research
