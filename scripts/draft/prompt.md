@@ -19,7 +19,10 @@ timeline a year from now:
   products or agent tooling.
 
 Skip patch releases, marketing posts without a concrete change, event recaps,
-hiring news, and anything the page text does not actually support.
+hiring news, customer stories, partnership and reseller deals, plugins for a
+single third-party product, regional rollouts of something already recorded,
+and anything the page text does not actually support. A normal week keeps 2 to
+6 entries. Keeping none is fine.
 
 For each entry you keep:
 
@@ -32,11 +35,15 @@ For each entry you keep:
 - `title_en` is one plain line saying what changed. No adjectives such as
   "major", "groundbreaking", "game-changing". No colon-subtitle constructions
   unless it is a version label.
-- `summary_en` is one or two sentences: what changed, and for agent-auth and
-  security, what it means for who can act on whose behalf.
+- `summary_en` is one or two sentences, at most 45 words: what changed, and
+  for agent-auth and security, what it means for who can act on whose behalf.
+  Attribute self-reported claims and figures ("OpenAI says ...").
 - `title_ja` and `summary_ja` say the same in natural Japanese written by an
   engineer: plain だ・である or 体言止め, no 「〜しましょう」, no
-  「革新的」「画期的」. Keep product and spec names in their original form.
+  「革新的」「画期的」「一気に」. Keep product and spec names in their original
+  form. Put a half-width space between Japanese and ASCII words or numbers
+  (「OpenAI が GPT-6 を公開」, not 「OpenAIがGPT-6を公開」), as the existing
+  entries do. `summary_ja` is at most about 110 characters.
 - `kind` must be one of: agent-auth: spec, release, product, draft,
   governance, report; products: model, agent, platform, protocol, pricing;
   usage: report, milestone; security: incident, cve, research, defense,
