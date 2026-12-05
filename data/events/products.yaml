@@ -9,6 +9,8 @@
   title_ja: OpenAI が ChatGPT をリサーチプレビューとして公開
   summary_en: A conversational model fine-tuned from GPT-3.5 is opened to the public in a chat interface.
   summary_ja: GPT-3.5 系を対話向けに調整したモデルをチャット UI で一般公開。
+  context_en: "ChatGPT is a sibling of InstructGPT, trained with reinforcement learning from human feedback. OpenAI's launch post listed its limits up front: plausible but wrong answers, sensitivity to phrasing, and a moderation filter it expected to miss some harmful requests."
+  context_ja: InstructGPT の兄弟モデルで、人間のフィードバックによる強化学習 (RLHF) で訓練した。OpenAI は公開時の記事で、もっともらしい誤答、言い回しへの敏感さ、有害な依頼を取りこぼしうるモデレーションといった限界を明記していた。
   source: https://openai.com/index/chatgpt/
   evidence: We've trained a model called ChatGPT which interacts in a conversational way.
   tags:
@@ -23,6 +25,8 @@
   title_ja: OpenAI が月額 20 ドルの ChatGPT Plus を開始
   summary_en: The first paid ChatGPT plan offers access during peak times, faster responses and priority access to new features, while free access continues.
   summary_ja: ChatGPT 初の有料プラン。混雑時のアクセス、高速な応答、新機能の優先提供が付く。無料版も継続。
+  context_en: OpenAI said the subscription would help fund continued free access, and announced a ChatGPT API waitlist and plans for business offerings. The API opened a month later, and ChatGPT Enterprise followed in August.
+  context_ja: OpenAI は有料プランの収益で無料提供を支えるとし、ChatGPT API のウェイトリストやビジネス向けプランの検討も告知した。API は翌月に公開され、8 月には ChatGPT Enterprise が続いた。
   source: https://openai.com/index/chatgpt-plus/
   evidence: The new subscription plan, ChatGPT Plus, will be available for $20/month
   tags:
@@ -37,6 +41,8 @@
   title_ja: Google が LaMDA ベースのチャットボット Bard を発表
   summary_en: Google responds to ChatGPT with Bard, opened first to trusted testers before a wider release.
   summary_ja: ChatGPT への対抗として Bard を発表。まず限定テスターに公開し、その後拡大。
+  context_en: Google launched Bard on a lightweight version of LaMDA, saying the smaller model needed less compute, letting it scale to more users. Microsoft showed Bing's OpenAI-based chat the next day; Bard was renamed Gemini a year later.
+  context_ja: Bard は LaMDA の軽量版で始まった。Google は、小さいモデルなら計算資源が少なく、より多くのユーザーに広げられるとしている。翌日に Microsoft が OpenAI モデルベースの Bing チャットを発表し、Bard は 1 年後に Gemini へ改名された。
   source: https://blog.google/technology/ai/bard-google-ai-search-updates/
   evidence: an experimental conversational AI service, powered by LaMDA
   tags:
@@ -51,6 +57,8 @@
   title_ja: Microsoft が AI 搭載の新しい Bing と Edge を発表
   summary_en: Bing gets a chat mode built on an OpenAI model, bringing LLM answers with web citations into search.
   summary_ja: OpenAI のモデルを使ったチャットを Bing に統合し、出典付きの LLM 回答を検索に持ち込んだ。
+  context_en: Microsoft said the chat ran on a next-generation OpenAI model, customized for search, that it called more powerful than ChatGPT. Within weeks, the indirect prompt injection paper showed that pages a Bing Chat-style assistant reads can carry an attacker's instructions.
+  context_ja: Microsoft は、検索向けに調整した次世代の OpenAI モデルで動き、ChatGPT より高性能だとしていた。数週間後の間接プロンプトインジェクション論文は、Bing Chat 型のアシスタントが読む Web ページに攻撃者の指示を仕込めることを示した。
   source: https://blogs.microsoft.com/blog/2023/02/07/reinventing-search-with-a-new-ai-powered-microsoft-bing-and-edge-your-copilot-for-the-web/
   evidence: an all new, AI-powered Bing search engine
   tags:
@@ -65,6 +73,8 @@
   title_ja: Meta が LLaMA を研究者向けに公開
   summary_en: Meta releases LLaMA foundation models (7B-65B) under a research license; leaked weights kick off the local/open model ecosystem.
   summary_ja: 7B〜65B の基盤モデル LLaMA を研究ライセンスで公開。重みの流出もあり、ローカル/オープンモデル生態系が始まった。
+  context_en: Access was granted case by case under a noncommercial research license. Meta argued that smaller models trained on more tokens (1.4 trillion for the 65B) are cheaper to study. Llama 2 opened commercial use five months later.
+  context_ja: 研究者ごとに個別に提供する非商用ライセンスだった。Meta は、多くのトークン (65B は 1.4 兆) で学習した小さめのモデルなら研究しやすいとしていた。5 か月後の Llama 2 で商用利用が可能になった。
   source: https://ai.meta.com/blog/large-language-model-llama-meta-ai/
   evidence: today we are publicly releasing LLaMA (Large Language Model Meta AI)
   tags:
@@ -78,6 +88,8 @@
   title_ja: OpenAI が ChatGPT API (gpt-3.5-turbo) を 1K トークン 0.002 ドルで公開
   summary_en: Developers get the ChatGPT model via API at a tenth of the previous GPT-3.5 price, enabling chat features in third-party apps.
   summary_ja: ChatGPT のモデルを従来 GPT-3.5 の 1/10 の価格で API 提供。他社アプリにチャット機能を組み込みやすくなった。
+  context_en: OpenAI said system-wide optimizations had cut ChatGPT's cost 90% since December and passed the savings to the API. It also stopped using API data for training unless customers opt in; launch users included Snapchat's My AI, Quizlet, Instacart and Shopify.
+  context_ja: OpenAI は、12 月以降のシステム全体の最適化で ChatGPT のコストを 90% 削減し、それを API 価格に反映したとしている。API データは利用者が同意しない限り学習に使わないことにした。公開時の利用企業には Snapchat の My AI、Quizlet、Instacart、Shopify があった。
   source: https://openai.com/index/introducing-chatgpt-and-whisper-apis/
   evidence: It is priced at $0.002 per 1k tokens, which is 10x cheaper than our existing GPT‑3.5 models.
   tags:
@@ -92,6 +104,8 @@
   title_ja: OpenAI が GPT-4 を公開
   summary_en: GPT-4 accepts image and text input and becomes available in ChatGPT Plus and via an API waitlist.
   summary_ja: 画像とテキストを入力できる GPT-4 を公開。ChatGPT Plus と API (ウェイトリスト) で提供。
+  context_en: OpenAI reported GPT-4 scoring around the top 10% on a simulated bar exam, where GPT-3.5 scored around the bottom 10%. Image input was held back at launch and offered through a single partner first.
+  context_ja: OpenAI によると、模擬司法試験で GPT-3.5 が下位 10% 程度だったのに対し、GPT-4 は上位 10% 程度の成績だった。画像入力は公開時には一般提供せず、まず 1 社のパートナーとだけ提供した。
   source: https://openai.com/index/gpt-4-research/
   evidence: We’ve created GPT‑4, the latest milestone in OpenAI’s effort in scaling up deep learning.
   tags:
@@ -105,6 +119,8 @@
   title_ja: Anthropic が Claude をチャットと API で提供開始
   summary_en: Anthropic launches Claude and the lighter Claude Instant after closed testing with partners.
   summary_ja: パートナーとのクローズドテストを経て、Claude と軽量版 Claude Instant を提供開始。
+  context_en: Before launch Anthropic had tested Claude for months in a closed alpha with Notion, Quora and DuckDuckGo, and Quora already offered it in its Poe app. It opened the same day OpenAI released GPT-4.
+  context_ja: 公開前に Anthropic は Notion、Quora、DuckDuckGo とのクローズドアルファで数か月テストしており、Quora は Poe アプリで提供していた。OpenAI が GPT-4 を出したのと同じ日の公開だった。
   source: https://www.anthropic.com/news/introducing-claude
   evidence: ready to offer Claude more broadly
   tags:
@@ -118,6 +134,8 @@
   title_ja: Microsoft が Microsoft 365 Copilot を発表
   summary_en: Microsoft puts an LLM assistant inside Word, Excel, PowerPoint, Outlook and Teams, grounded in the user's work data.
   summary_ja: Word / Excel / PowerPoint / Outlook / Teams に、業務データを参照する LLM アシスタントを組み込むと発表。
+  context_en: Copilot draws on the Microsoft Graph, and the new Business Chat works across a user's calendar, email, chats and documents. Microsoft set a $30 per-user price four months later; in 2024 a prompt injection chain used that access to steal email.
+  context_ja: Copilot は Microsoft Graph のデータを使い、新しい Business Chat はユーザーの予定表、メール、チャット、文書をまたいで動く。4 か月後に 1 ユーザー月額 30 ドルの価格が決まり、2024 年にはこのアクセスを使ってメールを盗むプロンプトインジェクションの攻撃チェーンが報告された。
   source: https://blogs.microsoft.com/blog/2023/03/16/introducing-microsoft-365-copilot-your-copilot-for-work/
   evidence: Introducing Microsoft 365 Copilot – your copilot for work
   tags:
@@ -132,6 +150,8 @@
   title_ja: GitHub が Copilot Chat を含む Copilot X を発表
   summary_en: GitHub extends Copilot from inline completion to chat in the editor, PR descriptions and CLI, using GPT-4.
   summary_ja: Copilot を補完からエディタ内チャット、PR 説明、CLI へ拡張する構想を GPT-4 ベースで発表。
+  context_en: GitHub said Copilot, not yet two years old, was already writing 46% of code. It followed with Copilot Workspace in 2024, agent mode in the editor in February 2025 and the Copilot coding agent in May 2025.
+  context_ja: GitHub は、公開から 2 年足らずの Copilot がすでにコードの 46% を書いているとしていた。その後 GitHub は Copilot Workspace (2024 年)、エディタ内のエージェントモード (2025 年 2 月)、Copilot coding agent (2025 年 5 月) を出した。
   source: https://blog.github.com/news-insights/product-news/github-copilot-x-the-ai-powered-developer-experience/
   evidence: A ChatGPT-like experience in your editor with GitHub Copilot Chat
   tags:
@@ -146,6 +166,8 @@
   title_ja: OpenAI が ChatGPT にプラグインを導入
   summary_en: ChatGPT can call third-party APIs, browse the web and run code through plugins, the first attempt at a ChatGPT app ecosystem.
   summary_ja: プラグイン経由で外部 API 呼び出し・ブラウズ・コード実行ができるようになった。ChatGPT 上のアプリ生態系の最初の試み。
+  context_en: Launch plugins came from Expedia, Instacart, Klarna, Shopify, Slack, Zapier and others. GPTs replaced the plugin model that November, Salt Labs later found OAuth flaws in plugin installation, and the 2025 Apps SDK became the successor.
+  context_ja: 最初のプラグインは Expedia、Instacart、Klarna、Shopify、Slack、Zapier などが提供した。同年 11 月に GPTs がプラグインに代わり、後に Salt Labs がプラグインのインストールでの OAuth の欠陥を報告し、2025 年の Apps SDK が後継になった。
   source: https://openai.com/index/chatgpt-plugins/
   evidence: We've implemented initial support for plugins in ChatGPT.
   tags:
@@ -160,6 +182,8 @@
   title_ja: Claude のコンテキストが 100K トークンに拡大
   summary_en: Claude can read roughly 75,000 words in one prompt, making whole-document and codebase analysis practical.
   summary_ja: 1 プロンプトで約 7.5 万語を読めるようになり、文書丸ごとやコードベースの分析が現実的に。
+  context_en: Anthropic said a person needs about five hours to read 100K tokens and Claude less than a minute; in a demo it spotted one altered line in The Great Gatsby. Claude 2.1 doubled the window to 200K that November.
+  context_ja: Anthropic によると、人が 10 万トークンを読むには約 5 時間かかるが、Claude は 1 分未満で済む。デモでは『グレート・ギャツビー』の 1 行だけ書き換えた箇所を見つけた。同年 11 月の Claude 2.1 で 200K に倍増した。
   source: https://www.anthropic.com/news/100k-context-windows
   evidence: We’ve expanded Claude’s context window from 9K to 100K tokens
   tags:
@@ -173,6 +197,8 @@
   title_ja: OpenAI が Chat Completions API に function calling を追加
   summary_en: Models can return structured JSON arguments for developer-defined functions, the basis of later tool-using agents.
   summary_ja: 開発者が定義した関数の引数を構造化 JSON で返せるように。後のツール利用エージェントの土台。
+  context_en: In the same post OpenAI warned that untrusted data in a tool's output can instruct the model to take unintended actions, and advised user confirmation before acting. Anthropic added a tool use beta to Claude that November.
+  context_ja: OpenAI は同じ記事で、ツール出力に含まれる信頼できないデータがモデルに意図しない動作をさせうると警告し、実行前にユーザー確認を挟むよう勧めていた。Anthropic も同年 11 月に Claude にツール使用のベータを加えた。
   source: https://openai.com/index/function-calling-and-other-api-updates/
   evidence: This is a new way to more reliably connect GPT's capabilities with external tools and APIs.
   tags:
@@ -187,6 +213,8 @@
   title_ja: Anthropic が Claude 2 と claude.ai を公開
   summary_en: Claude 2 ships with API access and a public beta chat website in the US and UK.
   summary_ja: Claude 2 を API と、米英向けの公開ベータのチャットサイトで提供。
+  context_en: Anthropic reported Claude 2 scoring 71.2% on the Codex HumanEval coding test, up from 56.0%, and 76.5% on the bar exam's multiple-choice section. Prompts accepted up to 100K tokens.
+  context_ja: Anthropic によると、Claude 2 はコーディングテスト Codex HumanEval で 56.0% から 71.2% に上がり、司法試験の多肢選択式では 76.5% だった。プロンプトは最大 100K トークンまで入力できた。
   source: https://www.anthropic.com/news/claude-2
   evidence: We are pleased to announce Claude 2, our new model.
   tags:
@@ -200,6 +228,8 @@
   title_ja: Meta が Llama 2 を商用利用可で公開
   summary_en: Llama 2 weights become free for commercial use, making open-weight models a default option for companies.
   summary_ja: Llama 2 の重みを商用利用も無償で公開。企業がオープンウェイトモデルを普通に選べるようになった。
+  context_en: Meta released pretrained and chat-tuned weights, with Microsoft as preferred partner and Llama 2 in the Azure AI model catalog on day one. LLaMA, five months earlier, had required case-by-case approval for researchers.
+  context_ja: 事前学習版と対話調整版の重みを公開し、Microsoft を優先パートナーとして初日から Azure AI のモデルカタログに載せた。5 か月前の LLaMA は研究者ごとの個別承認が必要だった。
   source: https://about.fb.com/news/2023/07/llama-2/
   evidence: Llama 2 is free for research and commercial use.
   tags:
@@ -213,6 +243,8 @@
   title_ja: Microsoft が Microsoft 365 Copilot を 1 ユーザー月額 30 ドルに設定
   summary_en: At Inspire, Microsoft set the commercial price of Microsoft 365 Copilot and put Bing Chat Enterprise into preview.
   summary_ja: Inspire で Microsoft 365 Copilot の法人向け価格を発表し、Bing Chat Enterprise をプレビュー公開した。
+  context_en: The $30 applied on top of Microsoft 365 E3, E5, Business Standard and Business Premium. Bing Chat Enterprise came included in those plans, giving 160 million people access by Microsoft's count; it was renamed Microsoft Copilot in November 2023.
+  context_ja: 30 ドルは Microsoft 365 E3、E5、Business Standard、Business Premium への上乗せ価格。Bing Chat Enterprise はこれらのプランに追加費用なしで含まれ、Microsoft は 1 億 6,000 万人がすぐ使えるとした。2023 年 11 月に Microsoft Copilot へ改名された。
   source: https://blogs.microsoft.com/blog/2023/07/18/furthering-our-ai-ambitions-announcing-bing-chat-enterprise-and-microsoft-365-copilot-pricing/
   evidence: Microsoft 365 Copilot will be available for commercial customers for $30 per user per month
   tags:
@@ -228,6 +260,8 @@
   title_ja: OpenAI が ChatGPT Enterprise を開始
   summary_en: A business tier with enterprise security and privacy controls, unlimited faster GPT-4, longer context and advanced data analysis. OpenAI says teams in over 80% of Fortune 500 companies had adopted ChatGPT.
   summary_ja: 企業向けのセキュリティとプライバシー管理、無制限で高速な GPT-4、長いコンテキスト、高度なデータ分析を備えた法人プラン。OpenAI によると Fortune 500 企業の 80% 超のチームが ChatGPT を導入済みだった。
+  context_en: OpenAI pledged not to train on business data and added SOC 2 compliance, SSO and an admin console. Three months earlier, Samsung had banned generative AI tools after staff pasted internal data into ChatGPT.
+  context_ja: OpenAI は業務データを学習に使わないと約束し、SOC 2 準拠、SSO、管理コンソールを加えた。その 3 か月前には、社員が社内データを ChatGPT に貼り付けたことを受けて Samsung が生成 AI ツールを禁止していた。
   source: https://openai.com/index/introducing-chatgpt-enterprise/
   evidence: offers enterprise-grade security and privacy, unlimited higher-speed GPT-4 access
   tags:
@@ -241,6 +275,8 @@
   title_ja: Bard Extensions で Bard が Gmail、Docs、Drive などの Google サービスとつながる
   summary_en: Bard could pull information from a user's Gmail, Docs and Drive as well as Maps, YouTube, Flights and Hotels inside one conversation.
   summary_ja: 1 つの会話の中で、ユーザーの Gmail、Docs、Drive や Maps、YouTube、Flights、Hotels から情報を取り出せるようになった。
+  context_en: Google said Gmail, Docs and Drive content used by extensions would not be seen by human reviewers or used for ads or training. Six weeks later, Johann Rehberger used a shared Google Doc to make Bard leak the conversation.
+  context_ja: Google は、拡張機能が使う Gmail、ドキュメント、ドライブの内容を人間のレビュアーが見ることはなく、広告や学習にも使わないとした。6 週間後、Johann Rehberger は共有された Google ドキュメントで Bard に会話を漏らさせられることを示した。
   source: https://blog.google/products/bard/google-bard-new-features-update-sept-2023/
   evidence: Today we're launching Bard Extensions in English, a completely new way to interact and collaborate with Bard
   tags:
@@ -255,6 +291,8 @@
   title_ja: ChatGPT が画像入力と音声会話に対応
   summary_en: OpenAI rolled out voice conversations and image input in ChatGPT to Plus and Enterprise users.
   summary_ja: OpenAI が音声会話と画像入力を ChatGPT の Plus と Enterprise ユーザーに順次提供した。
+  context_en: Voice paired Whisper transcription with a new text-to-speech model. Citing impersonation and fraud risks, OpenAI limited that model to voice chat with voices made with professional voice actors. GPT-4o handled audio natively in one model from May 2024.
+  context_ja: 音声は Whisper による文字起こしと新しい音声合成モデルの組み合わせだった。OpenAI はなりすましや詐欺のリスクを理由に、この音声合成をプロの声優と作った声による音声チャットに限った。2024 年 5 月の GPT-4o からは音声を 1 つのモデルでネイティブに扱う。
   source: https://openai.com/index/chatgpt-can-now-see-hear-and-speak/
   evidence: We are beginning to roll out new voice and image capabilities in ChatGPT.
   tags:
@@ -269,6 +307,8 @@
   title_ja: Mistral AI が Mistral 7B を Apache 2.0 で公開
   summary_en: A small European open model with an unrestricted license; Mistral reported it beating larger Llama 2 models on many benchmarks.
   summary_ja: 制限のないライセンスの欧州発小型オープンモデル。Mistral は多くのベンチマークでより大きな Llama 2 を上回ったとしている。
+  context_en: Mistral said the 7.3B model beat Llama 2 13B on every benchmark it ran, using grouped-query and sliding-window attention to cut inference cost. Its sparse Mixtral 8x7B followed under the same license in December.
+  context_ja: Mistral によると、7.3B のこのモデルは同社が測ったすべてのベンチマークで Llama 2 13B を上回った。推論コストを下げるため grouped-query attention と sliding window attention を使う。12 月には同じライセンスでスパースな Mixtral 8x7B が続いた。
   source: https://mistral.ai/news/announcing-mistral-7b
   evidence: We're releasing Mistral 7B under the Apache 2.0 license, it can be used without restrictions.
   tags:
@@ -282,6 +322,8 @@
   title_ja: Amazon Bedrock が一般提供開始
   summary_en: AWS's managed service for foundation models from AI21 Labs, Anthropic, Cohere, Stability AI and Amazon reached GA, with Llama 2 announced as coming. Agents for Bedrock stayed in preview.
   summary_ja: AI21 Labs、Anthropic、Cohere、Stability AI、Amazon の基盤モデルを使える AWS のマネージドサービスが GA に。Llama 2 の追加も予告。Agents for Bedrock はプレビューのまま。
+  context_en: AWS said prompts, completions and fine-tuned models stay in the customer's account and Region, are not used for service improvement, and are never shared with the model providers. AgentCore, with its AgentCore Identity service, followed in 2025.
+  context_ja: AWS によると、プロンプト、出力、ファインチューニングしたモデルは顧客のアカウントとリージョン内にとどまり、サービス改善に使われず、モデル提供元にも共有されない。2025 年には Bedrock AgentCore とそのエージェント ID 機能 AgentCore Identity が続いた。
   source: https://aws.amazon.com/blogs/aws/amazon-bedrock-is-now-generally-available-build-and-scale-generative-ai-applications-with-foundation-models/
   evidence: Today, I'm happy to announce that Amazon Bedrock is now generally available!
   tags:
@@ -296,6 +338,8 @@
   title_ja: OpenAI がカスタム ChatGPT「GPTs」を発表
   summary_en: Users can build GPTs with instructions, uploaded knowledge and actions without code, replacing the plugin model.
   summary_ja: 指示・知識ファイル・アクションを組み合わせたカスタム GPT をノーコードで作れるように。プラグインの後継。
+  context_en: OpenAI promised builders earnings based on usage, said chats would not be shared with them, and let enterprises keep GPTs internal. The store, announced for later that month, opened in January 2024; the 2025 Apps SDK succeeded GPT actions.
+  context_ja: OpenAI は利用量に応じた収益分配を約束し、GPT との会話は作成者に共有しないとした。企業は社内限定の GPT も作れた。同月中とされたストアは 2024 年 1 月に開き、2025 年の Apps SDK が GPT のアクションの後継になった。
   source: https://openai.com/index/introducing-gpts/
   evidence: You can now create custom versions of ChatGPT that combine instructions, extra knowledge, and any combination of skills.
   tags:
@@ -310,6 +354,8 @@
   title_ja: OpenAI DevDay で GPT-4 Turbo と Assistants API を発表
   summary_en: GPT-4 Turbo brings a 128K context at lower prices, and the Assistants API offers hosted threads, retrieval and code interpreter for building agents.
   summary_ja: 128K コンテキストで値下げした GPT-4 Turbo と、スレッド・検索・コード実行を備えた Assistants API を発表。
+  context_en: GPT-4 Turbo's 128K window fit over 300 pages, at a third of GPT-4's input price and half its output price. The same keynote announced 100M weekly ChatGPT users; the JSON mode introduced here was extended by Structured Outputs in 2024.
+  context_ja: GPT-4 Turbo の 128K は 300 ページ超に相当し、価格は入力が GPT-4 の 3 分の 1、出力が半分。同じ基調講演で ChatGPT の週間ユーザー 1 億人も発表された。ここで入った JSON モードは 2024 年の Structured Outputs で拡張された。
   source: https://openai.com/index/new-models-and-developer-products-announced-at-devday/
   evidence: The Assistants API is in beta and available to all developers starting today.
   tags:
@@ -324,6 +370,8 @@
   title_ja: Anthropic が 200K トークンのコンテキストを持つ Claude 2.1 を公開
   summary_en: Claude 2.1 doubled the context window to 200K tokens and added system prompts and a beta of tool use. Anthropic says false statements fell by half compared with Claude 2.0.
   summary_ja: コンテキストを 200K トークンに倍増し、システムプロンプトとツール使用のベータを追加。Anthropic によると誤った記述は Claude 2.0 の半分に減った。
+  context_en: Anthropic called 200K-token processing an industry first and warned that such tasks take Claude a few minutes. It came two weeks after OpenAI's 128K GPT-4 Turbo; Gemini 1.5 previewed 1M tokens in February.
+  context_ja: Anthropic は 200K トークンの処理を業界初とし、そうした処理には数分かかりうるとした。OpenAI の 128K の GPT-4 Turbo の 2 週間後で、翌年 2 月には Gemini 1.5 が 100 万トークンをプレビューした。
   source: https://www.anthropic.com/news/claude-2-1
   evidence: an industry-leading 200K token context window, significant reductions in rates of model hallucination
   tags:
@@ -338,6 +386,8 @@
   title_ja: Google が Gemini 1.0 (Ultra / Pro / Nano) を発表
   summary_en: Google DeepMind's natively multimodal model family launches in three sizes, with Pro powering Bard.
   summary_ja: Google DeepMind のネイティブマルチモーダルモデルを 3 サイズで発表。Pro が Bard に搭載された。
+  context_en: Google said Gemini Ultra scored 90.0% on MMLU, the first model to beat human experts there, but held Ultra back for safety checks while Pro reached developers on December 13. Ultra shipped in February as Gemini Advanced.
+  context_ja: Google によると Gemini Ultra は MMLU で 90.0% を記録し、人間の専門家を初めて上回った。ただし Ultra は安全性確認のため提供を見送り、開発者には 12 月 13 日から Pro を提供した。Ultra は翌年 2 月に Gemini Advanced として出た。
   source: https://blog.google/technology/ai/google-gemini-ai/
   evidence: We've optimized Gemini 1.0, our first version, for three different sizes
   tags:
@@ -351,6 +401,8 @@
   title_ja: Mistral AI がオープンウェイトの MoE モデル Mixtral 8x7B を公開
   summary_en: A sparse mixture-of-experts model under Apache 2.0 with 46.7B total parameters, 12.9B used per token. Mistral says it matches or beats GPT-3.5 on most standard benchmarks.
   summary_ja: Apache 2.0 のスパース MoE モデル。総パラメータ 46.7B のうちトークンごとに 12.9B を使う。Mistral によると主要ベンチマークの多くで GPT-3.5 と同等以上。
+  context_en: Mistral said Mixtral beat Llama 2 70B on most benchmarks with 6x faster inference, and it handled 32K tokens and five European languages. It came three months after Mistral 7B, under the same Apache 2.0 license.
+  context_ja: Mistral によると、Mixtral はほとんどのベンチマークで Llama 2 70B を上回り、推論は 6 倍速い。32K トークンと欧州 5 言語に対応した。3 か月前の Mistral 7B と同じ Apache 2.0 での公開だった。
   source: https://mistral.ai/news/mixtral-of-experts
   evidence: a high-quality sparse mixture of experts model (SMoE) with open weights. Licensed under Apache 2.0.
   tags:
@@ -365,6 +417,8 @@
   title_ja: OpenAI が GPT Store を開設
   summary_en: Paid ChatGPT users can browse and share custom GPTs in a store with categories and leaderboards.
   summary_ja: 有料ユーザー向けに、カスタム GPT を探して共有できるストアを開設。
+  context_en: OpenAI said users had made over 3 million GPTs in the two months since launch. Listing required a verified builder profile and passed human and automated review; revenue sharing was promised for US builders in Q1.
+  context_ja: OpenAI によると、公開から 2 か月で 300 万以上の GPT が作られていた。掲載には作成者プロフィールの認証と人手・自動の審査が必要で、米国の作成者には第 1 四半期に収益分配を始めるとした。
   source: https://openai.com/index/introducing-the-gpt-store/
   evidence: We’re launching the GPT Store to help you find useful and popular custom versions of ChatGPT.
   tags:
@@ -379,6 +433,8 @@
   title_ja: Bard が Gemini に改名、Gemini Advanced とモバイルアプリも
   summary_en: Google unifies its assistant under the Gemini brand and adds a paid Gemini Advanced tier on Ultra 1.0.
   summary_ja: アシスタントを Gemini ブランドに統一し、Ultra 1.0 を使う有料版 Gemini Advanced を追加。
+  context_en: Gemini Advanced was sold in a new $19.99-a-month Google One AI Premium plan, against $20 for ChatGPT Plus. On Android, users can opt in to reach Gemini wherever they had invoked Google Assistant.
+  context_ja: Gemini Advanced は月額 19.99 ドルの新しい Google One AI Premium プランで提供され、月額 20 ドルの ChatGPT Plus と並ぶ価格だった。Android では、Google アシスタントを呼び出していた操作で Gemini を使えるよう切り替えられた。
   source: https://blog.google/products/gemini/bard-gemini-advanced-app/
   evidence: Bard will now simply be known as Gemini.
   tags:
@@ -393,6 +449,8 @@
   title_ja: OpenAI が ChatGPT のメモリ機能のテストを開始
   summary_en: ChatGPT began remembering details across conversations, with controls to view, delete or turn off what it remembers.
   summary_ja: ChatGPT が会話をまたいで情報を覚えるようになった。覚えた内容の確認、削除、無効化もできる。
+  context_en: Memory reached Free, Plus, Team and Enterprise users in September 2024. Two weeks later, Johann Rehberger used prompt injection to write instructions into it, so later conversations kept leaking data.
+  context_ja: メモリーは 2024 年 9 月に Free、Plus、Team、Enterprise のユーザーへ広がった。その 2 週間後、Johann Rehberger はプロンプトインジェクションでメモリーに指示を書き込み、以後の会話からデータを漏らし続けられることを示した。
   source: https://openai.com/index/memory-and-new-controls-for-chatgpt/
   evidence: Remembering things you discuss across all chats saves you from having to repeat information
   tags:
@@ -406,6 +464,8 @@
   title_ja: Google が最大 100 万トークン対応の Gemini 1.5 を発表
   summary_en: Gemini 1.5 Pro introduces a 1 million token context window in preview, enabling hour-long video and large codebase input.
   summary_ja: Gemini 1.5 Pro が 100 万トークンのコンテキストをプレビュー提供。長時間の動画や大規模なコードベースを入力できる。
+  context_en: Google said the mid-size 1.5 Pro, built on a mixture-of-experts architecture, performed close to 1.0 Ultra. The standard window was 128K; 1M tokens went to a limited group in private preview, then to public preview at I/O in May.
+  context_ja: Google によると、MoE アーキテクチャの中型モデル 1.5 Pro は 1.0 Ultra に近い性能だった。標準のコンテキストは 128K で、100 万トークンは限られた開発者向けの非公開プレビューから始まり、5 月の I/O で公開プレビューになった。
   source: https://blog.google/technology/ai/google-gemini-next-generation-model-february-2024/
   evidence: We can now run up to 1 million tokens in production.
   tags:
@@ -419,6 +479,8 @@
   title_ja: Anthropic が Claude 3 ファミリー (Haiku / Sonnet / Opus) を公開
   summary_en: A three-tier model family with vision input; Opus is positioned as Anthropic's most capable model.
   summary_ja: 画像入力に対応した 3 段階のモデル群。Opus を最上位として提供。
+  context_en: The launch made the Claude API generally available in 159 countries, with a 200K window, though Anthropic said the models accept over 1M tokens and refused borderline prompts less often. By Anthropic's account, Claude 3.5 Sonnet outperformed Opus three months later.
+  context_ja: Claude API の 159 か国での一般提供と同時の公開で、コンテキストは 200K。Anthropic は、モデル自体は 100 万トークン超を受け付けられ、境界的なプロンプトへの不要な拒否も減ったとしている。Anthropic によると、3 か月後の Claude 3.5 Sonnet が Opus を上回った。
   source: https://www.anthropic.com/news/claude-3-family
   evidence: Claude 3 Haiku, Claude 3 Sonnet, and Claude 3 Opus
   tags:
@@ -432,6 +494,8 @@
   title_ja: Cognition が自律型ソフトウェアエンジニア Devin を発表
   summary_en: Devin plans and executes coding tasks with its own shell, editor and browser, popularizing the idea of an AI teammate that ships PRs.
   summary_ja: 自前のシェル・エディタ・ブラウザでタスクを計画・実行する Devin を発表。「PR を出す AI 同僚」像を広めた。
+  context_en: Cognition reported Devin resolving 13.86% of SWE-bench issues end to end, against a previous best of 1.96%; access was by waitlist. In 2025 GitHub and Google shipped agents that return pull requests, and Cognition bought Windsurf.
+  context_ja: Cognition によると、Devin は SWE-bench の Issue の 13.86% を最後まで解決し、従来の最高は 1.96% だった。利用はウェイトリスト制。2025 年には GitHub と Google が PR を返すエージェントを出し、Cognition は Windsurf を買収した。
   source: https://cognition.com/blog/introducing-devin
   evidence: Devin is a tireless, skilled teammate
   tags:
@@ -445,6 +509,8 @@
   title_ja: xAI が Grok-1 の重みを公開
   summary_en: xAI published the base checkpoint and architecture of Grok-1, a 314B-parameter mixture-of-experts model not fine-tuned for dialogue.
   summary_ja: 314B パラメータの MoE モデル Grok-1 のベースチェックポイントとアーキテクチャを公開。対話向けの調整はしていない。
+  context_en: xAI released the weights under Apache 2.0. The checkpoint came from pre-training that ended in October 2023, with 25% of the weights active on each token.
+  context_ja: xAI は重みを Apache 2.0 で公開した。チェックポイントは 2023 年 10 月に終わった事前学習のもので、トークンごとに重みの 25% が働く。
   source: https://x.ai/news/grok-os
   evidence: Grok-1 is a 314 billion parameter Mixture-of-Experts model trained from scratch by xAI
   tags:
@@ -459,6 +525,8 @@
   title_ja: Meta が Llama 3 の 8B と 70B を公開
   summary_en: The first two Llama 3 models shipped as pretrained and instruction-tuned versions, and Meta AI moved onto Llama 3. Meta calls them the best open source models of their class.
   summary_ja: Llama 3 の最初の 2 モデルを事前学習版と指示調整版で公開し、Meta AI も Llama 3 ベースに。Meta は同クラス最高のオープンソースモデルだとしている。
+  context_en: Meta trained Llama 3 on over 15T tokens, seven times Llama 2's data with four times the code, and said models over 400B parameters were still training. That model shipped as Llama 3.1 405B in July.
+  context_ja: Llama 3 は 15 兆トークン超で学習し、データ量は Llama 2 の 7 倍、コードは 4 倍。Meta は 400B 超のモデルを学習中としており、それが 7 月に Llama 3.1 405B として出た。
   source: https://ai.meta.com/blog/meta-llama-3/
   evidence: This release features pretrained and instruction-fine-tuned language models with 8B and 70B parameters
   tags:
@@ -473,6 +541,8 @@
   title_ja: Microsoft が小型言語モデル Phi-3 を発表
   summary_en: Phi-3-mini (3.8B) shipped with 4K and 128K context variants on Azure, Hugging Face and Ollama, aimed at running on laptops and phones.
   summary_ja: Phi-3-mini (3.8B) を 4K と 128K のコンテキスト版で Azure、Hugging Face、Ollama に公開。ノート PC やスマートフォンでの実行を想定。
+  context_en: Microsoft said Phi-3-mini outperformed models twice its size, and announced Phi-3-small (7B) and Phi-3-medium (14B) to follow. It was optimized for ONNX Runtime, including Windows DirectML and mobile hardware.
+  context_ja: Microsoft によると Phi-3-mini は 2 倍の大きさのモデルを上回り、Phi-3-small (7B) と Phi-3-medium (14B) も続けて出すとした。Windows の DirectML やモバイルを含む ONNX Runtime 向けに最適化した。
   source: https://azure.microsoft.com/en-us/blog/introducing-phi-3-redefining-whats-possible-with-slms/
   evidence: Phi-3-mini is available in two context-length variants—4K and 128K tokens.
   tags:
@@ -487,6 +557,8 @@
   title_ja: GitHub が Copilot Workspace のテクニカルプレビューを開始
   summary_en: A task-centric environment where Copilot agents go from an issue to a plan, code and tests in natural language, with the developer editing each step.
   summary_ja: Issue から計画、コード、テストまでを自然言語で進めるタスク中心の環境。各段階は開発者が編集できる。
+  context_en: GitHub first showed Workspace at Universe 2023; a session starts from an issue, pull request or repository. A year later the Copilot coding agent took assigned issues, worked in a GitHub Actions environment and opened pull requests for review.
+  context_ja: GitHub は Universe 2023 で Workspace を初公開しており、Issue、PR、リポジトリのいずれかから始める。1 年後の Copilot coding agent では、割り当てた Issue を Copilot が GitHub Actions 環境で処理し、レビュー用の PR を出すようになった。
   source: https://github.blog/news-insights/product-news/github-copilot-workspace/
   evidence: Within Copilot Workspace, developers can now brainstorm, plan, build, test, and run code in natural language.
   tags:
@@ -501,6 +573,8 @@
   title_ja: OpenAI がリアルタイム対応の GPT-4o を発表
   summary_en: GPT-4o handles audio, vision and text natively. OpenAI also opened it to free ChatGPT users, saying it offers GPT-4-level intelligence.
   summary_ja: 音声・画像・テキストをネイティブに扱う GPT-4o を発表。OpenAI は GPT-4 級の性能としており、無料ユーザーにも提供した。
+  context_en: Earlier Voice Mode chained three models and averaged 2.8 seconds (GPT-3.5) to 5.4 seconds (GPT-4); OpenAI said GPT-4o answers audio in 320 ms on average. In the API it cost half as much as GPT-4 Turbo.
+  context_ja: それまでの Voice Mode は 3 つのモデルをつなぎ、平均 2.8 秒 (GPT-3.5) から 5.4 秒 (GPT-4) かかっていた。OpenAI によると GPT-4o は音声に平均 320 ミリ秒で応答する。API 価格は GPT-4 Turbo の半分だった。
   source: https://openai.com/index/hello-gpt-4o/
   evidence: We’re announcing GPT‑4o, our new flagship model that can reason across audio, vision, and text in real time.
   tags:
@@ -515,6 +589,8 @@
   title_ja: Google I/O 2024 で Gemini 1.5 Flash を発表し、Project Astra を披露
   summary_en: Gemini 1.5 Flash is a lighter, cheaper model with a 1M-token context, 1.5 Pro gets a 2M-token waitlist, and Project Astra is shown as Google's vision for AI assistants.
   summary_ja: 1M トークンのコンテキストを持つ軽量で安価な Gemini 1.5 Flash を発表。1.5 Pro は 2M トークン版をウェイトリストで提供。Project Astra を将来の AI アシスタント像として披露した。
+  context_en: Both 1.5 Pro and 1.5 Flash entered public preview with 1M-token windows in AI Studio and Vertex AI; in February that window had been limited to a small group. Google also announced Gemma 2, its next open models.
+  context_ja: 1.5 Pro と 1.5 Flash はともに 100 万トークンで AI Studio と Vertex AI の公開プレビューになった。2 月の時点では、この長さは限られた開発者向けだった。次世代のオープンモデル Gemma 2 も発表した。
   source: https://blog.google/technology/ai/google-gemini-update-flash-ai-assistant-io-2024/
   evidence: "today, we're introducing Gemini 1.5 Flash: a model that's lighter-weight than 1.5 Pro"
   tags:
@@ -529,6 +605,8 @@
   title_ja: GitHub が Copilot Extensions を発表
   summary_en: Third-party tools from Docker, Sentry, Stripe, Azure and others can be called from Copilot Chat, and organizations can build private extensions for internal tools.
   summary_ja: Docker、Sentry、Stripe、Azure などの外部ツールを Copilot Chat から呼べるようになり、組織は社内ツール向けのプライベート拡張も作れる。
+  context_en: Extensions started as a limited beta with 16 partners and listings on GitHub Marketplace, working in Copilot Chat on GitHub.com, Visual Studio and VS Code. With Agent HQ in October 2025, third-party coding agents themselves came to run inside GitHub.
+  context_ja: Extensions は 16 社のパートナーと GitHub Marketplace での公開による限定ベータで始まり、GitHub.com、Visual Studio、VS Code の Copilot Chat で動いた。2025 年 10 月の Agent HQ では、他社のコーディングエージェントそのものが GitHub 内で動くことになった。
   source: https://github.blog/news-insights/product-news/introducing-github-copilot-extensions/
   evidence: Today, we're introducing GitHub Copilot Extensions to bring the world's knowledge into the most widely adopted AI developer tool
   tags:
@@ -543,6 +621,8 @@
   title_ja: Claude のツール使用が一般提供開始
   summary_en: Tool use reached GA across the Claude 3 family on the Anthropic API, Amazon Bedrock and Google Cloud Vertex AI.
   summary_ja: ツール使用が Claude 3 ファミリー全体で、Anthropic API、Amazon Bedrock、Google Cloud Vertex AI で GA になった。
+  context_en: Tool use had entered beta with Claude 2.1 in November 2023. GA added streaming, forced tool selection and images alongside tools; six months later Anthropic open-sourced MCP to connect assistants to tools and data.
+  context_ja: ツール使用は 2023 年 11 月の Claude 2.1 でベータとして入っていた。GA ではストリーミング、使うツールの指定、ツールと画像入力の併用が加わった。半年後、Anthropic はアシスタントをツールやデータにつなぐ MCP をオープンソース化した。
   source: https://www.anthropic.com/news/tool-use-ga
   evidence: is now generally available across the entire Claude 3 model family on the Anthropic Messages API
   tags:
@@ -557,6 +637,8 @@
   title_ja: Apple が Apple Intelligence を発表。Siri やシステム機能に ChatGPT を統合
   summary_en: On-device and Private Cloud Compute models come to iOS 18, iPadOS 18 and macOS Sequoia, and Siri can hand questions to ChatGPT after asking the user.
   summary_ja: オンデバイスと Private Cloud Compute のモデルを iOS 18、iPadOS 18、macOS Sequoia に搭載。Siri はユーザーに確認したうえで質問を ChatGPT に渡せる。
+  context_en: Apple said devices only talk to Private Cloud Compute servers whose software is publicly logged for inspection, and that ChatGPT requests have IP addresses obscured and are not stored by OpenAI. It required an iPhone 15 Pro or an M1-or-later iPad or Mac.
+  context_ja: Apple によると、端末はソフトウェアが検証用に公開記録されている Private Cloud Compute サーバーとしか通信せず、ChatGPT への依頼は IP アドレスを隠したうえで OpenAI に保存されない。対象は iPhone 15 Pro と M1 以降の iPad、Mac だった。
   source: https://www.apple.com/newsroom/2024/06/introducing-apple-intelligence-for-iphone-ipad-and-mac/
   evidence: Apple is integrating ChatGPT access into experiences within iOS 18, iPadOS 18, and macOS Sequoia
   tags:
@@ -571,6 +653,8 @@
   title_ja: Anthropic が Claude 3.5 Sonnet と Artifacts を公開
   summary_en: Anthropic reports Claude 3.5 Sonnet outperforming Claude 3 Opus at mid-tier pricing, and Artifacts renders generated code, documents and apps in a side panel.
   summary_ja: Anthropic が中位価格で Claude 3 Opus を上回るとする 3.5 Sonnet と、生成したコードや文書・アプリを横のパネルで表示する Artifacts を公開。
+  context_en: Priced at $3/$15 per million tokens and running at twice Opus's speed, it solved 64% of Anthropic's internal agentic coding eval versus Opus's 38%. GitHub Copilot added it in October, and Copilot's free tier offered it in December.
+  context_ja: 価格は 100 万トークンあたり入力 3 ドル・出力 15 ドルで、速度は Opus の 2 倍。Anthropic の社内エージェント型コーディング評価では Opus の 38% に対し 64% を解いた。10 月に GitHub Copilot が採用し、12 月の Copilot 無料版でも選べるようになった。
   source: https://www.anthropic.com/news/claude-3-5-sonnet
   evidence: a new feature that expands how users can interact with Claude
   tags:
@@ -585,6 +669,8 @@
   title_ja: Anthropic が Claude.ai に Projects を追加
   summary_en: Pro and Team users can group chats with a 200K-token knowledge base and custom instructions per project, and share chats with teammates.
   summary_ja: Pro と Team ユーザーは、200K トークンのナレッジとプロジェクトごとのカスタム指示でチャットをまとめ、チームと共有できる。
+  context_en: Each project's 200K-token knowledge base holds about a 500-page book, per Anthropic, and projects ran on Claude 3.5 Sonnet, released four days earlier. OpenAI's GPTs had combined instructions with uploaded knowledge since November 2023.
+  context_ja: Anthropic によると、各プロジェクトの 200K トークンの知識ベースは 500 ページの本 1 冊分にあたり、4 日前に出た Claude 3.5 Sonnet で動いた。指示と知識ファイルを組み合わせる仕組みは、OpenAI が 2023 年 11 月から GPTs で提供していた。
   source: https://www.anthropic.com/news/projects
   evidence: Claude.ai Pro and Team users can now organize their chats into Projects
   tags:
@@ -599,6 +685,8 @@
   title_ja: OpenAI が入力 100 万トークン 15 セントの GPT-4o mini を公開
   summary_en: A small model that replaces GPT-3.5 Turbo in ChatGPT, priced at 15 cents per million input tokens and 60 cents per million output tokens.
   summary_ja: ChatGPT で GPT-3.5 Turbo を置き換える小型モデル。価格は 100 万トークンあたり入力 15 セント、出力 60 セント。
+  context_en: OpenAI said it was more than 60% cheaper than GPT-3.5 Turbo and pitched it for apps that chain or parallelize many model calls. It had a 128K context and scored 82% on MMLU.
+  context_ja: OpenAI によると GPT-3.5 Turbo より 60% 以上安く、多数のモデル呼び出しを連鎖・並列させるアプリ向けとした。コンテキストは 128K、MMLU は 82%。
   source: https://openai.com/index/gpt-4o-mini-advancing-cost-efficient-intelligence/
   evidence: It is priced at 15 cents per million input tokens and 60 cents per million output tokens
   tags:
@@ -612,6 +700,8 @@
   title_ja: Meta が 405B を含む Llama 3.1 を公開
   summary_en: Meta calls the 405B the first frontier-level open model. It has a 128K context, and the license allows distilling it into other models.
   summary_ja: Meta は 405B を初のフロンティア級オープンモデルとしている。コンテキストは 128K で、ライセンス上ほかのモデルへの蒸留も認める。
+  context_en: Meta trained the 405B on over 16,000 H100 GPUs and launched with more than 25 partners, including AWS, NVIDIA, Databricks and Groq. It also shipped Llama Guard 3 and Prompt Guard, and proposed a Llama Stack API.
+  context_ja: 405B は 1 万 6,000 基超の H100 で学習し、AWS、NVIDIA、Databricks、Groq など 25 社超のパートナーとともに公開した。Llama Guard 3 と Prompt Guard も出し、Llama Stack API を提案した。
   source: https://ai.meta.com/blog/meta-llama-3-1/
   evidence: Llama 3.1 405B is in a class of its own.
   tags:
@@ -625,6 +715,8 @@
   title_ja: OpenAI が API に Structured Outputs を追加
   summary_en: Responses and function calls can be constrained to match a developer-supplied JSON Schema exactly, going beyond the earlier JSON mode.
   summary_ja: 応答や関数呼び出しを開発者指定の JSON Schema に厳密に一致させられるようになった。従来の JSON モードより一歩進んだ。
+  context_en: Using constrained decoding, OpenAI reported its new GPT-4o snapshot matching complex schemas 100% of the time in strict mode, against under 40% for gpt-4-0613. The o1 API supported Structured Outputs from December.
+  context_ja: OpenAI によると、制約付きデコードを使う strict モードの新しい GPT-4o スナップショットは複雑なスキーマへの準拠率が 100% で、gpt-4-0613 は 40% 未満だった。12 月の o1 API も Structured Outputs に対応した。
   source: https://openai.com/index/introducing-structured-outputs-in-the-api/
   evidence: model outputs now reliably adhere to developer-supplied JSON Schemas
   tags:
@@ -639,6 +731,8 @@
   title_ja: OpenAI が初の推論モデル o1 をプレビュー公開
   summary_en: o1-preview and o1-mini work through a chain of thought before answering, spending more compute at inference time.
   summary_ja: 回答前に思考の連鎖を回す o1-preview / o1-mini を公開。推論時により多くの計算を使う。
+  context_en: OpenAI reported o1 solving 83% of an IMO qualifying exam versus GPT-4o's 13%, but o1-preview launched without browsing or file uploads and with 30 messages a week. DeepSeek claimed o1-preview-level results ten weeks later.
+  context_ja: OpenAI によると、IMO 予選問題の正答率は GPT-4o の 13% に対し o1 は 83%。ただし公開時の o1-preview は Web 閲覧もファイルアップロードもなく、週 30 メッセージまでだった。10 週間後には DeepSeek が o1-preview 並みの結果を主張した。
   source: https://openai.com/index/introducing-openai-o1-preview/
   evidence: designed to spend more time thinking before they respond.
   tags:
@@ -652,6 +746,8 @@
   title_ja: Alibaba の Qwen チームが Qwen2.5 のオープンウェイトモデルを公開
   summary_en: Qwen2.5 shipped in many sizes alongside Qwen2.5-Coder and Qwen2.5-Math, mostly under Apache 2.0. The team calls it possibly the largest open source release in history.
   summary_ja: Qwen2.5 を多数のサイズで公開し、Qwen2.5-Coder と Qwen2.5-Math も同時に出した。大半は Apache 2.0。チームは史上最大級のオープンソース公開だとしている。
+  context_en: Pretraining used up to 18 trillion tokens. The 3B and 72B models were the exceptions to Apache 2.0, and the flagship Qwen-Plus and Qwen-Turbo stayed API-only.
+  context_ja: 事前学習には最大 18 兆トークンを使った。Apache 2.0 でないのは 3B と 72B で、旗艦の Qwen-Plus と Qwen-Turbo は API のみの提供だった。
   source: https://qwenlm.github.io/blog/qwen2.5/
   evidence: Our latest release features the LLMs Qwen2.5, along with specialized models for coding, Qwen2.5-Coder, and mathematics, Qwen2.5-Math
   tags:
@@ -665,6 +761,8 @@
   title_ja: OpenAI が Realtime API をパブリックベータで公開
   summary_en: At DevDay 2024, paid developers got low-latency speech-to-speech over a persistent connection, similar to ChatGPT's Advanced Voice Mode.
   summary_ja: DevDay 2024 で、有料開発者が常時接続の低遅延な音声対音声 API を使えるようになった。ChatGPT の Advanced Voice Mode に近い体験。
+  context_en: Developers had previously chained speech recognition, a text model and text-to-speech. The API used one WebSocket connection with function calling, at about $0.06 per minute of input audio and $0.24 of output; December added WebRTC and a 60% audio price cut.
+  context_ja: それまで開発者は音声認識、テキストモデル、音声合成をつなぎ合わせていた。Realtime API は 1 本の WebSocket 接続と関数呼び出しに対応し、音声入力は 1 分約 0.06 ドル、出力は約 0.24 ドル。12 月に WebRTC 対応と音声の 60% 値下げが続いた。
   source: https://openai.com/index/introducing-the-realtime-api/
   evidence: introducing a public beta of the Realtime API, enabling all paid developers to build low-latency, multimodal experiences
   tags:
@@ -692,6 +790,8 @@
   title_ja: Anthropic が computer use をパブリックベータで公開
   summary_en: Through the API, Claude 3.5 Sonnet can look at screenshots and move the cursor, click and type. Anthropic called it the first frontier model to offer computer use in public beta.
   summary_ja: Claude 3.5 Sonnet がスクリーンショットを見てカーソル操作・クリック・入力をする機能を API で公開。Anthropic は computer use をパブリックベータで提供する初のフロンティアモデルとしている。
+  context_en: Anthropic called it experimental, at times cumbersome and error-prone, and named Asana, Canva, Replit and The Browser Company among early testers. OpenAI's Operator followed in January 2025 and Google's Gemini 2.5 Computer Use model in October 2025.
+  context_ja: Anthropic 自身が、まだ実験段階で扱いにくく誤りも多いとし、Asana、Canva、Replit、The Browser Company を初期の試用企業に挙げた。2025 年 1 月に OpenAI の Operator、同年 10 月に Google の Gemini 2.5 Computer Use モデルが続いた。
   source: https://www.anthropic.com/news/3-5-models-and-computer-use
   evidence: Claude 3.5 Sonnet is the first frontier AI model to offer computer use in public beta.
   tags:
@@ -705,6 +805,8 @@
   title_ja: GitHub Copilot が Claude と Gemini を選べるマルチモデルに
   summary_en: Copilot users can choose Anthropic and Google models alongside OpenAI's.
   summary_ja: OpenAI に加えて Anthropic と Google のモデルも選べるようになった。
+  context_en: The first public Copilot ran on OpenAI's Codex. The new models were Claude 3.5 Sonnet, Gemini 1.5 Pro and o1-preview/o1-mini, arriving first in Copilot Chat; December's free tier let users pick Claude 3.5 Sonnet or GPT-4o.
+  context_ja: 最初に一般公開された Copilot は OpenAI の Codex で動いていた。今回は Claude 3.5 Sonnet、Gemini 1.5 Pro、o1-preview と o1-mini を、まず Copilot Chat から提供した。12 月の無料版では Claude 3.5 Sonnet と GPT-4o から選べた。
   source: https://blog.github.com/news-insights/product-news/bringing-developer-choice-to-copilot/
   evidence: Claude 3.5 Sonnet rolling out progressively over the next week
   tags:
@@ -718,6 +820,8 @@
   title_ja: OpenAI が ChatGPT search を公開
   summary_en: ChatGPT answers with live web results and source links, competing directly with search engines.
   summary_ja: ChatGPT がウェブ検索結果と出典リンク付きで回答するようになり、検索エンジンと直接競合。
+  context_en: Search reached Plus, Team and SearchGPT waitlist users first, with Free users promised over the following months. OpenAI partnered with news and data providers for weather, stocks, sports, news and maps.
+  context_ja: まず Plus、Team と SearchGPT のウェイトリスト登録者に提供し、Free ユーザーには数か月かけて広げるとした。天気、株価、スポーツ、ニュース、地図はニュース・データ提供元と提携した。
   source: https://openai.com/index/introducing-chatgpt-search/
   evidence: Get fast, timely answers with links to relevant web sources.
   tags:
@@ -731,6 +835,8 @@
   title_ja: Codeium がエージェント型 IDE「Windsurf Editor」を公開
   summary_en: Windsurf's Cascade agent edits across files and runs commands, competing with Cursor in the AI-native editor market.
   summary_ja: 複数ファイル編集とコマンド実行を行う Cascade を備えた IDE。AI ネイティブエディタで Cursor と競合。
+  context_en: Codeium described Cascade as an "AI flow" that tracks the developer's own edits as well as calling tools such as file edits, grep and code execution. Cognition, Devin's maker, bought Windsurf in July 2025.
+  context_ja: Codeium は Cascade を、ファイル編集、grep、コード実行などのツールを呼ぶだけでなく開発者自身の操作も追う「AI flow」と位置づけた。2025 年 7 月、Devin を作った Cognition が Windsurf を買収した。
   source: https://devin.ai/blog/windsurf-launch
   evidence: The Windsurf Editor is built to keep you in flow state.
   tags:
@@ -745,6 +851,8 @@
   title_ja: DeepSeek が推論モデル R1-Lite をプレビュー公開
   summary_en: DeepSeek-R1-Lite-Preview went live on chat.deepseek.com with a visible thought process. DeepSeek claims o1-preview-level results on AIME and MATH and promised open-source models.
   summary_ja: 思考過程が見える DeepSeek-R1-Lite-Preview を chat.deepseek.com で公開。DeepSeek は AIME と MATH で o1-preview 並みとし、オープンソース版を予告した。
+  context_en: DeepSeek showed AIME scores rising steadily as the model's thought length grew. The promised open release came in January 2025, when DeepSeek published R1 with open weights under the MIT license.
+  context_ja: DeepSeek は、思考の長さが伸びるほど AIME のスコアが上がるグラフを示した。約束したオープンな公開は 2025 年 1 月で、DeepSeek は R1 の重みを MIT ライセンスで公開した。
   source: https://api-docs.deepseek.com/news/news1120
   evidence: o1-preview-level performance on AIME & MATH benchmarks
   tags:
@@ -758,6 +866,8 @@
   title_ja: OpenAI が月額 200 ドルの ChatGPT Pro を開始
   summary_en: A new top tier with unlimited o1 and access to o1 pro mode.
   summary_ja: o1 の無制限利用と o1 pro mode を含む最上位プラン。
+  context_en: Pro costs ten times Plus's $20. OpenAI measured o1 pro mode by "4/4 reliability", counting a question solved only if all four attempts were right. Four days later Sora gave Pro subscribers ten times Plus's usage.
+  context_ja: Pro は Plus の 20 ドルの 10 倍。OpenAI は o1 pro mode を、4 回すべて正解したときだけ解けたとみなす「4/4 reliability」で評価した。4 日後の Sora でも、Pro には Plus の 10 倍の利用枠が付いた。
   source: https://openai.com/index/introducing-chatgpt-pro/
   evidence: a $200 monthly plan that enables scaled access to the best of OpenAI’s models and tools
   tags:
@@ -771,6 +881,8 @@
   title_ja: OpenAI が Sora を ChatGPT Plus と Pro ユーザーに公開
   summary_en: Sora Turbo became a standalone video product at sora.com, generating clips up to 1080p and 20 seconds.
   summary_ja: Sora Turbo を sora.com で単体の動画生成製品として公開。最大 1080p、20 秒の動画を生成できる。
+  context_en: Plus included up to 50 videos a month at 480p, and Pro ten times the usage. Every video carried C2PA metadata and, by default, a visible watermark; Sora launched without the UK, Switzerland or the European Economic Area.
+  context_ja: Plus には 480p で月 50 本までが含まれ、Pro は 10 倍の利用枠。すべての動画に C2PA メタデータと既定の透かしが付き、英国、スイス、欧州経済領域では提供されなかった。
   source: https://openai.com/index/sora-is-here/
   evidence: We're releasing it today as a standalone product at Sora.com to ChatGPT Plus and Pro users.
   tags:
@@ -785,6 +897,8 @@
   title_ja: Google が「エージェント時代」向けの Gemini 2.0 を公開
   summary_en: Gemini 2.0 Flash adds native tool use and image/audio output, with Project Mariner and Jules shown as agent prototypes.
   summary_ja: ネイティブなツール利用と画像・音声出力を備えた Gemini 2.0 Flash を公開。Project Mariner や Jules をエージェント試作として披露。
+  context_en: Google said 2.0 Flash beat 1.5 Pro on key benchmarks at twice the speed, and launched Deep Research in Gemini Advanced. OpenAI shipped its own deep research in February 2025, and Jules, shown here as a prototype, became generally available that August.
+  context_ja: Google によると 2.0 Flash は主要ベンチマークで 1.5 Pro を上回り、速度は 2 倍。Gemini Advanced には Deep Research も入った。OpenAI も 2025 年 2 月に deep research を出し、ここで試作として示された Jules は同年 8 月に GA になった。
   source: https://blog.google/technology/google-deepmind/google-gemini-ai-update-december-2024/
   evidence: our next era of models built for this new agentic era
   tags:
@@ -798,6 +912,8 @@
   title_ja: OpenAI が関数呼び出しと Structured Outputs 対応の o1 を API に提供
   summary_en: The o1 reasoning model reached the API for tier-5 developers, alongside cheaper Realtime API audio, WebRTC support and preference fine-tuning.
   summary_ja: 推論モデル o1 を Tier 5 の開発者向けに API で提供。あわせて Realtime API の音声値下げ、WebRTC 対応、Preference Fine-Tuning も発表した。
+  context_en: OpenAI said o1 used on average 60% fewer reasoning tokens than o1-preview, and a new reasoning_effort parameter controls how long it thinks. Its SWE-bench Verified score rose to 48.9 from o1-preview's 41.3.
+  context_ja: OpenAI によると、o1 は o1-preview より推論トークンが平均 60% 少なく、思考時間を調整する reasoning_effort パラメータが加わった。SWE-bench Verified は o1-preview の 41.3 から 48.9 に上がった。
   source: https://openai.com/index/o1-and-new-tools-for-developers/
   evidence: OpenAI o1 in the API, with support for function calling, developer messages, Structured Outputs, and vision capabilities
   tags:
@@ -812,6 +928,8 @@
   title_ja: GitHub が VS Code 向け Copilot の無料プランを開始
   summary_en: Copilot Free offers limited monthly completions and chat with a choice of Claude 3.5 Sonnet or GPT-4o.
   summary_ja: 月間上限付きで補完とチャットを無料提供。Claude 3.5 Sonnet か GPT-4o を選べる。
+  context_en: The free tier allows 2,000 code completions and 50 chat messages a month, and was announced as GitHub passed 150 million developers. Students, educators and open source maintainers kept free, unlimited Copilot Pro.
+  context_ja: 無料版の上限はコード補完が月 2,000 回、チャットが月 50 件。GitHub の開発者が 1 億 5,000 万人を超えた時期の発表で、学生、教育者、OSS メンテナーは引き続き Copilot Pro を無料・無制限で使える。
   source: https://blog.github.com/news-insights/product-news/github-copilot-in-vscode-free/
   evidence: Copilot Free gives you the choice between Anthropic’s Claude 3.5 Sonnet or OpenAI’s GPT-4o model.
   tags:
@@ -826,6 +944,8 @@
   title_ja: DeepSeek が DeepSeek-V3 をオープンウェイトで公開
   summary_en: A 671B mixture-of-experts model trained on 14.8T tokens at a reported low training cost, with low API prices.
   summary_ja: 14.8T トークンで学習した 671B の MoE モデルを公開。学習コストが低いと報告されており、API も安い。
+  context_en: Only 37B of the 671B parameters are active per token. DeepSeek kept V2 prices until February 8, then set $0.27 per million input tokens ($0.07 on cache hits) and $1.10 per million output tokens.
+  context_ja: 671B のうちトークンごとに働くのは 37B。API は 2 月 8 日まで V2 と同じ価格に据え置き、その後は 100 万トークンあたり入力 0.27 ドル (キャッシュヒット時 0.07 ドル)、出力 1.10 ドルとした。
   source: https://api-docs.deepseek.com/news/news1226
   evidence: Trained on 14.8T high-quality tokens
   tags:
