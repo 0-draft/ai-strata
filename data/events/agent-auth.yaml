@@ -285,12 +285,12 @@
   track: agent-auth
   kind: spec
   subject: mcp-spec
-  title_en: MCP spec 2025-06-18 requires RFC 8707 Resource Indicators and adds security best practices
-  title_ja: MCP 仕様 2025-06-18、RFC 8707 Resource Indicators を必須化しセキュリティベストプラクティスを追加
-  summary_en: Clients must bind tokens to the intended MCP server via the resource parameter, closing token pass-through and confused-deputy attacks where a malicious server reuses a token elsewhere. A separate security best practices page was published.
-  summary_ja: クライアントは resource パラメータでトークンの宛先 MCP サーバを指定することが必須に。悪意あるサーバがトークンを他所で使い回す攻撃 (トークンパススルー / confused deputy) を防ぐ。セキュリティベストプラクティスのページも新設。
-  context_en: "The best-practices page forbids token passthrough and requires servers to reject tokens not issued to them. Client hardening continued: in July 2025 mcp-remote was found trusting server-supplied OAuth metadata, and the 2026-07-28 spec added RFC 9207 issuer checks."
-  context_ja: ベストプラクティスはトークンパススルーを禁止し、自分宛てでないトークンを拒否するようサーバに求める。クライアント側の強化も続き、2025 年 7 月には mcp-remote がサーバ提供の OAuth メタデータを信用していたことが判明し、2026-07-28 仕様で RFC 9207 の iss 検証が入った。
+  title_en: MCP spec 2025-06-18 requires RFC 8707 Resource Indicators
+  title_ja: MCP 仕様 2025-06-18、RFC 8707 Resource Indicators を必須化
+  summary_en: Clients must bind tokens to the intended MCP server via the resource parameter, closing token pass-through and confused-deputy attacks where a malicious server reuses a token elsewhere.
+  summary_ja: クライアントは resource パラメータでトークンの宛先 MCP サーバを指定することが必須に。悪意あるサーバがトークンを他所で使い回す攻撃 (トークンパススルー / confused deputy) を防ぐ。
+  context_en: "The same release published a separate Security Best Practices document (filed under security). Client hardening continued: in July 2025 mcp-remote was found trusting server-supplied OAuth metadata, and the 2026-07-28 spec added RFC 9207 issuer checks."
+  context_ja: 同じ版で Security Best Practices 文書も別に公開された (セキュリティの層に記録)。クライアント側の強化も続き、2025 年 7 月には mcp-remote がサーバ提供の OAuth メタデータを信用していたことが判明し、2026-07-28 仕様で RFC 9207 の iss 検証が入った。
   source: https://modelcontextprotocol.io/specification/2025-06-18/changelog
   evidence: Require MCP clients to implement Resource Indicators as described in
   tags:
@@ -716,8 +716,8 @@
   track: agent-auth
   kind: product
   subject: okta
-  title_en: Okta announces Okta for AI Agents (GA April 30, 2026) for agent discovery, registration and revocation
-  title_ja: Okta が Okta for AI Agents を発表 (2026-04-30 GA)、エージェントの検出・登録・失効を扱う
+  title_en: Okta announces Okta for AI Agents, with GA set for April 30, 2026, for agent discovery, registration and revocation
+  title_ja: Okta が Okta for AI Agents を発表、GA は 2026-04-30 予定とし、エージェントの検出・登録・失効を扱う
   summary_en: Okta framed agent security around where agents are, what they connect to and what they can do, adding shadow-agent discovery, agents as first-class identities in Universal Directory and Universal Logout to revoke agent tokens.
   summary_ja: 「エージェントはどこにいるか・何につながるか・何ができるか」を軸に、シャドーエージェント検出、Universal Directory でのエージェント ID 管理、Universal Logout によるトークン一括失効を提供。
   context_en: "Okta cites a Gravitee study: 88% of organizations report suspected or confirmed AI agent security incidents, and only 22% treat agents as identity-bearing entities. Agent SSO, which put Cross App Access into core Okta SSO, followed in August 2026."
@@ -738,8 +738,8 @@
   title_ja: Microsoft Entra Agent ID プラットフォームが GA
   summary_en: Entra's agent identity constructs (agent identity blueprints, agent-specific OAuth flows, Conditional Access for agents) reached GA, with later previews adding CIMD support for MCP clients and local agents as public clients.
   summary_ja: エージェント ID の仕組み (blueprint、エージェント専用の OAuth フロー、エージェント向け条件付きアクセス) が GA に。その後 MCP クライアント向けの CIMD 対応やローカルエージェントの public client 化もプレビューで追加。
-  context_en: GA came about eleven months after the Build 2025 preview, in the same month as Okta for AI Agents (April 30). Google Cloud's Agent Identity also reached GA in April 2026.
-  context_ja: Build 2025 のプレビューから約 11 か月での GA で、Okta for AI Agents (4 月 30 日) と同じ月だった。Google Cloud の Agent Identity も 2026 年 4 月に GA になった。
+  context_en: GA came about eleven months after the Build 2025 preview; Okta had set April 30 as the GA date for Okta for AI Agents. Google Cloud's Agent Identity also reached GA in April 2026.
+  context_ja: Build 2025 のプレビューから約 11 か月での GA。Okta は Okta for AI Agents の GA を 4 月 30 日としていた。Google Cloud の Agent Identity も 2026 年 4 月に GA になった。
   source: https://learn.microsoft.com/en-us/entra/fundamentals/whats-new
   evidence: The Microsoft Entra Agent ID platform is now generally available.
   tags:
