@@ -82,8 +82,8 @@ data/matrix.yaml   client support table for /matrix/
 data/notes.yaml    margin notes on the column, one per quarter at most
 data/sources.yaml  feeds the weekly collector reads
 scripts/           validate, verify, collect, and the weekly draft step
-src/               the Astro site
 scripts/mark.mjs   redraws the wordmark and favicon from Source Serif 4 (not part of the build)
+src/               the Astro site
 ```
 
 ## License

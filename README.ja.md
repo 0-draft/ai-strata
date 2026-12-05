@@ -82,8 +82,8 @@ data/matrix.yaml   /matrix/ のクライアント対応表
 data/notes.yaml    柱状図の欄外の注記（四半期ごとに最大 1 つ）
 data/sources.yaml  週次の収集で読むフィード
 scripts/           validate、verify、collect、週次の下書き処理
-src/               Astro のサイト
 scripts/mark.mjs   ワードマークとファビコンを Source Serif 4 から描き直す（ビルドには含まない）
+src/               Astro のサイト
 ```
 
 ## ライセンス
