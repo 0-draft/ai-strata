@@ -865,8 +865,8 @@
   track: agent-auth
   kind: draft
   subject: ietf
-  title_en: agentproto adopts the Agentic AI Use Cases and Requirements draft as -00
-  title_ja: agentproto WG が Agentic AI Use Cases and Requirements の -00 を公開
+  title_en: agentproto WG adopts the Agentic AI Use Cases and Requirements draft (-00)
+  title_ja: agentproto WG が Agentic AI Use Cases and Requirements を WG 文書 (-00) として採択
   summary_en: The draft lists agentic AI use cases and derives protocol requirements, including agent identity, authentication and delegated tasks with authorization checkpoints. It is informational and meant to guide the working group's protocol work.
   summary_ja: エージェント間・エージェントとツール間通信のユースケースからプロトコル要件を導く Informational ドラフト。エージェントの ID、認証、認可チェックポイント付き委任を含む。
   source: https://datatracker.ietf.org/doc/draft-ietf-agentproto-usecases-requirements/
@@ -884,7 +884,7 @@
   title_en: GitHub Copilot server-to-server authentication becomes generally available
   title_ja: GitHub Copilot のサーバー間認証が一般提供に
   summary_en: Services and agents built with the Copilot SDK can use short-lived GitHub App installation tokens to act for an organization, not a signed-in user. Usage is billed to the organization, and owners can stop an app by suspending or uninstalling it.
-  summary_ja: Copilot SDK 製のサービスやエージェントが、ユーザーの資格情報ではなく短命な GitHub App インストールトークンで組織の代理として動作できる。利用は組織に帰属し、アプリの停止で遮断できる。
+  summary_ja: Copilot SDK で作ったサービスやエージェントが、サインイン中のユーザーの資格情報ではなく、短命な GitHub App インストールトークンで組織の代理としてリクエストできる。利用は組織に課金され、オーナーはアプリの停止かアンインストールで止められる。
   source: https://blog.github.com/changelog/2026-12-03-github-copilot-server-to-server-authentication-is-now-generally-available/
   evidence: use short-lived GitHub App installation tokens to make requests on behalf of an organization
   tags:
@@ -897,8 +897,8 @@
   track: agent-auth
   kind: governance
   subject: openid
-  title_en: OpenID Foundation tells Australia's CDR to be the safe route for AI agents
-  title_ja: OpenID Foundation が豪 CDR の FAPI 2.0 協議に回答、AI エージェント経路を提言
+  title_en: OpenID FAPI WG backs FAPI 2.0 for Australia's CDR, with a recommendation on AI agents
+  title_ja: OpenID の FAPI WG が豪 CDR の FAPI 2.0 移行を支持、AI エージェントについても提言
   summary_en: The FAPI Working Group backs moving the Consumer Data Right from FAPI 1.0 Advanced to FAPI 2.0. Among its 11 recommendations, it says the CDR should be the safe route for AI agents acting for consumers.
   summary_ja: FAPI WG は豪 CDR を FAPI 1.0 Advanced から FAPI 2.0 へ移す案を支持。11 項目の提言の一つで、CDR を消費者に代わって動く AI エージェントの安全な経路とするよう求めた。
   source: https://openid.net/oidf-responds-to-australias-cdr-fapi-2-0-consultation/
