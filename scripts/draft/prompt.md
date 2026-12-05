@@ -18,7 +18,9 @@ timeline a year from now:
 - security: a disclosed incident, CVE, notable research or a defense, in AI
   products or agent tooling.
 
-Skip patch releases, marketing posts without a concrete change, event recaps,
+Skip any candidate whose page shows a publication or release date more than
+30 days before the collection date: some feeds (site maps) resend old pages
+that were edited. Skip patch releases, marketing posts without a concrete change, event recaps,
 hiring news, customer stories, partnership and reseller deals, plugins for a
 single third-party product, regional rollouts of something already recorded,
 and anything the page text does not actually support. A normal week keeps 2 to
@@ -51,6 +53,30 @@ For each entry you keep:
 - `subject` is a short slug for the thing (mcp-spec, a2a, openai, anthropic,
   ietf, okta ...). Reuse slugs that already exist in `data/events/`.
 - `tags`: 1 to 5 lowercase slugs.
+
+## Support table cells
+
+`data/matrix.yaml` lists clients, capabilities and the cells already known. If
+a candidate's page (usually a client's release notes) shows a listed client
+shipping a listed capability for a cell that is not there yet, add a
+`matrix_cells` item: `client` and `capability` ids from that file, `since` the
+release date on the page, `source` the candidate url, and `evidence` 5 to 20
+words copied from the page that name the capability. Only for clients and
+capabilities already in the file; never for a cell that already exists. A cell
+can come from a candidate that you skip as an event.
+
+## Series points
+
+`data/series.yaml` lists numeric series. If a candidate's page publishes a new
+value for one of them, from the same publisher and with the same definition as
+the existing points, add a `series_points` item: `series` id, `date`, `value`
+(a plain number in the series' unit: millions for "M users", percent for "%"),
+`source`, and `evidence` copied from the page that contains the number. Use
+`date_precision: year` for an annual survey, dated YYYY-01-01. If the
+definition changed (a reworded survey question, a different population),
+leave it out.
+
+## Skipped
 
 For every candidate you skip, give its url and a reason of a few words.
 
