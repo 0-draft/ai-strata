@@ -499,6 +499,7 @@
   context_en: Based on 24,534 developers in 194 countries. Stack Overflow's 2025 survey, a different sample, found 84% using or planning to use AI but only 32% trusting it.
   context_ja: 194 か国の開発者 24,534 人の回答に基づく。標本の異なる Stack Overflow の 2025 年調査では、AI を使用中または予定が 84%、信頼は 32% だった。
   source: https://blog.jetbrains.com/research/2025/10/state-of-developer-ecosystem-2025/
+  source_kind: survey
   evidence: 85% of developers regularly use AI tools for coding and development
   tags:
     - jetbrains
@@ -665,6 +666,7 @@
   context_en: a16z says roughly 20% of weekly ChatGPT web users also used Gemini that week, and cites Yipit Data putting ChatGPT's U.S. paid subscribers at 8x Claude's and 4x Gemini's. The Gemini app reached 1B monthly users in October 2026.
   context_ja: a16z によると、ChatGPT の Web の週間ユーザーの約 20% が同じ週に Gemini も使っていた。Yipit Data では米国の有料会員数で ChatGPT は Claude の 8 倍、Gemini の 4 倍。Gemini アプリは 2026 年 10 月に月間 10 億人に達した。
   source: https://a16z.com/100-gen-ai-apps-6/
+  source_kind: survey
   evidence: On web, it is 2.7x larger than the
   tags:
     - a16z

@@ -3,8 +3,10 @@ import type { APIRoute } from "astro";
 import { strata } from "../../lib/data.ts";
 
 const cell = (v: unknown) => {
-  const s = Array.isArray(v) ? v.join(" ") : String(v ?? "");
-  return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
+  let s = Array.isArray(v) ? v.join(" ") : String(v ?? "");
+  // A leading = + - @ makes a spreadsheet read the cell as a formula.
+  if (/^[=+\-@]/.test(s)) s = `'${s}`;
+  return /[",\r\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
 };
 
 export const GET: APIRoute = () => {

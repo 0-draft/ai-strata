@@ -142,8 +142,7 @@
   context_en: "Its LLM01 slot held: the 2025 and 2026 editions kept Prompt Injection first. In December 2025 OWASP added a separate Top 10 for agentic applications covering tool misuse and privilege abuse."
   context_ja: LLM01 の位置は変わらず、2025 年版と 2026 年版もプロンプトインジェクションを 1 位に置いた。2025 年 12 月には、ツールの悪用や権限の乱用を扱うエージェント向けの Top 10 が別に作られた。
   source: https://owasp.github.io/www-project-top-10-for-large-language-model-applications/assets/PDF/OWASP-Top-10-for-LLMs-2023-slides-v1_0.pdf
-  evidence: null
-  unverified: true
+  evidence: Direct injections overwrite system prompts, while indirect ones manipulate inputs from external sources.
   tags:
     - owasp
     - standard
@@ -997,7 +996,6 @@
   context_ja: この報告を受けて ClawHub は VirusTotal と ClawScan による審査を加えたが、Unit 42 は 2026 年 2〜5 月にもブロックされていない悪意あるスキルを 5 件見つけ、うち 1 件はスキャナーのサイズ上限を超えるよう水増しされていた。Bitdefender は、初期に分析したスキルの約 17% が悪意あるものだったとした。
   source: https://unit42.paloaltonetworks.com/openclaw-ai-supply-chain-risk/
   evidence: Koi Security's ClawHavoc disclosure documented 341 malicious skills
-  unverified: true
   tags:
     - supply-chain
     - openclaw

@@ -91,12 +91,10 @@ const HOSTS: Record<Exclude<SourceKind, "company">, string[]> = {
     "mckinsey.com",
     "hai.stanford.edu",
     "reutersinstitute.politics.ox.ac.uk",
-    "jetbrains.com",
     "menlovc.com",
     "soumu.go.jp",
     "stlouisfed.org",
     "gallup.com",
-    "a16z.com",
   ],
 };
 
