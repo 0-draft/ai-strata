@@ -16,7 +16,7 @@ What runs by itself, and what a person (or Claude Code in this repo) has to do.
 ## Each week
 
 1. Open the "Entries for YYYY-Www" PR. Read the Claude review comments first.
-2. Open every source. Check the date (publication, not last edit), the title and both summaries. Fix wording on the branch.
+2. Open every source. Check the date (publication, not last edit), the title, both summaries and both context lines. Fix wording on the branch.
 3. Mark it ready and merge. The site deploys on merge.
 
 If nothing in the PR is worth keeping, delete the entries on the branch and still merge the `data/seen.txt` change. Closing the PR without merging sends the same feed items back next week.

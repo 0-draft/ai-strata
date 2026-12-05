@@ -1,0 +1,16 @@
+---
+import Base from "../../../layouts/Base.astro";
+import View from "../../../views/Topic.astro";
+import { topics } from "../../../lib/graph.ts";
+
+export function getStaticPaths() {
+  return topics().map((topic) => ({ params: { tag: topic.tag }, props: { topic } }));
+}
+
+const lang = "ja";
+const { topic } = Astro.props;
+---
+
+<Base lang={lang} path={`topics/${topic.tag}/`} current="topics" title={topic.tag}>
+  <View lang={lang} topic={topic} />
+</Base>

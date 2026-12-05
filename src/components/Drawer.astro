@@ -13,13 +13,21 @@ const t = UI[lang];
   <p class="meta"><span class="swatch"></span><span data-f="meta"></span></p>
   <h2 id="drawer-title" data-f="title"></h2>
   <p class="summary" data-f="summary"></p>
+  <section class="why" data-f="whywrap">
+    <h3>{t.why}</h3>
+    <p data-f="why"></p>
+  </section>
   <figure class="quote">
     <blockquote data-f="evidence"></blockquote>
-    <figcaption>{t.quoted}: <a data-f="source" rel="noopener" target="_blank"></a></figcaption>
+    <figcaption>{t.quoted}: <a data-f="source" rel="noopener" target="_blank"></a> <span data-f="skind"></span></figcaption>
   </figure>
   <p class="cve" data-f="cve"></p>
   <ul class="tags" data-f="tags"></ul>
-  <a class="week" data-f="week">{t.inWeek}</a>
+  <section class="rel" data-f="relwrap">
+    <h3>{t.related}</h3>
+    <ol data-f="related"></ol>
+  </section>
+  <p class="links"><a class="page" data-f="page">{t.openEntry} →</a> <a class="week" data-f="week">{t.inWeek}</a></p>
 </aside>
 
 <script>
@@ -36,15 +44,18 @@ const t = UI[lang];
     const e = events[id];
     if (!drawer || !e) return false;
     drawer.dataset.track = e.track;
-    field("meta").textContent = `${e.trackLabel}, ${e.date}`;
+    field("meta").textContent = `${e.trackLabel} · ${e.kind} · ${e.date}`;
     field("title").textContent = e.title;
     field("summary").textContent = e.summary;
+    field("whywrap").hidden = !e.context;
+    field("why").textContent = e.context ?? "";
     const ev = field("evidence");
     ev.textContent = e.evidence ?? drawer.dataset.unverified ?? "";
     ev.classList.toggle("missing", !e.evidence);
     const src = field("source") as HTMLAnchorElement;
     src.href = e.source;
-    src.textContent = new URL(e.source).hostname.replace(/^www\./, "");
+    src.textContent = e.host;
+    field("skind").textContent = `(${e.sourceKind})`;
     field("cve").textContent = e.cve ?? "";
     const tags = field("tags");
     tags.replaceChildren(
@@ -55,10 +66,33 @@ const t = UI[lang];
       }),
     );
     (field("week") as HTMLAnchorElement).href = e.week;
-    opener?.removeAttribute("aria-expanded");
-    opener = from;
-    from.setAttribute("aria-expanded", "true");
+    (field("page") as HTMLAnchorElement).href = e.page;
+    field("relwrap").hidden = !e.related.length;
+    field("related").replaceChildren(
+      ...e.related.map((rid: string) => {
+        const r = { id: rid, ...events[rid] };
+        const li = document.createElement("li");
+        li.dataset.track = r.track;
+        const time = document.createElement("span");
+        time.className = "d";
+        time.textContent = r.date;
+        const a = document.createElement("a");
+        a.href = r.page;
+        a.dataset.id = r.id;
+        a.textContent = r.title;
+        li.append(time, a);
+        return li;
+      }),
+    );
+    // A related link inside the drawer is not an opener: it is gone once the
+    // list is rebuilt, and Escape should return focus to the bed it came from.
+    if (!drawer.contains(from)) {
+      opener?.removeAttribute("aria-expanded");
+      opener = from;
+      from.setAttribute("aria-expanded", "true");
+    }
     drawer.hidden = false;
+    drawer.scrollTop = 0;
     drawer.querySelector<HTMLElement>("[data-close]")!.focus({ preventScroll: true });
     return true;
   }
@@ -119,7 +153,8 @@ const t = UI[lang];
 
   .meta {
     color: var(--ink-soft);
-    font-size: 0.875rem;
+    font-family: var(--mono);
+    font-size: 0.75rem;
     display: flex;
     align-items: center;
     gap: 0.4rem;
@@ -148,11 +183,9 @@ const t = UI[lang];
 
   blockquote {
     margin: 0;
-    font-style: italic;
-  }
-
-  :lang(ja) blockquote {
-    font-style: normal;
+    font-family: var(--serif);
+    font-size: 1.0625rem;
+    line-height: 1.5;
   }
 
   blockquote.missing {
@@ -164,6 +197,78 @@ const t = UI[lang];
     margin-top: 0.5rem;
     font-size: 0.875rem;
     color: var(--ink-soft);
+  }
+
+  .why[hidden] {
+    display: none;
+  }
+
+  .why {
+    padding-left: 0.8rem;
+    border-left: 1px solid var(--ink);
+    display: grid;
+    gap: 0.2rem;
+  }
+
+  .why h3 {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--ink-soft);
+  }
+
+  .rel[hidden] {
+    display: none;
+  }
+
+  .rel h3 {
+    font-size: 0.8125rem;
+    font-weight: 700;
+    color: var(--ink-soft);
+    border-bottom: 1px solid var(--rule);
+    padding-bottom: 0.25rem;
+    margin-bottom: 0.3rem;
+  }
+
+  .rel ol {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 2px;
+  }
+
+  .rel :global(li) {
+    display: grid;
+    gap: 0.05rem;
+    padding: 0.3rem 0 0.3rem 0.55rem;
+    border-left: 3px solid var(--c);
+    font-size: 0.875rem;
+    line-height: 1.3;
+  }
+
+  .rel :global(.d) {
+    font-family: var(--mono);
+    font-size: 0.6875rem;
+    color: var(--ink-soft);
+  }
+
+  .rel :global(a) {
+    text-decoration: none;
+  }
+
+  .rel :global(a:hover) {
+    text-decoration: underline;
+  }
+
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.25rem;
+    align-items: baseline;
+  }
+
+  .page {
+    font-weight: 650;
   }
 
   .cve:empty {
@@ -188,7 +293,8 @@ const t = UI[lang];
   }
 
   .tags :global(li) {
-    font-size: 0.8125rem;
+    font-family: var(--mono);
+    font-size: 0.75rem;
     padding: 0.05rem 0.45rem;
     border: 1px solid var(--rule);
     border-radius: 2px;

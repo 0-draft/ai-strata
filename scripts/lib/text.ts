@@ -76,6 +76,30 @@ export interface Fetched {
   error?: string;
 }
 
+/**
+ * Bytes to text in the page's own charset: the Content-Type header first, then
+ * a <meta charset> in the first few KB, else UTF-8. Some Japanese government
+ * pages (soumu.go.jp) are still Shift_JIS, and res.text() would garble them.
+ */
+export function decode(bytes: Uint8Array, contentType: string): string {
+  // A byte-order mark wins over the header, as it does in browsers.
+  if (bytes[0] === 0xef && bytes[1] === 0xbb && bytes[2] === 0xbf) return new TextDecoder("utf-8").decode(bytes);
+  if (bytes[0] === 0xff && bytes[1] === 0xfe) return new TextDecoder("utf-16le").decode(bytes);
+  if (bytes[0] === 0xfe && bytes[1] === 0xff) return new TextDecoder("utf-16be").decode(bytes);
+  const fromHeader = /charset=["']?([\w-]+)/i.exec(contentType)?.[1];
+  const head = new TextDecoder("latin1").decode(bytes.subarray(0, 4096));
+  const fromMeta = /<meta[^>]+charset=["']?([\w-]+)/i.exec(head)?.[1];
+  for (const label of [fromHeader, fromMeta, "utf-8"]) {
+    if (!label) continue;
+    try {
+      return new TextDecoder(label).decode(bytes);
+    } catch {
+      // unknown label: try the next one
+    }
+  }
+  return new TextDecoder().decode(bytes);
+}
+
 export async function fetchText(url: string, timeoutMs = 25000): Promise<Fetched> {
   try {
     const res = await fetch(url, {
@@ -87,7 +111,7 @@ export async function fetchText(url: string, timeoutMs = 25000): Promise<Fetched
     if (/pdf/.test(type) || /\.pdf($|\?)/i.test(url)) {
       return { ok: false, status: res.status, text: "", error: "PDF, check by hand" };
     }
-    const body = await res.text();
+    const body = decode(new Uint8Array(await res.arrayBuffer()), type);
     const text = /html|xml/.test(type) || /^\s*</.test(body) ? htmlToText(body) : body;
     return { ok: res.ok, status: res.status, text };
   } catch (e) {

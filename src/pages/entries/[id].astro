@@ -1,0 +1,16 @@
+---
+import Base from "../../layouts/Base.astro";
+import View from "../../views/Entry.astro";
+import { strata } from "../../lib/data.ts";
+
+export function getStaticPaths() {
+  return strata().events.map((event) => ({ params: { id: event.id }, props: { event } }));
+}
+
+const lang = "en";
+const { event } = Astro.props;
+---
+
+<Base lang={lang} path={`entries/${event.id}/`} current="column" title={event.title[lang]} description={event.summary[lang]}>
+  <View lang={lang} event={event} />
+</Base>

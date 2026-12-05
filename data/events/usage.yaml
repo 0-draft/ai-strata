@@ -1,3 +1,37 @@
+- date: 2023-06-14
+  track: usage
+  kind: report
+  subject: so-devsurvey-2023
+  title_en: "Stack Overflow 2023 Developer Survey: 44% already use AI tools"
+  title_ja: "Stack Overflow 2023 年調査: 44% が AI ツールを利用中"
+  summary_en: 44% of developers use AI tools in their development process and 26% plan to. Only 3% of those using or planning to use them highly trust their accuracy.
+  summary_ja: 開発者の 44% が開発プロセスで AI ツールを使い、26% が使う予定。使用中または予定の人のうち、精度を強く信頼しているのは 3% だけ。
+  context_en: Twice as many respondents highly distrusted AI accuracy (6%) as highly trusted it (3%). Later surveys put use-or-plan at 76% (2024) and 84% (2025), while overall trust fell to 32% by 2025.
+  context_ja: 精度を強く信頼しない人 (6%) は強く信頼する人 (3%) の 2 倍いた。その後の調査で使用中または予定は 76% (2024 年)、84% (2025 年) に増え、信頼は 2025 年に 32% まで下がった。
+  source: https://stackoverflow.blog/2023/06/13/hype-or-not-developers-have-something-to-say-about-ai/
+  evidence: 44% of them use AI tools in their development process now, and 26% plan to soon.
+  tags:
+    - stack-overflow
+    - developers
+    - survey
+    - trust
+- date: 2023-08-28
+  track: usage
+  kind: report
+  subject: pew-chatgpt-use
+  title_en: "Pew: 18% of U.S. adults have used ChatGPT"
+  title_ja: "Pew: 米国成人の 18% が ChatGPT 利用経験あり"
+  summary_en: Among U.S. adults who have heard of ChatGPT, 24% have used it, or 18% of all adults. Use is highest among adults under 30.
+  summary_ja: ChatGPT を知っている米国成人のうち 24%、成人全体の 18% が使ったことがある。30 歳未満で利用が最も多い。
+  context_en: Pew surveyed 5,057 U.S. adults July 17–23, 2023. Among those who had heard of ChatGPT, about four in ten under 30 had used it, against 5% of those 65 and older. Pew's figure rose to 23% in 2024 and 34% in 2025.
+  context_ja: 2023 年 7 月 17〜23 日に米国成人 5,057 人を調査。ChatGPT を知っている人のうち、30 歳未満は約 4 割が使ったことがあり、65 歳以上は 5%。Pew の値はその後 2024 年 23%、2025 年 34% に上がった。
+  source: https://www.pewresearch.org/short-reads/2023/08/28/most-americans-havent-used-chatgpt-few-think-it-will-have-a-major-impact-on-their-job/
+  evidence: 24% say they have ever used it. That amounts to 18% of U.S. adults overall.
+  tags:
+    - pew
+    - chatgpt
+    - consumer
+    - survey
 - date: 2023-11-06
   track: usage
   kind: milestone
@@ -6,12 +40,101 @@
   title_ja: ChatGPT が週間アクティブ 1 億人に到達
   summary_en: Sam Altman announces 100M weekly active users at OpenAI's first DevDay.
   summary_ja: OpenAI 初の DevDay で Altman が週間アクティブ 1 億人を発表。
+  context_en: Altman also said over two million developers use OpenAI's platform, including more than 92% of Fortune 500 companies. OpenAI's next stated milestone, 200M weekly users, came in August 2024.
+  context_ja: Altman は同じ場で、200 万超の開発者と Fortune 500 の 92% 超が OpenAI のプラットフォームを使っているとも述べた。OpenAI が次に公表した節目の週 2 億人は 2024 年 8 月。
   source: https://techcrunch.com/2023/11/06/openais-chatgpt-now-has-100-million-weekly-active-users/
   evidence: ChatGPT now has 100 million weekly active users
   tags:
     - openai
     - chatgpt
     - wau
+- date: 2023-11-08
+  track: usage
+  kind: report
+  subject: github-octoverse
+  title_en: "GitHub Octoverse 2023: generative AI projects enter the open source top 10"
+  title_ja: "GitHub Octoverse 2023: 生成 AI プロジェクトが OSS 上位 10 に入る"
+  summary_en: GitHub reports open source generative AI projects entering the top 10 projects by contributor count, and says 92% of developers in its survey use or experiment with AI coding tools.
+  summary_ja: GitHub によると、OSS の生成 AI プロジェクトがコントリビューター数の上位 10 に入った。同社の調査では開発者の 92% が AI コーディングツールを使用または試用している。
+  context_en: GitHub counts 148% more individual contributors to generative AI projects and 248% more such projects than a year earlier, led by the US, India and Japan. The 92% figure comes from a developer survey GitHub sponsored, not platform data.
+  context_ja: GitHub によると生成 AI プロジェクトへの個人コントリビューターは前年比 148% 増、プロジェクト数は 248% 増で、米国、インド、日本が先行する。92% という数字はプラットフォームのデータではなく、GitHub が後援した開発者調査による。
+  source: https://github.blog/news-insights/research/the-state-of-open-source-and-ai/
+  evidence: open source generative AI projects even entering the top 10 most popular open source projects by contributor count in 2023
+  tags:
+    - github
+    - octoverse
+    - open-source
+    - developers
+- date: 2024-01-30
+  track: usage
+  kind: milestone
+  subject: github-copilot-users
+  title_en: GitHub Copilot passes 1.3M paid subscribers
+  title_ja: GitHub Copilot の有料ユーザーが 130 万人を突破
+  summary_en: On Microsoft's FY24 Q2 earnings call, Satya Nadella says GitHub Copilot has over 1.3M paid subscribers, up 30% quarter over quarter, and over 50,000 organizations use Copilot Business.
+  summary_ja: Microsoft の FY24 Q2 決算説明会で Nadella が、GitHub Copilot の有料ユーザーが 130 万人超 (前四半期比 30% 増)、Copilot Business の利用組織が 5 万超と発表。
+  context_en: "Nadella said Accenture alone would roll Copilot out to 50,000 of its developers that year. Later Microsoft figures: 4.7M paid subscribers in January 2026, and all-up users of 15M in April 2025 and 50M in July 2026."
+  context_ja: Nadella は Accenture だけでその年に開発者 5 万人へ Copilot を展開すると述べた。その後の Microsoft の数字は、有料ユーザーが 2026 年 1 月に 470 万、全利用者 (all-up) が 2025 年 4 月に 1,500 万、2026 年 7 月に 5,000 万。
+  source: https://www.microsoft.com/en-us/investor/events/fy-2024/earnings-fy-2024-q2
+  evidence: We now have over 1.3 million paid GitHub Copilot subscribers, up 30% quarter-over-quarter.
+  tags:
+    - microsoft
+    - github-copilot
+    - developers
+    - earnings
+- date: 2024-05-08
+  track: usage
+  kind: report
+  subject: work-trend-index
+  title_en: "Microsoft and LinkedIn Work Trend Index 2024: 75% of knowledge workers use AI at work"
+  title_ja: "Microsoft と LinkedIn の Work Trend Index 2024: ナレッジワーカーの 75% が仕事で AI を利用"
+  summary_en: The survey finds 75% of knowledge workers use AI at work, 46% of them having started in the past six months. Many bring their own AI tools rather than wait for their employer.
+  summary_ja: 調査ではナレッジワーカーの 75% が仕事で AI を使い、うち 46% は直近 6 か月で使い始めた。会社の導入を待たずに自分の AI ツールを持ち込む人が多い。
+  context_en: Based on a survey of 31,000 people in 31 countries plus LinkedIn and Microsoft 365 data. 78% of AI users bring their own AI tools to work, across every age group from Gen Z (85%) to boomers (73%).
+  context_ja: 31 か国 3.1 万人の調査に LinkedIn と Microsoft 365 のデータを加えたもの。AI 利用者の 78% が自分の AI ツールを職場に持ち込んでおり、Z 世代 (85%) からベビーブーマー (73%) まで全世代に及ぶ。
+  source: https://www.microsoft.com/en-us/worklab/work-trend-index/ai-at-work-is-here-now-comes-the-hard-part
+  evidence: 75% of knowledge workers use AI at work today, and 46% of users started using it
+  tags:
+    - microsoft
+    - linkedin
+    - work-trend-index
+    - workplace
+    - survey
+- date: 2024-05-28
+  track: usage
+  kind: report
+  subject: reuters-institute-genai
+  title_en: "Reuters Institute six-country survey: daily ChatGPT use is rare"
+  title_ja: "Reuters Institute の 6 か国調査: ChatGPT を毎日使う人はまだ少ない"
+  summary_en: Across Argentina, Denmark, France, Japan, the UK and the USA, ChatGPT is the most used generative AI tool, but daily use ranges from 1% in Japan to 7% in the USA.
+  summary_ja: アルゼンチン、デンマーク、フランス、日本、英国、米国で最も使われている生成 AI は ChatGPT。ただし毎日使う人は日本で 1%、米国で 7% にとどまる。
+  context_en: In this online survey, around half of the online population had heard of ChatGPT, and 20–30% had heard of none of the popular AI tools. The 2025 repeat in the same countries found weekly generative AI use nearly doubled to 34%.
+  context_ja: このオンライン調査では、オンライン人口の約半数が ChatGPT を知っており、20〜30% は主要な AI ツールをどれも知らなかった。同じ国での 2025 年の再調査では、生成 AI の週次利用がほぼ倍の 34% になった。
+  source: https://reutersinstitute.politics.ox.ac.uk/what-does-public-six-countries-think-generative-ai-news
+  evidence: frequent use of ChatGPT is rare, with just 1% using it on a daily basis in Japan
+  tags:
+    - reuters-institute
+    - chatgpt
+    - consumer
+    - survey
+    - japan
+- date: 2024-07-24
+  track: usage
+  kind: report
+  subject: so-devsurvey-2024
+  title_en: "Stack Overflow 2024 Developer Survey: 76% use or plan to use AI, 43% trust it"
+  title_ja: "Stack Overflow 2024 年調査: 76% が AI を使用中または予定、信頼は 43%"
+  summary_en: 76% of respondents use or plan to use AI tools, but only 43% trust their accuracy and 45% say they struggle with complex tasks.
+  summary_ja: 回答者の 76% が AI ツールを使用中または使用予定。一方、精度を信頼するのは 43% で、45% は複雑なタスクには弱いと答えた。
+  context_en: Professional developers currently using AI tools rose from 44% to 62% in a year. The 2025 survey put use-or-plan at 84% but trust at 32%, down from the 43% here.
+  context_ja: AI ツールを現在使っているプロの開発者は 1 年で 44% から 62% に増えた。2025 年調査では使用中または予定が 84% に増える一方、信頼はここでの 43% から 32% に下がった。
+  source: https://stackoverflow.blog/2024/07/24/developers-want-more-more-more-the-2024-results-from-stack-overflow-s-annual-developer-survey/
+  evidence: 76% of respondents shared they are using or planning to use AI tools, but only 43%
+  tags:
+    - stack-overflow
+    - developers
+    - survey
+    - trust
 - date: 2024-08-29
   track: usage
   kind: milestone
@@ -20,12 +143,99 @@
   title_ja: ChatGPT が週間アクティブ 2 億人を突破
   summary_en: OpenAI tells Axios ChatGPT has doubled to 200M weekly users in about nine months.
   summary_ja: OpenAI が Axios に週間 2 億人を公表。約 9 か月で倍増。
+  context_en: "OpenAI also said 92% of Fortune 500 companies use its products. The next 100M took about three months: Altman cited 300M weekly users in December 2024."
+  context_ja: OpenAI は Fortune 500 企業の 92% が自社製品を使っているとも述べた。次の 1 億人は約 3 か月で、2024 年 12 月に Altman が週 3 億人を挙げた。
   source: https://www.thurrott.com/a-i/307773/openai-crosses-200-million-weekly-active-users
   evidence: ChatGPT has crossed 200 million weekly active users, OpenAI told Axios today.
   tags:
     - openai
     - chatgpt
     - wau
+- date: 2024-09-23
+  track: usage
+  kind: report
+  subject: stlouisfed-genai-adoption
+  title_en: "St. Louis Fed: almost 40% of U.S. adults 18–64 have used generative AI"
+  title_ja: "セントルイス連銀: 米国の 18〜64 歳の約 4 割が生成 AI を利用"
+  summary_en: The Real-Time Population Survey finds almost 40% of 18–64 year-olds used generative AI as of August 2024, and the authors say it was adopted faster than PCs or the internet.
+  summary_ja: Real-Time Population Survey で、2024 年 8 月時点で 18〜64 歳の約 4 割が生成 AI を使っていた。著者は PC やインターネットより速く普及したとしている。
+  context_en: The authors call it the first nationally representative U.S. survey of generative AI adoption at work and at home; home use (32.6%) exceeded work use (28.1%). In November 2025 they revised this figure from 39.4% to 44.6% after reordering questions.
+  context_ja: 著者は職場と家庭での生成 AI 利用を測った米国初の全国代表調査としている。家庭での利用 (32.6%) が職場 (28.1%) を上回った。2025 年 11 月、設問順の見直しを受けてこの値は 39.4% から 44.6% に改訂された。
+  source: https://www.stlouisfed.org/on-the-economy/2024/sep/rapid-adoption-generative-ai
+  evidence: in August 2024 almost 40% of the U.S. population ages 18 to 64 used generative AI to some degree
+  tags:
+    - st-louis-fed
+    - adoption
+    - survey
+    - workplace
+- date: 2024-10-29
+  track: usage
+  kind: report
+  subject: github-octoverse
+  title_en: "GitHub Octoverse 2024: public generative AI projects nearly double"
+  title_ja: "GitHub Octoverse 2024: 公開生成 AI プロジェクトがほぼ倍増"
+  summary_en: GitHub counts 137,000 public generative AI projects, up 98% year over year, and a 59% rise in contributions to them, with most activity outside the United States.
+  summary_ja: GitHub によると公開生成 AI プロジェクトは 13.7 万件で前年比 98% 増、そこへのコントリビューションは 59% 増。活動の多くは米国外。
+  context_en: In 2024 Python overtook JavaScript as the most used language on GitHub, which GitHub ties to data science and machine learning. Over 1 million maintainers, teachers and students had used Copilot for free; a free tier for everyone followed in December 2024.
+  context_ja: 2024 年に Python が JavaScript を抜いて GitHub で最も使われる言語になり、GitHub はデータサイエンスと機械学習の伸びと結びつけている。メンテナー、教員、学生 100 万人超が Copilot を無料で使っており、2024 年 12 月には誰でも使える無料プランが出た。
+  source: https://github.blog/news-insights/octoverse/octoverse-2024/
+  evidence: 137,000 public generative AI projects with 98% year-over-year growth
+  tags:
+    - github
+    - octoverse
+    - open-source
+    - developers
+- date: 2024-11-20
+  track: usage
+  kind: report
+  subject: menlo-genai-enterprise
+  title_en: "Menlo Ventures: enterprise AI spend up 6x in 2024, Anthropic share doubles"
+  title_ja: "Menlo Ventures: 2024 年の企業 AI 支出は 6 倍、Anthropic のシェアは倍増"
+  summary_en: Menlo Ventures, an Anthropic investor, estimates enterprise generative AI spend at $13.8B in 2024, and puts OpenAI's enterprise LLM share at 34% (from 50%) and Anthropic's at 24% (from 12%).
+  summary_ja: Anthropic に出資する Menlo Ventures の推計で、2024 年の企業の生成 AI 支出は 138 億ドル。企業向け LLM のシェアは OpenAI が 50% から 34%、Anthropic が 12% から 24%。
+  context_en: Based on a survey of 600 U.S. enterprise leaders; Menlo put 2023 spend at $2.3B. Its 2025 report restated 2024 at $11.5B after excluding inference, and put Anthropic's share at 40%.
+  context_ja: 米国企業のリーダー 600 人の調査に基づき、2023 年の支出は 23 億ドルとした。2025 年版では推論を除いて数え直し、2024 年を 115 億ドルとしたうえで Anthropic のシェアを 40% とした。
+  source: https://menlovc.com/2024-the-state-of-generative-ai-in-the-enterprise/
+  evidence: OpenAI's enterprise market share declined from 50% to 34%, while Anthropic doubled its presence from 12% to 24%
+  tags:
+    - menlo-ventures
+    - enterprise
+    - market-share
+    - survey
+- date: 2024-12-04
+  track: usage
+  kind: milestone
+  subject: chatgpt-weekly-active-users
+  title_en: ChatGPT passes 300M weekly users
+  title_ja: ChatGPT が週間 3 億人を突破
+  summary_en: At the NYT DealBook Summit, Sam Altman says ChatGPT has over 300M weekly users who send over 1B messages a day.
+  summary_ja: NYT DealBook Summit で Altman が、ChatGPT の週間ユーザーが 3 億人を超え、1 日 10 億件超のメッセージが送られていると発言。
+  context_en: The figure came about three months after 200M in August 2024. Apple was building ChatGPT into Siri in the iOS 18.2 beta, a tie-up announced as part of Apple Intelligence in June 2024.
+  context_ja: 週 2 億人 (2024 年 8 月) から約 3 か月での数字。Apple は iOS 18.2 ベータで ChatGPT を Siri に組み込んでおり、この連携は 2024 年 6 月に Apple Intelligence の一部として発表されていた。
+  source: https://www.theverge.com/2024/12/4/24313097/chatgpt-300-million-weekly-users
+  evidence: ChatGPT now has over 300 million weekly users
+  tags:
+    - openai
+    - chatgpt
+    - wau
+- date: 2025-01-15
+  track: usage
+  kind: report
+  subject: pew-teens-chatgpt
+  title_en: "Pew: 26% of U.S. teens use ChatGPT for schoolwork, double 2023"
+  title_ja: "Pew: 米国の 10 代の 26% が ChatGPT を学校の課題に利用、2023 年から倍増"
+  summary_en: The share of U.S. teens aged 13 to 17 who use ChatGPT for schoolwork rose from 13% in 2023 to 26%.
+  summary_ja: 13〜17 歳の米国の 10 代で、ChatGPT を学校の課題に使う割合が 2023 年の 13% から 26% に上がった。
+  context_en: Pew surveyed 1,391 teens through Ipsos from September 18 to October 10, 2024; 79% had heard of ChatGPT, up from 67% in 2023. In late 2025 Pew found 59% of teens use ChatGPT for any purpose.
+  context_ja: Pew は 2024 年 9 月 18 日〜10 月 10 日に Ipsos を通じて 10 代 1,391 人を調査。ChatGPT を知っている割合は 2023 年の 67% から 79% に上がった。2025 年末の調査では、用途を問わず ChatGPT を使う 10 代は 59%。
+  source: https://www.pewresearch.org/short-reads/2025/01/15/about-a-quarter-of-us-teens-have-used-chatgpt-for-schoolwork-double-the-share-in-2023/
+  evidence: The share of teens who say they use ChatGPT for their schoolwork has risen to 26%
+  tags:
+    - pew
+    - chatgpt
+    - teens
+    - education
+    - survey
 - date: 2025-02-10
   track: usage
   kind: report
@@ -34,6 +244,8 @@
   title_ja: Anthropic Economic Index 創刊
   summary_en: First report finds Claude use leans to augmentation (57%) over automation (43%); computer & math tasks are 37.2% of queries.
   summary_ja: 初回レポート。Claude 利用は拡張 57% / 自動化 43%、コンピュータ・数学系が 37.2%。
+  context_en: Built from about one million Claude.ai Free and Pro conversations analyzed with Clio; API, Team and Enterprise traffic is excluded. Roughly 36% of occupations used AI for at least a quarter of their tasks, but only about 4% for 75% or more.
+  context_ja: Clio で分析した Claude.ai の Free と Pro の会話約 100 万件に基づき、API、Team、Enterprise の利用は含まない。職業の約 36% でタスクの 4 分の 1 以上に AI が使われたが、75% 以上に使われたのは約 4% だった。
   source: https://www.anthropic.com/news/the-anthropic-economic-index
   evidence: AI use leans more toward augmentation (57%)
   tags:
@@ -49,6 +261,8 @@
   title_ja: ChatGPT が週間アクティブ 4 億人を突破
   summary_en: OpenAI COO Brad Lightcap says ChatGPT passed 400M weekly users, double the August 2024 count.
   summary_ja: OpenAI COO Lightcap が週間 4 億人を公表。2024 年 8 月から倍増。
+  context_en: It came under three months after 300M and a month after DeepSeek released R1, which Engadget says raised questions about whether leading AI tools would be dethroned. OpenAI later said it had 500M weekly users by the end of March.
+  context_ja: 週 3 億人から 3 か月足らず、DeepSeek の R1 公開から 1 か月後の数字で、Engadget は R1 が主要 AI ツールの地位を揺るがすかという疑問を呼んだと書く。OpenAI は後に 3 月末で週 5 億人だったと述べた。
   source: https://www.engadget.com/ai/chatgpt-reaches-400m-weekly-active-users-203635884.html
   evidence: ChatGPT has surpassed 400 million weekly active users.
   tags:
@@ -63,12 +277,99 @@
   title_ja: Anthropic Economic Index 第 2 弾 (Claude 3.7 Sonnet)
   summary_en: Augmentation/automation balance essentially unchanged; learning interactions rise from ~23% to ~28%.
   summary_ja: 拡張と自動化の比率はほぼ横ばい。学習目的の対話が約 23% から約 28% に増加。
+  context_en: Measured on 1 million Claude.ai Free and Pro conversations from the 11 days after Claude 3.7 Sonnet launched. Its new extended thinking mode was used mainly for technical tasks, and Anthropic released a bottom-up taxonomy of 630 usage categories.
+  context_ja: Claude 3.7 Sonnet 公開後 11 日間の Claude.ai Free と Pro の会話 100 万件で測った。新しい extended thinking モードは主に技術的なタスクに使われ、Anthropic は 630 の利用カテゴリからなるボトムアップの分類も公開した。
   source: https://www.anthropic.com/news/anthropic-economic-index-insights-from-claude-sonnet-3-7
   evidence: the balance of augmentation and automation is essentially unchanged in our new data, with augmentation still comprising 57% of usage
   tags:
     - anthropic
     - economic-index
     - augmentation
+- date: 2025-04-23
+  track: usage
+  kind: report
+  subject: work-trend-index
+  title_en: "Work Trend Index 2025: 24% of leaders say AI is deployed organization-wide"
+  title_ja: "Work Trend Index 2025: 全社展開済みと答えたリーダーは 24%"
+  summary_en: Microsoft's survey finds 24% of leaders say their company has deployed AI organization-wide and 12% remain in pilots; 82% expect to use agents as "digital labor" within 12–18 months.
+  summary_ja: Microsoft の調査で、AI を全社展開済みと答えたリーダーは 24%、試行段階は 12%。82% が 12〜18 か月以内にエージェントを「デジタル労働力」として使うと見込む。
+  context_en: Same scale as 2024 (31,000 workers in 31 countries). The 2024 edition measured individual use (75% of knowledge workers); this one asks leaders about company deployment and introduces the "Frontier Firm" built on human-agent teams.
+  context_ja: 規模は 2024 年と同じ (31 か国の 3.1 万人)。2024 年版は個人の利用 (ナレッジワーカーの 75%) を測ったが、今回はリーダーに全社展開の状況を尋ね、人とエージェントのチームで動く「Frontier Firm」を打ち出した。
+  source: https://www.microsoft.com/en-us/worklab/work-trend-index/2025-the-year-the-frontier-firm-is-born
+  evidence: 24% of leaders say their companies have already deployed AI organization-wide, while just 12% remain in pilot mode
+  tags:
+    - microsoft
+    - work-trend-index
+    - workplace
+    - agents
+    - survey
+- date: 2025-04-28
+  track: usage
+  kind: report
+  subject: anthropic-economic-index
+  title_en: "Anthropic Economic Index: 79% of Claude Code conversations are automation"
+  title_ja: "Anthropic Economic Index: Claude Code の会話の 79% が自動化"
+  summary_en: Anthropic's software development report finds 79% of Claude Code conversations are automation, against 49% on Claude.ai.
+  summary_ja: Anthropic のソフトウェア開発レポートで、Claude Code の会話の 79% が自動化に分類された。Claude.ai では 49%。
+  context_en: From 500,000 coding interactions, Anthropic preliminarily estimated 32.9% of Claude Code conversations served startup work against 23.8% for enterprise. Claude Code was still the preview launched in February; it became generally available in May 2025.
+  context_ja: コーディング関連の対話 50 万件から、Anthropic は Claude Code の会話の 32.9% がスタートアップの仕事、23.8% が企業向けと暫定的に推計した。Claude Code は 2 月に出たプレビューの段階で、一般提供は 2025 年 5 月。
+  source: https://www.anthropic.com/research/impact-software-development
+  evidence: 79% of conversations on Claude Code were identified as "automation"
+  tags:
+    - anthropic
+    - economic-index
+    - claude-code
+    - automation
+    - coding
+- date: 2025-05-28
+  track: usage
+  kind: milestone
+  subject: meta-ai-monthly-active-users
+  title_en: Meta AI reaches 1B monthly active users
+  title_ja: Meta AI が月間アクティブ 10 億人に到達
+  summary_en: At Meta's annual shareholder meeting, Mark Zuckerberg says the Meta AI assistant has 1B monthly active users across Meta's apps.
+  summary_ja: Meta の年次株主総会で Zuckerberg が、Meta AI の月間アクティブが同社アプリ全体で 10 億人に達したと発言。
+  context_en: The count spans Meta's family of apps; a stand-alone Meta AI app had only come out in April. Zuckerberg said Meta will keep growing it before building a business, through paid recommendations or a subscription for more compute.
+  context_ja: 数字は Meta のアプリ群全体のもので、単独の Meta AI アプリは 4 月に出たばかりだった。Zuckerberg は、事業化の前にまず利用を伸ばし、有料の推薦枠か、より多くの計算量を買えるサブスクリプションを考えると述べた。
+  source: https://www.cnbc.com/2025/05/28/zuckerberg-meta-ai-one-billion-monthly-users.html
+  evidence: Meta's AI assistant now has one billion monthly active users across the company's family of apps
+  tags:
+    - meta
+    - meta-ai
+    - mau
+- date: 2025-06-15
+  track: usage
+  kind: report
+  subject: gallup-ai-at-work
+  title_en: "Gallup: AI use at work nearly doubles in two years, to 40% of U.S. employees"
+  title_ja: "Gallup: 仕事で AI を使う米国の従業員が 2 年でほぼ倍増し 40% に"
+  summary_en: The share of U.S. employees who use AI in their role a few times a year or more rose from 21% to 40% in two years; frequent use rose from 11% to 19%.
+  summary_ja: 仕事で年に数回以上 AI を使う米国の従業員は 2 年で 21% から 40% に増えた。週に数回以上の利用は 11% から 19%。
+  context_en: "Daily use doubled in a year, from 4% to 8%. The gain is mostly white-collar: 27% of white-collar employees use AI frequently, while frequent use among production and front-line workers went from 11% in 2023 to 9%."
+  context_ja: 毎日使う人は 1 年で 4% から 8% に倍増した。伸びは主にホワイトカラーで、ホワイトカラーの 27% が頻繁に使う一方、生産・現場職の頻繁な利用は 2023 年の 11% から 9% になった。
+  source: https://www.gallup.com/workplace/691643/work-nearly-doubled-two-years.aspx
+  evidence: a few times a year or more has nearly doubled, from 21% to 40%
+  tags:
+    - gallup
+    - workplace
+    - survey
+- date: 2025-06-17
+  track: usage
+  kind: report
+  subject: reuters-digital-news-report
+  title_en: "Reuters Institute Digital News Report 2025: 7% use AI chatbots for news weekly"
+  title_ja: "Reuters Institute Digital News Report 2025: 週に 1 度 AI チャットボットでニュースを見る人は 7%"
+  summary_en: Asked for the first time, 7% of respondents across markets use AI chatbots for news each week, rising to 15% among under-25s.
+  summary_ja: 初めて設けた設問で、AI チャットボットを毎週ニュースに使う人は全体で 7%、25 歳未満では 15%。
+  context_en: The report spans 48 markets. Among possible AI news features, respondents showed most interest in summaries (27%) and translation (24%). The 2026 edition put chatbot news use at 10%.
+  context_ja: 対象は 48 市場。AI によるニュース機能の候補で関心が高かったのは要約 (27%) と翻訳 (24%)。2026 年版ではチャットボットでニュースを見る人は 10% になった。
+  source: https://reutersinstitute.politics.ox.ac.uk/digital-news-report/2025/dnr-executive-summary
+  evidence: The numbers are still relatively small overall (7% use for news each week) but much higher with under-25s (15%)
+  tags:
+    - reuters-institute
+    - news
+    - chatbots
+    - survey
 - date: 2025-06-25
   track: usage
   kind: report
@@ -77,6 +378,8 @@
   title_ja: "Pew: 米国成人の 34% が ChatGPT 利用経験あり"
   summary_en: Share roughly doubled since 2023; 28% of employed adults use ChatGPT for work.
   summary_ja: 2023 年からほぼ倍増。就業者の 28% が仕事で ChatGPT を使用。
+  context_en: Pew surveyed 5,123 adults February 24–March 2, 2025. Use among adults under 30 reached 58%, up from 33% in 2023, and work use rose from 8% of employed adults in early 2023. The 2026 survey reported 44%.
+  context_ja: 2025 年 2 月 24 日〜3 月 2 日に 5,123 人を調査。30 歳未満の利用は 2023 年の 33% から 58% に、就業者の仕事での利用は 2023 年初めの 8% から上がった。2026 年調査では 44% だった。
   source: https://www.pewresearch.org/short-reads/2025/06/25/34-of-us-adults-have-used-chatgpt-about-double-the-share-in-2023/
   evidence: 34% of U.S. adults have used ChatGPT, about double the share in 2023
   tags:
@@ -92,6 +395,8 @@
   title_ja: "Stack Overflow 2025 年調査: 信頼低下、エージェント利用 31%"
   summary_en: 84% use or plan to use AI tools, but trust in AI falls to 32% (from 43–45%); 31% currently use AI agents.
   summary_ja: AI ツールを使用中または使用予定が 84%。一方で AI への信頼は 43–45% から 32% に低下。エージェントを現在使っているのは 31%。
+  context_en: The survey drew 49,000+ technologists. Its use-or-plan question was dropped in 2026, when Claude Code (66%) and GitHub Copilot (59%) were the most used agents.
+  context_ja: 回答者は 4.9 万人超。使用中または予定を尋ねる設問は 2026 年になくなり、その年のエージェントは Claude Code (66%) と GitHub Copilot (59%) が上位だった。
   source: https://stackoverflow.blog/2025/08/01/diving-into-the-results-of-the-2025-developer-survey/
   evidence: 31% of users said they are currently using them.
   tags:
@@ -107,6 +412,8 @@
   title_ja: MCP 公式 Registry がプレビュー公開
   summary_en: Open catalog and API for discovering publicly available MCP servers.
   summary_ja: 公開 MCP サーバーを探すための公式カタログと API が登場。
+  context_en: The project calls the registry a primary source of truth for publicly available MCP servers, the upstream that public and enterprise-private sub-registries build on. As a preview, it warned breaking changes may occur before general availability.
+  context_ja: プロジェクトはこの Registry を公開 MCP サーバーの一次情報源と位置づけ、公開・企業内のサブレジストリがその上に構築する前提とする。プレビューのため、一般提供までに互換性のない変更がありうると断っている。
   source: https://blog.modelcontextprotocol.io/posts/2025-09-08-mcp-registry-preview/
   evidence: The MCP Registry is now available in preview.
   tags:
@@ -121,6 +428,8 @@
   title_ja: OpenAI が「How people are using ChatGPT」を公開
   summary_en: OpenAI calls it the largest study of consumer ChatGPT use (700M WAU); ~70% of messages are non-work; Asking 49%, Doing 40%, Expressing 11%.
   summary_ja: OpenAI は消費者の ChatGPT 利用について最大規模の調査としている (週 7 億人規模)。約 70% が仕事以外、Asking 49% / Doing 40% / Expressing 11%。
+  context_en: Based on a privacy-preserving analysis of 1.5 million conversations that researchers did not read. Practical guidance, seeking information and writing make up three-quarters of conversations; users with feminine-typed names rose from 37% (January 2024) to 52% (July 2025).
+  context_ja: 研究者がメッセージを読まない、プライバシー保護型の 150 万件の会話分析に基づく。実用的な助言、情報探索、文章作成が会話の 4 分の 3 を占め、女性的な名前のユーザーは 37% (2024 年 1 月) から 52% (2025 年 7 月) に増えた。
   source: https://openai.com/index/how-people-are-using-chatgpt/
   evidence: Approximately 70% is non-work
   tags:
@@ -135,6 +444,8 @@
   title_ja: Anthropic Economic Index で初めて「自動化」が「拡張」を上回る
   summary_en: Directive conversations on Claude.ai rise from 27% to 39%; coding still 36% of usage; first report where automation exceeds augmentation.
   summary_ja: Claude.ai の指示型対話が 27% から 39% に上昇。コーディングは 36%。自動化が拡張を初めて上回った。
+  context_en: First release with geographic cuts (150+ countries, all U.S. states) and first-party API data, where 77% of transcripts showed automation patterns. Israel led Anthropic's usage index at 7 times what its working-age population predicts; India was 0.27.
+  context_ja: 初めて地域別 (150 超の国と米国の全州) と自社 API のデータを公開し、API の記録の 77% が自動化型だった。Anthropic の利用指数ではイスラエルが生産年齢人口から予想される水準の 7 倍で首位、インドは 0.27。
   source: https://www.anthropic.com/research/anthropic-economic-index-september-2025-report
   evidence: This is the first report where automation usage exceeds augmentation usage.
   tags:
@@ -150,6 +461,8 @@
   title_ja: ChatGPT が週間 8 億人 (DevDay 2025)
   summary_en: Altman reports 800M weekly users and 4M developers at DevDay 2025.
   summary_ja: DevDay 2025 で週間 8 億人・開発者 400 万人を発表。
+  context_en: Altman also said the API processes over 6 billion tokens per minute. OpenAI had cited 500M weekly users at the end of March and 700M in September. Apps in ChatGPT and the Apps SDK launched at the same DevDay.
+  context_ja: Altman は API が毎分 60 億トークン超を処理しているとも述べた。OpenAI は 3 月末に週 5 億、9 月に 7 億としていた。同じ DevDay で ChatGPT のアプリと Apps SDK が発表された。
   source: https://techcrunch.com/2025/10/06/sam-altman-says-chatgpt-has-hit-800m-weekly-active-users/
   evidence: More than 800 million people use ChatGPT every week
   tags:
@@ -157,6 +470,141 @@
     - chatgpt
     - wau
     - devday
+- date: 2025-10-07
+  track: usage
+  kind: report
+  subject: reuters-institute-genai
+  title_en: "Reuters Institute: weekly generative AI use nearly doubles to 34% across six countries"
+  title_ja: "Reuters Institute: 6 か国で生成 AI の週次利用がほぼ倍増し 34% に"
+  summary_en: In the same six countries surveyed in 2024, weekly use of standalone generative AI rose from 18% to 34% and ever-use from 40% to 61%; ChatGPT leads at 22% weekly use.
+  summary_ja: 2024 年と同じ 6 か国で、生成 AI の週次利用が 18% から 34%、利用経験が 40% から 61% に上昇。ChatGPT の週次利用は 22% で首位。
+  context_en: YouGov fielded the survey online June 5–July 15, 2025. Weekly use for getting information more than doubled (11% to 24%), overtaking media creation, while weekly news use via AI rose from 3% to 6%.
+  context_ja: YouGov が 2025 年 6 月 5 日〜7 月 15 日にオンラインで実施。情報を得るための週次利用は 11% から 24% へ倍以上になってメディア制作を抜き、AI 経由のニュースの週次利用は 3% から 6% になった。
+  source: https://reutersinstitute.politics.ox.ac.uk/generative-ai-and-news-report-2025-how-people-think-about-ais-role-journalism-and-society
+  evidence: weekly usage nearly doubled from 18% to 34%. ChatGPT is the single most popular AI system with 22% weekly usage
+  tags:
+    - reuters-institute
+    - chatgpt
+    - consumer
+    - survey
+    - japan
+- date: 2025-10-15
+  track: usage
+  kind: report
+  subject: jetbrains-devecosystem
+  title_en: "JetBrains State of Developer Ecosystem 2025: 85% regularly use AI for coding"
+  title_ja: "JetBrains State of Developer Ecosystem 2025: 85% が AI を日常的にコーディングに利用"
+  summary_en: 85% of surveyed developers regularly use AI tools for coding and development, 62% rely on at least one AI coding assistant, agent or editor, and 15% have not adopted AI tools.
+  summary_ja: 調査対象の開発者の 85% が AI ツールを日常的に開発に使い、62% が AI コーディングアシスタント、エージェント、エディタのいずれかに頼る。15% は未導入。
+  context_en: Based on 24,534 developers in 194 countries. Stack Overflow's 2025 survey, a different sample, found 84% using or planning to use AI but only 32% trusting it.
+  context_ja: 194 か国の開発者 24,534 人の回答に基づく。標本の異なる Stack Overflow の 2025 年調査では、AI を使用中または予定が 84%、信頼は 32% だった。
+  source: https://blog.jetbrains.com/research/2025/10/state-of-developer-ecosystem-2025/
+  source_kind: survey
+  evidence: 85% of developers regularly use AI tools for coding and development
+  tags:
+    - jetbrains
+    - developers
+    - survey
+- date: 2025-10-28
+  track: usage
+  kind: report
+  subject: github-octoverse
+  title_en: "GitHub Octoverse 2025: 80% of new developers use Copilot in their first week"
+  title_ja: "GitHub Octoverse 2025: 新規開発者の 80% が最初の週に Copilot を利用"
+  summary_en: GitHub says 80% of new developers use Copilot in their first week and over 1.1M public repositories use an LLM SDK; TypeScript became the most used language on GitHub in August 2025.
+  summary_ja: GitHub によると新規開発者の 80% が最初の週に Copilot を使い、LLM SDK を使う公開リポジトリは 110 万超。2025 年 8 月に TypeScript が GitHub で最も使われる言語になった。
+  context_en: GitHub says over 36 million developers joined in the past year, a step-change in sign-ups that coincided with Copilot Free's launch in late 2024. It links TypeScript's rise to typed languages making agent-assisted coding more reliable.
+  context_ja: GitHub によると過去 1 年で 3,600 万人超の開発者が加わり、登録の急増は 2024 年末の Copilot Free 公開と重なる。TypeScript の伸びは、型のある言語がエージェントによるコーディングを確実にするためだと GitHub は説明する。
+  source: https://github.blog/news-insights/octoverse/octoverse-a-new-developer-joins-github-every-second-as-ai-leads-typescript-to-1/
+  evidence: 80% of new developers on GitHub use Copilot in their first week
+  tags:
+    - github
+    - octoverse
+    - github-copilot
+    - developers
+- date: 2025-11-13
+  track: usage
+  kind: milestone
+  subject: cursor-revenue
+  title_en: Cursor crosses $1B in annualized revenue
+  title_ja: Cursor の年換算売上が 10 億ドルを突破
+  summary_en: Announcing its $2.3B Series D, Cursor says it has crossed $1B in annualized revenue.
+  summary_ja: 23 億ドルの Series D 発表で、Cursor が年換算売上 10 億ドル突破を公表。
+  context_en: The round valued Cursor at $29.3B post-money, and Cursor says its in-house models generate more code than almost any other LLM. It had launched its Composer model two weeks earlier; SpaceX acquired Cursor in August 2026.
+  context_ja: 評価額は調達後 293 億ドル。Cursor は自社モデルがほぼどの LLM よりも多くのコードを生成していると述べる。2 週間前に Composer モデルを出しており、2026 年 8 月に SpaceX に買収された。
+  source: https://cursor.com/blog/series-d
+  evidence: We've also crossed $1B in annualized revenue
+  tags:
+    - cursor
+    - revenue
+    - developers
+- date: 2025-11-13
+  track: usage
+  kind: report
+  subject: stlouisfed-genai-adoption
+  title_en: "St. Louis Fed: generative AI adoption reaches 54.6% of U.S. adults 18–64"
+  title_ja: "セントルイス連銀: 米国の 18〜64 歳の生成 AI 利用率が 54.6% に"
+  summary_en: Adoption rose 10 points in a year to 54.6% by August 2025 (August 2024 revised to 44.6%), ahead of PC and internet adoption at the same point after launch.
+  summary_ja: 2025 年 8 月までの 1 年で利用率は 10 ポイント上がり 54.6% に (2024 年 8 月は 44.6% に改訂)。登場から同じ年数での PC やインターネットの普及率を上回る。
+  context_en: The August 2024 figure was raised from 39.4% after the authors tested question order and reweighted earlier waves. Pooled 2025 data put time saved at 1.6% of all work hours, counting nonusers.
+  context_ja: 2024 年 8 月の値は、著者が設問順を検証して過去の調査を再重み付けした結果、39.4% から引き上げられた。2025 年のデータをまとめると、非利用者も含めて全労働時間の 1.6% に当たる時間が節約されていた。
+  source: https://www.stlouisfed.org/on-the-economy/2025/nov/state-generative-ai-adoption-2025
+  evidence: In the last 12 months, adoption of this new technology increased by 10 percentage points to 54.6%
+  tags:
+    - st-louis-fed
+    - adoption
+    - survey
+- date: 2025-12-03
+  track: usage
+  kind: milestone
+  subject: claude-code-revenue
+  title_en: Claude Code reaches $1B in run-rate revenue
+  title_ja: Claude Code の年換算売上が 10 億ドルに到達
+  summary_en: Announcing its acquisition of Bun, Anthropic says Claude Code reached $1B in run-rate revenue in November, six months after general availability.
+  summary_ja: Bun の買収発表で Anthropic が、Claude Code の年換算売上が一般提供から 6 か月の 11 月に 10 億ドルに達したと公表。
+  context_en: Claude Code launched in preview in February 2025 and became GA in May. Anthropic says Bun stays open source and MIT-licensed and helped launch Claude Code's native installer; it names Netflix, Spotify, KPMG, L'Oreal and Salesforce as users.
+  context_ja: Claude Code は 2025 年 2 月にプレビュー、5 月に一般提供。Anthropic によると Bun は MIT ライセンスのオープンソースのまま残り、Claude Code のネイティブインストーラー公開を支えた。利用企業に Netflix、Spotify、KPMG、L'Oreal、Salesforce を挙げる。
+  source: https://www.anthropic.com/news/anthropic-acquires-bun-as-claude-code-reaches-usd1b-milestone
+  evidence: just six months after becoming available to the public, it reached $1 billion in run-rate revenue
+  tags:
+    - anthropic
+    - claude-code
+    - revenue
+- date: 2025-12-09
+  track: usage
+  kind: report
+  subject: menlo-genai-enterprise
+  title_en: "Menlo Ventures: enterprises spend $37B on generative AI in 2025"
+  title_ja: "Menlo Ventures: 2025 年の企業の生成 AI 支出は 370 億ドル"
+  summary_en: Menlo Ventures, an Anthropic investor, estimates 2025 enterprise generative AI spend at $37B (3.2x 2024), with coding at $4B, and puts Anthropic's enterprise LLM API share at 40% against OpenAI's 27%.
+  summary_ja: Anthropic に出資する Menlo Ventures の推計で、2025 年の企業の生成 AI 支出は 370 億ドル (前年の 3.2 倍)、うちコーディングが 40 億ドル。企業向け LLM API のシェアは Anthropic 40%、OpenAI 27%。
+  context_en: Menlo surveyed about 500 U.S. enterprise decision-makers and combined it with a market model. It now excludes inference, restating 2024 at $11.5B rather than the $13.8B in its 2024 report, and says startups took 63% of AI app revenue, up from 36%.
+  context_ja: Menlo は米国企業の意思決定者約 500 人の調査に市場モデルを組み合わせた。今回は推論を除外し、2024 年は前年版の 138 億ドルではなく 115 億ドルとした。AI アプリの売上でスタートアップの比率は 36% から 63% に上がったとする。
+  source: https://menlovc.com/perspective/2025-the-state-of-generative-ai-in-the-enterprise/
+  evidence: Anthropic commands 40% enterprise LLM API market share, compared to 27% for OpenAI
+  tags:
+    - menlo-ventures
+    - enterprise
+    - market-share
+    - coding
+- date: 2025-12-09
+  track: usage
+  kind: report
+  subject: pew-teens-chatbots
+  title_en: "Pew: 64% of U.S. teens use AI chatbots, about 3 in 10 daily"
+  title_ja: "Pew: 米国の 10 代の 64% が AI チャットボットを利用、約 3 割は毎日"
+  summary_en: In Pew's first measure of overall chatbot use among teens 13 to 17, 64% use AI chatbots and about 3 in 10 do so daily; ChatGPT (59%) is far ahead of Gemini (23%) and Meta AI (20%).
+  summary_ja: 13〜17 歳のチャットボット利用を初めて尋ねた調査で、64% が利用し、約 3 割が毎日使う。ChatGPT (59%) が Gemini (23%)、Meta AI (20%) を大きく上回る。
+  context_en: Online survey of 1,458 teens via Ipsos, September 25–October 9, 2025. Pew's earlier teen measure covered only ChatGPT for schoolwork (26% in its 2024 survey).
+  context_ja: 2025 年 9 月 25 日〜10 月 9 日に Ipsos を通じて 10 代 1,458 人にオンライン調査。それ以前の Pew の 10 代調査は ChatGPT の学校課題への利用だけを尋ねていた (2024 年の調査で 26%)。
+  source: https://www.pewresearch.org/internet/2025/12/09/teens-social-media-and-ai-chatbots-2025/
+  evidence: 64% of teens say they use chatbots, including about 3 in 10 who do so daily
+  tags:
+    - pew
+    - teens
+    - chatbots
+    - chatgpt
+    - survey
 - date: 2026-01-15
   track: usage
   kind: report
@@ -165,6 +613,8 @@
   title_ja: Anthropic Economic Index (2026 年 1 月) で「拡張」が再び首位に
   summary_en: On Claude.ai augmentation rises to 52% vs automation 45% (Nov 2025 data); coding share down from 40% peak to 34%.
   summary_ja: Claude.ai で拡張 52% / 自動化 45% に反転。コーディング比率は 40% のピークから 34% へ。
+  context_en: Based on 1M Claude.ai conversations and 1M API transcripts from November 13–20, 2025. Anthropic suggests file creation, memory and Skills shifted use toward human-in-the-loop work, and adds five "economic primitives" such as task complexity and success.
+  context_ja: 2025 年 11 月 13〜20 日の Claude.ai の会話 100 万件と API の記録 100 万件に基づく。Anthropic はファイル作成、メモリ、Skills が人間の関わる使い方への移行を促した可能性を挙げ、タスクの複雑さや成功など 5 つの「経済プリミティブ」を加えた。
   source: https://www.anthropic.com/research/anthropic-economic-index-january-2026-report
   evidence: The share of conversations classified as augmented jumped 5pp to 52%
   tags:
@@ -172,6 +622,23 @@
     - economic-index
     - augmentation
     - coding
+- date: 2026-01-28
+  track: usage
+  kind: milestone
+  subject: github-copilot-users
+  title_en: GitHub Copilot reaches 4.7M paid subscribers
+  title_ja: GitHub Copilot の有料ユーザーが 470 万人に
+  summary_en: On Microsoft's FY26 Q2 call, Nadella says GitHub Copilot has over 4.7M paid subscribers, up 75% year over year, and Microsoft 365 Copilot has 15M paid seats.
+  summary_ja: Microsoft の FY26 Q2 決算説明会で Nadella が、GitHub Copilot の有料ユーザーが 470 万人超 (前年比 75% 増)、Microsoft 365 Copilot の有料シートが 1,500 万と発表。
+  context_en: Individual Copilot Pro+ subscriptions rose 77% quarter over quarter, and Microsoft 365 Copilot seat adds rose over 160% year over year. Microsoft's all-up GitHub Copilot user count was 26M in October 2025 and reached 50M in July 2026.
+  context_ja: 個人向け Copilot Pro+ は前四半期比 77% 増、Microsoft 365 Copilot の席の追加は前年比 160% 超増。GitHub Copilot の全利用者数 (all-up) は 2025 年 10 月に 2,600 万、2026 年 7 月に 5,000 万となった。
+  source: https://www.microsoft.com/en-us/investor/events/fy-2026/earnings-fy-2026-q2
+  evidence: we have over 4.7 million paid Copilot subscribers, up 75% year-over-year
+  tags:
+    - microsoft
+    - github-copilot
+    - m365-copilot
+    - earnings
 - date: 2026-02-27
   track: usage
   kind: milestone
@@ -180,12 +647,33 @@
   title_ja: ChatGPT が週間 9 億人を突破
   summary_en: OpenAI's funding announcement cites more than 900M weekly active users.
   summary_ja: OpenAI の資金調達発表で週間 9 億人超を公表。
+  context_en: The announcement covered $110B raised at a $730B pre-money valuation and cited over 50M consumer subscribers and 9M paying business users. Weekly Codex users had tripled since January to 1.6M; by June Codex passed 5M.
+  context_ja: 同じ発表で 7,300 億ドル (調達前) の評価額での 1,100 億ドル調達を公表し、消費者向け有料会員 5,000 万超、有料ビジネスユーザー 900 万超を挙げた。Codex の週間ユーザーは年初から 3 倍超の 160 万で、6 月には 500 万を超えた。
   source: https://openai.com/index/scaling-ai-for-everyone/
   evidence: ChatGPT is where people start with AI, with more than 900M weekly active users
   tags:
     - openai
     - chatgpt
     - wau
+- date: 2026-03-09
+  track: usage
+  kind: report
+  subject: a16z-top-100-genai-apps
+  title_en: "a16z Top 100 Gen AI Consumer Apps (6th edition): ChatGPT 2.7x Gemini on web"
+  title_ja: "a16z「Top 100 Gen AI Consumer Apps」第 6 版: Web で ChatGPT は Gemini の 2.7 倍"
+  summary_en: Using Similarweb traffic and Sensor Tower MAU as of January 2026, a16z finds ChatGPT 2.7x larger than second-place Gemini on web and 2.5x larger on mobile.
+  summary_ja: 2026 年 1 月時点の Similarweb のトラフィックと Sensor Tower の MAU を使った a16z のランキングで、ChatGPT は 2 位の Gemini より Web で 2.7 倍、モバイルで 2.5 倍大きい。
+  context_en: a16z says roughly 20% of weekly ChatGPT web users also used Gemini that week, and cites Yipit Data putting ChatGPT's U.S. paid subscribers at 8x Claude's and 4x Gemini's. The Gemini app reached 1B monthly users in October 2026.
+  context_ja: a16z によると、ChatGPT の Web の週間ユーザーの約 20% が同じ週に Gemini も使っていた。Yipit Data では米国の有料会員数で ChatGPT は Claude の 8 倍、Gemini の 4 倍。Gemini アプリは 2026 年 10 月に月間 10 億人に達した。
+  source: https://a16z.com/100-gen-ai-apps-6/
+  source_kind: survey
+  evidence: On web, it is 2.7x larger than the
+  tags:
+    - a16z
+    - consumer
+    - chatgpt
+    - gemini
+    - ranking
 - date: 2026-03-24
   track: usage
   kind: report
@@ -194,12 +682,49 @@
   title_ja: Anthropic Economic Index「Learning Curves」(2026 年 3 月)
   summary_en: Coding remains top use (computer & math tasks 35% of Claude.ai conversations); usage diversifies as top-10 task share falls.
   summary_ja: コーディングは依然首位 (35%)。上位 10 タスクの比率が下がり用途が分散。
+  context_en: Based on February 5–12, 2026 data; the top 10 tasks fell from 24% to 19% of Claude.ai traffic. Users of six months or more had a 10% higher conversation success rate, which Anthropic says task choice and country do not explain.
+  context_ja: 2026 年 2 月 5〜12 日のデータに基づく。上位 10 タスクの比率は Claude.ai の利用の 24% から 19% に下がった。利用歴 6 か月以上のユーザーは会話の成功率が 10% 高く、Anthropic はタスク選択や国では説明できないとする。
   source: https://www.anthropic.com/research/economic-index-march-2026-report
   evidence: Coding remains the most common use on our platforms
   tags:
     - anthropic
     - economic-index
     - coding
+- date: 2026-06-01
+  date_precision: month
+  track: usage
+  kind: report
+  subject: reuters-digital-news-report
+  title_en: "Reuters Institute Digital News Report 2026: 10% use AI chatbots for news"
+  title_ja: "Reuters Institute Digital News Report 2026: AI チャットボットでニュースを見る人は 10%"
+  summary_en: Use of AI chatbots for news rises from 7% to 10% across markets, concentrated among younger and news-interested users.
+  summary_ja: AI チャットボットをニュースに使う人は 7% から 10% に増えた。若年層とニュースへの関心が高い層に偏る。
+  context_en: "Growth was uneven: South Korea, Greece and Spain doubled, while the USA, UK, France and Germany saw no increase. Among under-35s the figure is 16%, and the most popular feature (42%) is asking follow-up questions."
+  context_ja: 伸びは国で偏り、韓国、ギリシャ、スペインは倍増した一方、米国、英国、フランス、ドイツは増えなかった。35 歳未満では 16% で、最も人気の機能 (42%) は追加の質問ができること。
+  source: https://reutersinstitute.politics.ox.ac.uk/digital-news-report/2026/dnr-executive-summary
+  evidence: 10% of people use AI chatbots for news, up from 7% last year.
+  tags:
+    - reuters-institute
+    - news
+    - chatbots
+    - survey
+- date: 2026-06-02
+  track: usage
+  kind: milestone
+  subject: codex-weekly-active-users
+  title_en: Codex passes 5M weekly active users
+  title_ja: Codex の週間アクティブが 500 万人を突破
+  summary_en: OpenAI says Codex has more than 5M weekly active users, up over 6x since the desktop app launched in February, and knowledge workers are about 20% of users.
+  summary_ja: OpenAI によると Codex の週間アクティブは 500 万人超で、2 月のデスクトップアプリ公開から 6 倍超。利用者の約 20% は開発者以外のナレッジワーカー。
+  context_en: OpenAI had cited 1.6M weekly Codex users in February 2026, after the desktop app launched. It says knowledge workers are growing more than three times as fast; in July OpenAI merged Chat, Work and Codex into one desktop app.
+  context_ja: OpenAI はデスクトップアプリ公開後の 2026 年 2 月に Codex の週間ユーザーを 160 万としていた。OpenAI によるとナレッジワーカーは 3 倍超の速さで増えている。7 月には Chat、Work、Codex が 1 つのデスクトップアプリに統合された。
+  source: https://openai.com/index/codex-for-knowledge-work/
+  evidence: Codex now has more than 5 million weekly active users, up more than 6x since the launch
+  tags:
+    - openai
+    - codex
+    - wau
+    - agents
 - date: 2026-06-17
   track: usage
   kind: report
@@ -208,6 +733,8 @@
   title_ja: "Pew「Americans and AI 2026」: ChatGPT 利用 44%"
   summary_en: A little under half of U.S. adults now use ChatGPT, up from 34% a year earlier.
   summary_ja: 米国成人の半数弱が ChatGPT を利用。前年 34% から上昇。
+  context_en: "Pew surveyed 5,119 adults February 17–23, 2026, and for the first time asked about other chatbots alongside ChatGPT: Gemini 24%, Copilot 17%, Meta AI 14%, Claude 6%. About half of adults use any AI chatbot."
+  context_ja: 2026 年 2 月 17〜23 日に 5,119 人を調査し、初めて ChatGPT 以外のチャットボットも尋ねた。Gemini 24%、Copilot 17%、Meta AI 14%、Claude 6%。何らかの AI チャットボットを使う成人は約半数。
   source: https://www.pewresearch.org/internet/2026/06/17/americans-and-ai-2026-chatbots-smart-devices-and-views-on-impact/
   evidence: A little under half of U.S. adults (44%) now report using the chatbot, up from 34% last year.
   tags:
@@ -223,12 +750,48 @@
   title_ja: Anthropic Economic Index「Cadences」(2026 年 6 月)
   summary_en: Links ~9,700 survey respondents to usage; 54% of Claude Code sessions served by Opus; personal use near 50% on weekends.
   summary_ja: 約 9,700 人の調査と利用データを接続。Claude Code セッションの 54% が Opus、週末は私用が 5 割弱。
+  context_en: Earlier reports drew on seven-day samples; this one uses telemetry that samples conversations daily. In the Economic Index Survey launched in April 2026, the most automated users expect AI to take on more tasks yet feel most optimistic.
+  context_ja: 従来のレポートは 7 日間の標本だったが、今回は毎日会話を標本抽出する仕組みを使う。2026 年 4 月に始めた Economic Index Survey では、最も自動化寄りの使い方をする人ほど AI に任せる仕事が増えると予想しつつ、最も楽観的だった。
   source: https://www.anthropic.com/research/economic-index-june-2026-report
   evidence: "Claude Code sessions run on the most capable models far more often (54% are served by Opus"
   tags:
     - anthropic
     - economic-index
     - claude-code
+- date: 2026-07-24
+  track: usage
+  kind: report
+  subject: soumu-white-paper
+  title_en: "Japan's 2026 Information and Communications White Paper: 58.8% have used generative AI"
+  title_ja: "令和 8 年版情報通信白書: 生成 AI の利用経験が 58.8% に"
+  summary_en: Japan's Ministry of Internal Affairs and Communications reports that 58.8% of people in Japan have used a generative AI service, up from 26.7% a year earlier; the survey added 15–19 year-olds, and the figure for those 20 and over is 52.2%.
+  summary_ja: 総務省によると、日本で生成 AI サービスを使ったことがある人は 58.8% で、前年の 26.7% から上昇。今回から 15〜19 歳を対象に加えており、20 歳以上では 52.2%。
+  context_en: Text generation services drove the rise, from 24.0% to 55.0%. On the 20-and-over basis of earlier years, experience went from 9.1% (FY2023) to 26.7% (FY2024) to 52.2% (FY2025).
+  context_ja: 上昇を引っ張ったのはテキスト生成 AI で、24.0% から 55.0% に上がった。前年までと同じ 20 歳以上で見ると、9.1% (2023 年度)、26.7% (2024 年度)、52.2% (2025 年度) と推移した。
+  source: https://www.soumu.go.jp/johotsusintokei/whitepaper/ja/r08/html/nd111110.html
+  evidence: 何らかの生成AIサービスを「使っている（過去使ったことがある）」と回答した割合は、日本において58.8%であった
+  tags:
+    - soumu
+    - japan
+    - survey
+    - consumer
+- date: 2026-07-29
+  track: usage
+  kind: milestone
+  subject: github-copilot-users
+  title_en: GitHub Copilot reaches 50M users
+  title_ja: GitHub Copilot の利用者が 5,000 万人に
+  summary_en: On Microsoft's FY26 Q4 call, Nadella says GitHub Copilot has 50M users after moving to usage-based billing, and Microsoft 365 Copilot has over 30M paid seats.
+  summary_ja: Microsoft の FY26 Q4 決算説明会で Nadella が、従量課金に移行した GitHub Copilot の利用者が 5,000 万人、Microsoft 365 Copilot の有料シートが 3,000 万超と発表。
+  context_en: Microsoft introduced usage-based billing in June; Copilot revenue accelerated over 60% quarter over quarter and GitHub reached 225 million users. In October, GitHub Universe let Enterprise customers pay per AI credit instead of a Copilot seat.
+  context_ja: Microsoft は 6 月に従量課金を導入し、Copilot の売上は前四半期比 60% 超伸び、GitHub 全体の利用者は 2 億 2,500 万人になった。10 月の GitHub Universe では Enterprise が Copilot 席の代わりに AI クレジット単位で払えるようになった。
+  source: https://www.microsoft.com/en-us/investor/events/fy-2026/earnings-fy-2026-q4
+  evidence: When it comes to developers, GitHub Copilot now has 50 million users.
+  tags:
+    - microsoft
+    - github-copilot
+    - m365-copilot
+    - earnings
 - date: 2026-08-06
   track: usage
   kind: milestone
@@ -237,6 +800,8 @@
   title_ja: ChatGPT が週間 10 億人に到達
   summary_en: OpenAI states 1 billion people use ChatGPT every week.
   summary_ja: OpenAI が毎週 10 億人が ChatGPT を使っていると公表。
+  context_en: OpenAI gave the figure in a post on tuning GPT-5.6 Sol for everyday use and widening free access to GPT-5.6 Luna. It is ten times the 100M weekly users of November 2023; the ad-supported free tier followed on August 31.
+  context_ja: GPT-5.6 Sol を日常向けに調整し、GPT-5.6 Luna の無料提供を広げる発表の中で示した数字。2023 年 11 月の週 1 億人の 10 倍で、8 月 31 日には広告付き無料プランが続いた。
   source: https://openai.com/index/improving-gpt-5-6-sol-in-chatgpt
   evidence: Every week, 1 billion people turn to ChatGPT
   tags:
@@ -251,6 +816,8 @@
   title_ja: OpenAI が ChatGPT の広告付き無料プランを導入
   summary_en: OpenAI frames ads as keeping ChatGPT available to its 1B+ weekly users.
   summary_ja: 週 10 億人超への無料提供を維持する手段として広告を導入。
+  context_en: OpenAI says ads are labeled, kept separate from answers and chosen using the conversation's context, and that advertisers do not get access to private conversations. Ads run in over 40 countries through its sales team and partners.
+  context_ja: OpenAI によると広告は明示され、回答とは分けて表示され、会話の文脈をもとに選ばれる。広告主が個人の会話を見ることはない。営業チームとパートナー経由で 40 か国超で配信される。
   source: https://openai.com/index/expanding-access-to-ai-with-chatgpt-ads/
   evidence: an advertising-supported free tier that helps keep ChatGPT available to more than 1 billion weekly active users.
   tags:
@@ -265,6 +832,8 @@
   title_ja: "Stack Overflow 2026 年調査: 最も使われるエージェントは Claude Code"
   summary_en: 83% use at least one AI tool; 73% of coding-assistant users use them daily; Claude Code (66%) and Copilot (59%) lead agents; favorability 62%.
   summary_ja: 83% が AI ツールを利用、コーディング支援利用者の 73% が毎日使用。エージェントは Claude Code 66%、Copilot 59%。好意的評価は 62%。
+  context_en: More than 30,000 people responded, down from 49,000+ in 2025, and the usage question was reworded, so the 83% does not line up with 2025's figures. 93% say trusting AI output requires source attribution.
+  context_ja: 回答者は 3 万人超で 2025 年の 4.9 万人超から減り、利用の設問も変わったため、83% は 2025 年の数字と直接比べられない。93% が AI の出力を信頼するには出典の明示が必要だと答えた。
   source: https://stackoverflow.blog/2026/10/06/the-results-of-the-2026-developer-survey-are-here/
   evidence: The agents of choice are Claude Code (66%) and GitHub Copilot (59%).
   tags:
@@ -272,6 +841,23 @@
     - developers
     - agents
     - claude-code
+- date: 2026-10-28
+  track: usage
+  kind: milestone
+  subject: gemini-app-monthly-active-users
+  title_en: Gemini app reaches 1B monthly active users
+  title_ja: Gemini アプリが月間アクティブ 10 億人に到達
+  summary_en: On Alphabet's Q3 2026 call, Sundar Pichai says the Gemini app is at 1B users and calls it the fastest-growing product in Google's history.
+  summary_ja: Alphabet の 2026 年 Q3 決算説明会で Pichai が、Gemini アプリが 10 億人に達し、Google 史上最も速く伸びた製品だと発言。
+  context_en: Pichai had given 400M monthly users at I/O 2025 and 750M in February 2026. On the same call he said first-party model APIs process nearly 32 billion tokens per minute, over four times a year earlier.
+  context_ja: Pichai は I/O 2025 で月間 4 億人、2026 年 2 月に 7.5 億人としていた。同じ説明会で、自社モデル API の処理量は毎分約 320 億トークンで 1 年前の 4 倍超だと述べた。
+  source: https://blog.google/company-news/inside-google/message-ceo/alphabet-earnings-q3-2026/
+  evidence: The Gemini app is now at one billion users and is the fastest-growing product in Google's history.
+  tags:
+    - google
+    - gemini
+    - mau
+    - earnings
 - date: 2026-11-24
   track: usage
   kind: milestone
@@ -280,13 +866,14 @@
   title_ja: MCP が 2 周年、SDK の DL は月間 7 億超・累計 50 億
   summary_en: MCP SDKs cross 5B total downloads, 4.5B+ in the past year; Skills over MCP and Events in beta.
   summary_ja: SDK 累計 DL が 50 億を突破し、うち 45 億超が直近 1 年。Skills over MCP と Events がベータ。
+  context_en: Monthly SDK downloads went from over 90 million in November 2025 to over 700 million in the 30 days to November 23, 2026. MCP launched without an authorization layer in 2024 and moved to the Agentic AI Foundation in December 2025.
+  context_ja: SDK の月間 DL は 2025 年 11 月の 9,000 万超から、2026 年 11 月 23 日までの 30 日間で 7 億超になった。MCP は 2024 年に認可レイヤーなしで公開され、2025 年 12 月に Agentic AI Foundation へ移った。
   source: https://blog.modelcontextprotocol.io/posts/mcp-turns-two/
   evidence: our SDKs just crossed 5 billion total downloads, and more than 4.5 billion of those came in the past year alone.
   tags:
     - mcp
     - sdk
     - agents
-
 - date: 2026-12-02
   track: usage
   kind: report
@@ -295,6 +882,8 @@
   title_ja: OpenAI の経済調査、業務ユーザー当たりのフロンティアモデル利用が 3.5 倍に
   summary_en: OpenAI says weekly frontier-model requests per active ChatGPT Business and Enterprise user rose 3.5x between April 20 and November 22, against 1.4x for all requests. Users in technical fields used frontier models more often.
   summary_ja: OpenAI によると、ChatGPT Business と Enterprise の週次フロンティアモデル要求数は 4 月 20 日から 11 月 22 日で 3.5 倍、全要求は 1.4 倍。技術系の分野のユーザーほどフロンティアモデルを多く使っていた。
+  context_en: OpenAI counts large reasoning models such as GPT-5.5-Thinking and GPT-6-Astra as frontier, not Instant or Luna models. Across 19 departments, frontier-usage growth correlated 0.34 with GDPval gains, which OpenAI says don't capture every factor in usage.
+  context_ja: OpenAI は GPT-5.5-Thinking や GPT-6-Astra のような大型推論モデルをフロンティアとし、Instant や Luna は含めない。19 部門で、フロンティア利用の伸びと GDPval の向上の相関は 0.34 で、OpenAI はベンチマークが利用の全要因を捉えるわけではないとする。
   source: https://openai.com/index/the-demand-for-frontier-intelligence
   evidence: weekly frontier-model requests per active business user increased 3.5x, while overall requests per active user increased 1.4x
   tags:
@@ -302,7 +891,6 @@
     - chatgpt
     - reasoning-models
     - enterprise
-
 - date: 2026-12-03
   track: usage
   kind: report
@@ -311,6 +899,8 @@
   title_ja: Anthropic が米中間選挙当日の Claude.ai の政治関連会話の割合を公表
   summary_en: Anthropic says about 10% of US Claude.ai conversations on Election Day touched on politics, broadly defined, and more than 5% were about elections or voting, based on its privacy-preserving analysis of sampled conversations.
   summary_ja: Anthropic によると、投票日の米国 Claude.ai の会話の約 10% が広い意味での政治に、5% 超が選挙・投票に関するものだった。プライバシー保護型の分析による標本調査。
+  context_en: Election conversations were about 0.8% two weeks before and 1.4% the week before, back to October 31 levels by November 6. Claude pointed voting questions to TurboVote and Democracy Works data and showed AP results on election night.
+  context_ja: 選挙関連の会話は 2 週間前に約 0.8%、前週に約 1.4% で、11 月 6 日には 10 月 31 日の水準に戻った。Claude は投票の質問に TurboVote と Democracy Works の情報を示し、開票夜は AP の速報を表示した。
   source: https://www.anthropic.com/research/2026-midterms
   evidence: about 10% of US Claude.ai conversations touched on politics, broadly defined
   tags:

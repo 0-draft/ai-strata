@@ -10,6 +10,9 @@ AI のプロダクト、その使われ方、セキュリティ上の出来事�
 - **クライアント対応表**: どの AI クライアントが、リモート MCP サーバー、OAuth、DCR、CIMD などにいつから対応したか。日付のスライダーを動かすと、対応が広がっていく様子が見える。
 - **数字**: 公表された数字の推移（ChatGPT の週間ユーザー数、開発者調査の結果、MCP SDK のダウンロード数など）。各点から元のページに飛べる。
 - **週ごと**: その週に記録したものを 1 ページにまとめたもの。
+- **項目のページ**: 項目ごとに 1 ページ。要約、背景と意味、引用と出典の種類、関連する項目、同じころほかの層で起きたことが載る。
+- **トピック**: 3 件以上の項目に付いているタグごとのページ。トラックをまたいで項目が並び、四半期ごとの件数も出る。
+- **フィードとデータ**: 言語ごとの Atom フィード（`/feed.xml`、`/ja/feed.xml`）と、全項目の `/data/events.json`、`/data/events.csv`。
 
 ## トラック
 
@@ -62,7 +65,11 @@ node scripts/verify.ts    # すべての出典を取りにいって引用を確�
   source: https://modelcontextprotocol.io/specification/2025-06-18/changelog
   evidence: "5 to 20 words copied exactly from the source page"
   tags: [oauth, rfc9728]
+  context_en: Optional. Why it mattered or how it connects, in at most two sentences.
+  context_ja: 任意。同じ内容を日本語で。
 ```
+
+`context_en`/`context_ja` に書けるのは、出典のページか `data/` のほかの項目で確かめられることだけ。以前から何が変わったか、後の項目に記録された続き、重みを説明する出典の細部。予想は書かない。
 
 トラックごとに使える `kind` は `npm run validate` が教えてくれる。プルリクエストでは、追加した引用に対して `verify.ts --diff` が走る。
 
@@ -75,6 +82,7 @@ data/matrix.yaml   /matrix/ のクライアント対応表
 data/notes.yaml    柱状図の欄外の注記（四半期ごとに最大 1 つ）
 data/sources.yaml  週次の収集で読むフィード
 scripts/           validate、verify、collect、週次の下書き処理
+scripts/mark.mjs   ワードマークとファビコンを Source Serif 4 から描き直す（ビルドには含まない）
 src/               Astro のサイト
 ```
 

@@ -1,14 +1,18 @@
 ---
 import { strata, TRACKS, quarterOf, quartersBetween, isoWeek, type StrataEvent } from "../lib/data.ts";
-import { UI, TRACK_LABEL, href, fmtDate, fmtQuarter, type Lang } from "../lib/i18n.ts";
+import { UI, TRACK_LABEL, KIND_LABEL, href, fmtDate, fmtQuarter, fmtWeek, type Lang } from "../lib/i18n.ts";
+import { related } from "../lib/graph.ts";
+import { host, SOURCE_KIND_LABEL } from "../lib/source.ts";
 import Drawer from "../components/Drawer.astro";
+import EntryCard from "../components/EntryCard.astro";
+import Strip from "../components/Strip.astro";
 
 interface Props {
   lang: Lang;
 }
 const { lang } = Astro.props;
 const t = UI[lang];
-const { events, notes } = strata();
+const { events, notes, matrix, series } = strata();
 
 const today = new Date().toISOString().slice(0, 10);
 const first = events.length ? quarterOf(events[0].date) : quarterOf(today);
@@ -23,6 +27,18 @@ for (const e of events) {
 const noteBy = new Map(notes.map((n) => [n.quarter, n[lang]]));
 const counts = Object.fromEntries(TRACKS.map((tr) => [tr, events.filter((e) => e.track === tr).length]));
 
+const newest = [...events].sort((a, b) => b.date.localeCompare(a.date));
+const latest = newest.slice(0, 6);
+const latestWeek = isoWeek(newest[0].date);
+const hosts = new Set(events.map((e) => host(e.source))).size;
+const seriesPoints = series.reduce((n, s) => n + s.points.length, 0);
+const stats = [
+  [events.length, lang === "ja" ? "件の出来事" : "dated entries"],
+  [hosts, lang === "ja" ? "の出典サイト" : "source sites"],
+  [matrix.cells.length, lang === "ja" ? "の対応表セル" : "support-table cells"],
+  [seriesPoints, lang === "ja" ? "の数値" : "published figures"],
+] as const;
+
 const payload = Object.fromEntries(
   events.map((e) => [
     e.id,
@@ -30,9 +46,15 @@ const payload = Object.fromEntries(
       date: fmtDate(e.date, lang, e.precision),
       track: e.track,
       trackLabel: TRACK_LABEL[e.track][lang],
+      kind: KIND_LABEL[e.kind]?.[lang] ?? e.kind,
       title: e.title[lang],
       summary: e.summary[lang],
+      context: e.context?.[lang] ?? null,
       source: e.source,
+      host: host(e.source),
+      sourceKind: SOURCE_KIND_LABEL[e.sourceKind][lang],
+      page: href(lang, `entries/${e.id}/`),
+      related: related(e, 4).map((r) => r.id),
       evidence: e.evidence,
       cve: e.cve ?? null,
       tags: e.tags,
@@ -43,12 +65,47 @@ const payload = Object.fromEntries(
 ---
 
 <section class="wrap intro">
-  <h1>{lang === "ja" ? "AI で何が、いつ変わったか" : "What changed in AI, and when"}</h1>
-  <p class="lead">{t.tagline}</p>
+  <div class="words">
+    <h1>{lang === "ja" ? "AI で何が、いつ変わったか" : "What changed in AI, and when"}</h1>
+    <p class="lead">{t.tagline}</p>
+  </div>
+  <figure class="profile">
+    <Strip events={events} lang={lang} height={96} labels />
+    <figcaption class="kicker">{lang === "ja" ? "四半期ごとの件数。色は層。" : "Entries per quarter, coloured by track."}</figcaption>
+  </figure>
+  <dl class="stats">
+    {
+      stats.map(([n, label]) => (
+        <div>
+          <dt class="num">{n.toLocaleString("en")}</dt>
+          <dd>{label}</dd>
+        </div>
+      ))
+    }
+  </dl>
+</section>
+
+<section class="wrap latest" aria-labelledby="latest-h">
+  <header>
+    <h2 id="latest-h">{lang === "ja" ? "最近の記録" : "Recently recorded"}</h2>
+    <a href={href(lang, `weeks/${latestWeek}/`)}>{fmtWeek(latestWeek, lang)} →</a>
+  </header>
+  <div class="cards">
+    {latest.map((e) => <EntryCard event={e} lang={lang} />)}
+  </div>
 </section>
 
 <div class="wrap tools">
-  <p class="hint">{t.newestTop}</p>
+  <div class="legend" role="group" aria-label={lang === "ja" ? "表示する層" : "Tracks to show"}>
+    {
+      TRACKS.map((tr) => (
+        <button type="button" class="chip" data-track={tr} aria-pressed="true">
+          <span class="sw" />
+          {TRACK_LABEL[tr][lang]} <span class="num">{counts[tr]}</span>
+        </button>
+      ))
+    }
+  </div>
   <label class="find">
     <span>{lang === "ja" ? "絞り込み" : "Highlight"}</span>
     <input
@@ -57,7 +114,9 @@ const payload = Object.fromEntries(
       placeholder={lang === "ja" ? "MCP、OAuth、CVE など" : "MCP, OAuth, CVE…"}
       autocomplete="off"
     />
+    <output id="hits" class="kicker" aria-live="polite"></output>
   </label>
+  <p class="hint">{t.newestTop}</p>
 </div>
 
 <div class="wrap">
@@ -81,7 +140,7 @@ const payload = Object.fromEntries(
         const total = TRACKS.reduce((n, tr) => n + (byCell.get(`${q}|${tr}`)?.length ?? 0), 0);
         return (
           <div class={`row band ${yearStart ? "year" : ""} ${Number(year) % 2 ? "odd" : ""}`} role="row" data-quarter={q}>
-            <span role="rowheader" class="qcol">
+            <span role="rowheader" class="qcol" id={`q-${q}`}>
               {yearStart && <span class="year-num">{year}</span>}
               <span class="q">{fmtQuarter(q, lang).slice(5)}</span>
               {total > 0 && <span class="n">{t.events(total)}</span>}
@@ -93,7 +152,7 @@ const payload = Object.fromEntries(
                   {cell.map((e) => (
                     <a
                       class="bed"
-                      href={href(lang, `weeks/${isoWeek(e.date)}/#${e.id}`)}
+                      href={href(lang, `entries/${e.id}/`)}
                       data-id={e.id}
                       data-text={`${e.title.en} ${e.title.ja} ${e.subject} ${e.tags.join(" ")} ${e.cve ?? ""}`.toLowerCase()}
                     >
@@ -120,49 +179,189 @@ const payload = Object.fromEntries(
   const find = document.getElementById("find") as HTMLInputElement | null;
   const beds = Array.from(document.querySelectorAll<HTMLElement>(".bed"));
   const column = document.querySelector(".column");
+  const hits = document.getElementById("hits");
+  const lang = document.documentElement.lang;
   find?.addEventListener("input", () => {
     const words = find.value.toLowerCase().split(/\s+/).filter(Boolean);
     column?.classList.toggle("filtering", words.length > 0);
+    let n = 0;
+    let shown = 0;
     for (const b of beds) {
       const hit = words.length > 0 && words.every((w) => (b.dataset.text ?? "").includes(w));
       b.classList.toggle("hit", hit);
+      const lane = b.closest<HTMLElement>("[data-track]")?.dataset.track;
+      if (column?.classList.contains(`off-${lane}`)) continue;
+      shown++;
+      if (hit) n++;
     }
+    if (hits) hits.textContent = words.length ? (lang === "ja" ? `${shown} 件中 ${n} 件` : `${n} of ${shown}`) : "";
   });
+
+  // Track chips hide a lane's beds without removing the lane, so the bands keep their shape.
+  for (const chip of document.querySelectorAll<HTMLButtonElement>(".chip")) {
+    chip.addEventListener("click", () => {
+      const on = chip.getAttribute("aria-pressed") !== "true";
+      chip.setAttribute("aria-pressed", String(on));
+      column?.classList.toggle(`off-${chip.dataset.track}`, !on);
+      find?.dispatchEvent(new Event("input"));
+    });
+  }
 </script>
 
 <style>
   .intro {
-    padding-block: clamp(2.5rem, 7vw, 5rem) 1.5rem;
+    padding-block: clamp(2rem, 5vw, 3.5rem) 1.5rem;
     display: grid;
-    gap: 1rem;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    gap: 1.25rem 3rem;
+    align-items: end;
+  }
+
+  .words {
+    display: grid;
+    gap: 0.9rem;
+  }
+
+  .profile {
+    margin: 0;
+    display: grid;
+    gap: 0.35rem;
+  }
+
+  .stats {
+    grid-column: 1 / -1;
+  }
+
+  @media (max-width: 56rem) {
+    .intro {
+      grid-template-columns: 1fr;
+    }
   }
 
   h1 {
-    font-size: clamp(2.25rem, 6.5vw, 5rem);
-    font-stretch: 100%;
+    font-size: clamp(2rem, 4.6vw, 3.5rem);
     font-weight: 800;
     letter-spacing: -0.02em;
-    max-width: 16ch;
+    max-width: 22ch;
   }
 
   :lang(ja) h1 {
-    font-size: clamp(2rem, 5.5vw, 4rem);
+    font-size: clamp(1.8rem, 4vw, 3rem);
     letter-spacing: 0;
-    line-height: 1.25;
+    line-height: 1.3;
+  }
+
+  .stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem 2.5rem;
+    margin: 0.6rem 0 0;
+  }
+
+  .stats div {
+    display: grid;
+    gap: 0.05rem;
+    border-top: 2px solid var(--ink);
+    padding-top: 0.35rem;
+    min-width: 7.5rem;
+  }
+
+  .stats dt {
+    font-size: 1.75rem;
+    font-weight: 600;
+    line-height: 1.1;
+  }
+
+  .stats dd {
+    margin: 0;
+    font-size: 0.8125rem;
+    color: var(--ink-soft);
+  }
+
+  .latest {
+    padding-block: 1.5rem 2.5rem;
+  }
+
+  .latest header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1rem;
+    border-bottom: 2px solid var(--ink);
+    padding-bottom: 0.35rem;
+    margin-bottom: 0.9rem;
+  }
+
+  .latest h2 {
+    font-size: 1.125rem;
+    font-weight: 750;
+  }
+
+  .latest header a {
+    font-size: 0.875rem;
+  }
+
+  .latest .cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr));
+    gap: 0.4rem 2rem;
   }
 
   .tools {
-    display: flex;
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: 1fr auto;
     align-items: end;
-    justify-content: space-between;
-    gap: 1rem 2rem;
+    gap: 0.6rem 2rem;
     padding-bottom: 1rem;
   }
 
-  .hint {
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+
+  .chip {
+    font: inherit;
+    font-size: 0.875rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.3rem 0.65rem 0.3rem 0.5rem;
+    border: 1px solid var(--ink-soft);
+    border-radius: 999px;
+    background: var(--card);
+    color: var(--ink);
+    cursor: pointer;
+  }
+
+  .chip .sw {
+    width: 0.7rem;
+    height: 0.7rem;
+    border-radius: 2px;
+    background: var(--c);
+  }
+
+  .chip .num {
     color: var(--ink-soft);
-    font-size: 0.9375rem;
+    font-size: 0.75rem;
+  }
+
+  .chip[aria-pressed="false"] {
+    background: transparent;
+    border-style: dashed;
+    color: var(--ink-soft);
+  }
+
+  .chip[aria-pressed="false"] .sw {
+    background: transparent;
+    outline: 1px solid var(--c);
+  }
+
+  .hint {
+    grid-column: 1 / -1;
+    color: var(--ink-soft);
+    font-size: 0.875rem;
   }
 
   .find {
@@ -174,12 +373,29 @@ const payload = Object.fromEntries(
 
   .find input {
     font: inherit;
-    width: min(18rem, 60vw);
-    padding: 0.4rem 0.6rem;
+    width: min(16rem, 50vw);
+    padding: 0.35rem 0.6rem;
     border: 1px solid var(--ink-soft);
     border-radius: 2px;
-    background: #f1f4ef;
+    background: var(--card);
     color: var(--ink);
+  }
+
+  .find output {
+    min-width: 4.5rem;
+  }
+
+  .off-agent-auth [data-track="agent-auth"] .bed,
+  .off-products [data-track="products"] .bed,
+  .off-usage [data-track="usage"] .bed,
+  .off-security [data-track="security"] .bed {
+    visibility: hidden;
+  }
+
+  @media (max-width: 48rem) {
+    .tools {
+      grid-template-columns: 1fr;
+    }
   }
 
   /* ---- the column ---------------------------------------------------- */
@@ -238,6 +454,7 @@ const payload = Object.fromEntries(
   }
 
   .qcol {
+    scroll-margin-top: 4.5rem;
     display: grid;
     align-content: start;
     gap: 0.1rem;
@@ -307,7 +524,9 @@ const payload = Object.fromEntries(
   }
 
   .note {
-    font-size: 0.875rem;
+    font-family: var(--serif);
+    font-size: 0.9375rem;
+    line-height: 1.45;
     color: var(--ink-soft);
     border-left: 2px solid var(--ink);
     padding-left: 0.6rem;

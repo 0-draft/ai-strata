@@ -46,6 +46,12 @@ For each entry you keep:
   form. Put a half-width space between Japanese and ASCII words or numbers
   (「OpenAI が GPT-6 を公開」, not 「OpenAIがGPT-6を公開」), as the existing
   entries do. `summary_ja` is at most about 110 characters.
+- `context_en` / `context_ja` (optional): one or two sentences, at most 45
+  words, on why it matters or how it connects. Only what the page text or an
+  existing entry in `data/events/` shows: what it changes from an earlier
+  entry, or a detail from the page that explains its weight. No forecasts
+  ("could", "paves the way"), no "significant". Leave both out rather than
+  guess.
 - `kind` must be one of: agent-auth: spec, release, product, draft,
   governance, report; products: model, agent, platform, protocol, pricing;
   usage: report, milestone; security: incident, cve, research, defense,

@@ -38,6 +38,26 @@ export const TRACK_BLURB: Record<Track, Record<Lang, string>> = {
   },
 };
 
+export const KIND_LABEL: Record<string, Record<Lang, string>> = {
+  spec: { en: "Spec", ja: "仕様" },
+  release: { en: "Release", ja: "リリース" },
+  product: { en: "Product", ja: "製品" },
+  draft: { en: "Draft", ja: "ドラフト" },
+  governance: { en: "Governance", ja: "体制" },
+  report: { en: "Report", ja: "レポート" },
+  model: { en: "Model", ja: "モデル" },
+  agent: { en: "Agent", ja: "エージェント" },
+  platform: { en: "Platform", ja: "プラットフォーム" },
+  protocol: { en: "Protocol", ja: "プロトコル" },
+  pricing: { en: "Pricing", ja: "料金" },
+  milestone: { en: "Milestone", ja: "節目" },
+  incident: { en: "Incident", ja: "インシデント" },
+  cve: { en: "CVE", ja: "CVE" },
+  research: { en: "Research", ja: "研究" },
+  defense: { en: "Defense", ja: "対策" },
+  standard: { en: "Standard", ja: "標準" },
+};
+
 const MONTHS_EN = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
 export function fmtDate(date: string, lang: Lang, precision: "day" | "month" | "year" = "day"): string {
@@ -61,7 +81,7 @@ export const UI = {
   en: {
     siteName: "AI strata",
     tagline: "AI products, how people use them, and how agents get their keys, recorded week by week since 2022.",
-    nav: { column: "Column", matrix: "Client support", numbers: "Numbers", weeks: "Weekly", about: "Method" },
+    nav: { column: "Column", matrix: "Client support", numbers: "Numbers", weeks: "Weekly", topics: "Topics", about: "Method" },
     otherLang: "日本語",
     newestTop: "Newest at the top. A band gets thicker when more happened that quarter.",
     filter: "Show",
@@ -82,11 +102,22 @@ export const UI = {
     prevWeek: "Earlier week",
     nextWeek: "Later week",
     updated: "Data last changed",
+    topics: "Topics",
+    topicsLead: "Every tag used on three or more entries. Each page lists its entries oldest first, across all four tracks.",
+    related: "Related entries",
+    aroundThen: "Around the same time, elsewhere",
+    prevInTrack: "Earlier in this track",
+    nextInTrack: "Later in this track",
+    openEntry: "Entry page",
+    lastEntry: "Latest entry",
+    why: "Why it matters",
+    feed: "Atom feed",
+    download: "Data (JSON)",
   },
   ja: {
     siteName: "AI strata",
     tagline: "AI のプロダクト、使われ方、そしてエージェントがどう鍵を持つようになったか。2022 年から週ごとに記録しています。",
-    nav: { column: "柱状図", matrix: "クライアント対応表", numbers: "数字", weeks: "週ごと", about: "方法" },
+    nav: { column: "柱状図", matrix: "クライアント対応表", numbers: "数字", weeks: "週ごと", topics: "トピック", about: "方法" },
     otherLang: "English",
     newestTop: "新しいものが上。その四半期に起きたことが多いほど層が厚くなります。",
     filter: "表示",
@@ -107,5 +138,16 @@ export const UI = {
     prevWeek: "前の週",
     nextWeek: "次の週",
     updated: "データの最終更新",
+    topics: "トピック",
+    topicsLead: "3 件以上の項目に付いているタグの一覧。各ページには、そのタグの項目が四つの層をまたいで古い順に並びます。",
+    related: "関連する項目",
+    aroundThen: "同じころ、ほかの層では",
+    prevInTrack: "この層の前の項目",
+    nextInTrack: "この層の次の項目",
+    openEntry: "項目のページ",
+    lastEntry: "最新の記録",
+    why: "背景と意味",
+    feed: "Atom フィード",
+    download: "データ (JSON)",
   },
 } as const;

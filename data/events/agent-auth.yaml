@@ -1,6 +1,86 @@
 # Track: agent-auth — AI agent authentication/authorization timeline (2024-11 .. 2026-12)
 # Every evidence string was checked against the fetched source page.
 
+- date: 2023-09-06
+  track: agent-auth
+  kind: draft
+  subject: ietf-oauth
+  title_en: OAuth WG adopts Protected Resource Metadata (draft-ietf-oauth-resource-metadata-00)
+  title_ja: OAuth WG が Protected Resource Metadata (draft-ietf-oauth-resource-metadata-00) を採択
+  summary_en: The draft lets a client discover how to talk to a protected resource, including which authorization servers it trusts. It later became RFC 9728, which MCP uses for authorization server discovery.
+  summary_ja: クライアントが保護リソースとのやり取りに必要な情報 (信頼する認可サーバなど) を取得できるようにするドラフト。のちに RFC 9728 となり、MCP が認可サーバの探索に使っている。
+  context_en: Written by Michael B. Jones, Phil Hunt and Aaron Parecki, the draft was revised through -13 before publication as RFC 9728. MCP's 2025-06-18 revision made servers publish this metadata so clients can find an external authorization server.
+  context_ja: Michael B. Jones、Phil Hunt、Aaron Parecki によるドラフトで、-13 まで改訂されて RFC 9728 になった。MCP は 2025-06-18 の改訂で、外部の認可サーバをクライアントが見つけられるよう、サーバにこのメタデータの公開を求めた。
+  source: https://datatracker.ietf.org/doc/draft-ietf-oauth-resource-metadata/00/
+  evidence: a metadata format that an OAuth 2.0 client can use to obtain the information needed
+  tags:
+    - ietf
+    - oauth
+    - rfc9728
+- date: 2023-11-29
+  track: agent-auth
+  kind: draft
+  subject: ietf-oauth
+  title_en: OAuth WG adopts Transaction Tokens (draft-ietf-oauth-transaction-tokens-00)
+  title_ja: OAuth WG が Transaction Tokens (draft-ietf-oauth-transaction-tokens-00) を採択
+  summary_en: Short-lived tokens carry the user identity and authorization context of an external request through the chain of internal workloads that handle it.
+  summary_ja: 外部リクエストのユーザー識別情報と認可コンテキストを、処理する内部ワークロードの連鎖全体に引き継ぐ短命トークン。
+  context_en: "The -00 authors came from SGNL, Capital One and Microsoft, and the draft was still active at -11. Agent proposals later built on it: Transaction Tokens For Agents (2025) and the klrc AI agent auth draft (2026)."
+  context_ja: -00 の著者は SGNL、Capital One、Microsoft の所属で、ドラフトは -11 の時点でも有効なまま改訂が続いていた。のちに Transaction Tokens For Agents (2025 年) や klrc の AI エージェント認証ドラフト (2026 年) がこれを土台にした。
+  source: https://datatracker.ietf.org/doc/draft-ietf-oauth-transaction-tokens/00/
+  evidence: enable workloads in a trusted domain to ensure that user identity and authorization context of an external programmatic request
+  tags:
+    - ietf
+    - oauth
+    - transaction-tokens
+- date: 2023-12-01
+  track: agent-auth
+  kind: draft
+  subject: ietf-oauth
+  title_en: OAuth WG adopts Identity and Authorization Chaining Across Domains (draft-ietf-oauth-identity-chaining-00)
+  title_ja: OAuth WG がドメイン間の Identity and Authorization Chaining (draft-ietf-oauth-identity-chaining-00) を採択
+  summary_en: The draft combines token exchange and JWT authorization grants so identity and call-chain information survive across trust domains.
+  summary_ja: トークン交換と JWT 認可グラントを組み合わせ、信頼ドメインをまたいでも識別情報と呼び出しチェーンの情報を保つドラフト。
+  context_en: The IESG approved it as a Proposed Standard in June 2026 at -15; it reached -17 in the RFC Editor queue. ID-JAG, adopted by the OAuth WG in 2025, uses the same Token Exchange plus JWT grant combination for enterprise IdPs.
+  context_ja: 2026 年 6 月に -15 の時点で IESG が Proposed Standard として承認し、その後 RFC Editor のキューで -17 まで改訂された。2025 年に OAuth WG が採択した ID-JAG も、企業 IdP 向けに同じ Token Exchange と JWT グラントの組み合わせを使う。
+  source: https://datatracker.ietf.org/doc/draft-ietf-oauth-identity-chaining/00/
+  evidence: a mechanism to preserve identity and call chain information across trust domains that use the OAuth 2.0 Framework
+  tags:
+    - ietf
+    - oauth
+    - identity-chaining
+- date: 2024-03-07
+  track: agent-auth
+  kind: governance
+  subject: ietf-wimse
+  title_en: IETF charters the WIMSE working group for workload identity
+  title_ja: IETF がワークロード ID の WIMSE ワーキンググループを設立
+  summary_en: The IESG approved the charter of Workload Identity in Multi System Environments, which covers how workload identities are propagated, represented and processed.
+  summary_ja: IESG が Workload Identity in Multi System Environments の憲章を承認。ワークロード ID の伝搬、表現、処理を扱う。
+  context_en: The charter says OAuth, JWT and SPIFFE had been combined in many ways in practice, but the solutions existed in relative isolation, which can lead to interoperability issues. In September 2026 the WG adopted an AI agent auth draft as draft-ietf-wimse-aims-00.
+  context_ja: 憲章によると、OAuth、JWT、SPIFFE は実際にはさまざまに組み合わされてきたが、解決策は互いに孤立しており、相互運用性の問題につながりうる。2026 年 9 月、WG は AI エージェント認証のドラフトを draft-ietf-wimse-aims-00 として採択した。
+  source: https://datatracker.ietf.org/wg/wimse/about/
+  evidence: This working group will focus on the unique identity and access management aspects of workloads at runtime
+  tags:
+    - ietf
+    - wimse
+    - workload-identity
+- date: 2024-10-16
+  track: agent-auth
+  kind: product
+  subject: auth0
+  title_en: Okta announces Auth for GenAI
+  title_ja: Okta が Auth for GenAI を発表
+  summary_en: A Customer Identity Cloud (Auth0) product for GenAI apps covering user login, calling APIs on a user's behalf with consented scopes, and fine-grained authorization for RAG. It reached developer preview in April 2025 as Auth0 for AI Agents.
+  summary_ja: GenAI アプリ向けの Customer Identity Cloud (Auth0) 製品。ユーザー認証、同意したスコープでのユーザー代理の API 呼び出し、RAG 向けの細粒度認可を扱う。2025 年 4 月に Auth0 for AI Agents として Developer Preview になった。
+  context_en: The product, renamed Auth0 for AI Agents, became generally available in November 2025.
+  context_ja: 製品は Auth0 for AI Agents と名を変え、2025 年 11 月に GA になった。
+  source: https://www.okta.com/newsroom/press-releases/okta-helps-builders-easily-implement-auth-for-genai-apps-secure-how/
+  evidence: a new Customer Identity Cloud product to help developers and organizations secure identity in GenAI applications
+  tags:
+    - auth0
+    - okta
+    - delegation
 - date: 2024-11-25
   track: agent-auth
   kind: release
@@ -9,6 +89,8 @@
   title_ja: Anthropic が MCP を公開 (仕様 2024-11-05、認可の仕組みはなし)
   summary_en: MCP launched as an open standard for connecting assistants to tools and data. The first revision (2024-11-05) assumed local stdio servers and defined no authorization, which left remote-server auth to each implementer.
   summary_ja: AI アシスタントとツール・データをつなぐ標準として MCP が公開。初版 (2024-11-05) はローカルの stdio サーバ前提で認可を定義しておらず、リモート利用時の認証は実装任せだった。
+  context_en: Authorization arrived four months later in the 2025-03-26 revision, built on OAuth 2.1. Two years after launch, MCP reported more than 700 million monthly SDK downloads.
+  context_ja: 認可は 4 か月後の 2025-03-26 改訂で、OAuth 2.1 をもとに追加された。公開から 2 年で、MCP の SDK は月間 7 億ダウンロードを超えた。
   source: https://www.anthropic.com/news/model-context-protocol
   evidence: Today, we're open-sourcing the Model Context Protocol (MCP), a new standard for connecting AI assistants
   tags:
@@ -22,6 +104,8 @@
   title_ja: Cloudflare がリモート MCP サーバのホスティングと OAuth ライブラリ workers-oauth-provider を公開
   summary_en: Cloudflare released tooling for Internet-facing MCP servers, including a library that makes the MCP server act as an OAuth 2.1 provider to clients (with DCR) while being an OAuth client to upstream services. It was an early turnkey implementation of the MCP auth model.
   summary_ja: インターネット公開型の MCP サーバ向けツール群を提供。MCP サーバがクライアントに対して OAuth 2.1 プロバイダ (DCR 対応) となり、上流サービスに対しては OAuth クライアントになる構成をライブラリ化した。MCP 認可の初期の実装例。
+  context_en: It shipped a day before the 2025-03-26 spec and follows its model, in which the MCP server is also the authorization server. The 2025-06-18 revision moved that role to external authorization servers.
+  context_ja: 2025-03-26 仕様の前日に公開され、MCP サーバが認可サーバを兼ねるその仕様のモデルに沿っている。2025-06-18 の改訂で、この役割は外部の認可サーバに移された。
   source: https://blog.cloudflare.com/remote-model-context-protocol-servers-mcp/
   evidence: a new TypeScript library that wraps your Worker’s code, adding authorization to API endpoints
   tags:
@@ -37,6 +121,8 @@
   title_ja: MCP 仕様 2025-03-26、OAuth 2.1 ベースの認可フレームワークを追加
   summary_en: The second MCP revision introduced HTTP-transport authorization based on OAuth 2.1 (PKCE, metadata discovery, Dynamic Client Registration) alongside Streamable HTTP. In this version the MCP server itself doubled as the authorization server, which drew criticism from enterprise IAM vendors.
   summary_ja: 2 回目の改訂で、Streamable HTTP とあわせて OAuth 2.1 ベースの認可 (PKCE、メタデータ探索、DCR) を導入。ただし MCP サーバが認可サーバを兼ねる設計で、エンタープライズ IAM 側から批判を受けた。
+  context_en: The first revision (2024-11-05) defined no authorization at all. Within a month CIAM vendors such as Descope sold SDKs for this flow, and the 2025-06-18 revision moved the authorization server out of the MCP server.
+  context_ja: 初版 (2024-11-05) には認可の定義がまったくなかった。1 か月以内に Descope などの CIAM 各社がこのフロー向けの SDK を売り出し、2025-06-18 の改訂で認可サーバは MCP サーバの外に出された。
   source: https://modelcontextprotocol.io/specification/2025-03-26/changelog
   evidence: Added a comprehensive authorization framework
   tags:
@@ -52,6 +138,8 @@
   title_ja: Auth0 for AI Agents が Developer Preview に
   summary_en: Okta's Auth0 launched a product line for agent builders covering user login, Token Vault for third-party API tokens, async (CIBA-style) human approval, and fine-grained authorization for RAG.
   summary_ja: Auth0 がエージェント開発者向け製品を公開。ユーザー認証、外部 API トークンを預かる Token Vault、CIBA による非同期承認、RAG 向けの細粒度認可をまとめて提供。
+  context_en: This is the Auth for GenAI product Okta announced in October 2024, under a new name. AWS's AgentCore Identity, previewed in July 2025, also holds OAuth credentials for agents; Auth0's product reached GA in November 2025.
+  context_ja: Okta が 2024 年 10 月に発表した Auth for GenAI の改称版。2025 年 7 月にプレビューされた AWS の AgentCore Identity もエージェントの OAuth 資格情報を預かる。Auth0 の製品は 2025 年 11 月に GA になった。
   source: https://auth0.com/blog/introducing-auth0-for-ai-agents/
   evidence: Auth0 for AI Agents is now available in Developer Preview.
   tags:
@@ -67,6 +155,8 @@
   title_ja: Google が Agent2Agent (A2A) プロトコルを発表、認証は OpenAPI 準拠の方式
   summary_en: A2A launched with 50+ partners as an agent-to-agent protocol. Instead of inventing new auth, agents declare OpenAPI-equivalent security schemes (API key, OAuth 2.0, OIDC, etc.) in their Agent Card.
   summary_ja: 50 社超のパートナーとともに A2A を発表。独自の認証は作らず、Agent Card に OpenAPI 相当のセキュリティスキーム (API キー、OAuth 2.0、OIDC など) を宣言する方式を採用。
+  context_en: "Google described A2A as complementing Anthropic's MCP: MCP gives agents tools and context, A2A handles collaboration between agents. mTLS and signed Agent Cards came later, in v0.3.0 (July 2025)."
+  context_ja: Google は A2A を Anthropic の MCP を補完するものと位置づけた。MCP がエージェントにツールと文脈を与え、A2A がエージェント同士の協調を担う。mTLS と Agent Card の署名は後の v0.3.0 (2025 年 7 月) で入った。
   source: https://developers.googleblog.com/en/a2a-a-new-era-of-agent-interoperability/
   evidence: A2A is designed to support enterprise-grade authentication and authorization
   tags:
@@ -81,6 +171,8 @@
   title_ja: Descope が Agentic Identity Hub と MCP 認可 SDK を発表
   summary_en: Descope packaged OAuth flows for remote MCP servers (PKCE, Dynamic Client Registration) into SDKs and APIs, part of a wave of CIAM vendors selling "MCP auth as a service" after the 2025-03-26 spec.
   summary_ja: リモート MCP サーバ向けの OAuth フロー (PKCE、DCR) を SDK / API として提供。2025-03-26 仕様を受けて CIAM 各社が「MCP 認可の外部化」を売り始めた流れの一つ。
+  context_en: Besides the MCP SDKs, the hub included Inbound Apps, which turn any app into its own OAuth identity provider for agents, and Outbound Apps, which Descope says ships 50+ templates for connecting agents to external tools.
+  context_ja: MCP 向け SDK のほか、任意のアプリをエージェント向けの OAuth IdP にする Inbound Apps と、エージェントを外部ツールにつなぐ Outbound Apps を含む。Descope によると Outbound Apps には 50 以上のテンプレートがある。
   source: https://www.descope.com/press-release/agentic-identity-hub
   evidence: abstracting out complexities such as creating OAuth-based flows with PKCE or dynamic client registration
   tags:
@@ -96,6 +188,8 @@
   title_ja: Claude の Integrations でリモート MCP サーバに対応
   summary_en: Anthropic let Claude connect to remote MCP servers rather than only local Claude Desktop servers, making OAuth-protected MCP endpoints a mainstream consumer path.
   summary_ja: Claude がローカルの Claude Desktop 用サーバだけでなく、リモート MCP サーバにも接続できるようになった。OAuth で保護された MCP エンドポイントが一般ユーザーの利用経路になった。
+  context_en: Launch integrations came from ten companies including Atlassian, Zapier, Cloudflare, PayPal and Plaid, in beta on the Max, Team and Enterprise plans. Three weeks later OpenAI added remote MCP servers to its Responses API.
+  context_ja: 公開時の連携先は Atlassian、Zapier、Cloudflare、PayPal、Plaid など 10 社で、Max、Team、Enterprise プランのベータだった。3 週間後には OpenAI も Responses API でリモート MCP サーバに対応した。
   source: https://claude.com/blog/integrations
   evidence: work seamlessly with remote MCP servers across the web and desktop apps
   tags:
@@ -110,6 +204,8 @@
   title_ja: "個人ドラフト: AI エージェント向け On-Behalf-Of 認可 (draft-oauth-ai-agents-on-behalf-of-user-00)"
   summary_en: An early IETF submission (WSO2) proposing a requested_agent parameter and an agent authorization_code grant so the token records both the user and the acting agent. It reached -02 and expired, but framed the user/agent/client delegation problem.
   summary_ja: WSO2 による初期の IETF 提案。requested_agent パラメータとエージェント用の authorization_code グラントで、ユーザーと実行エージェントの両方をトークンに残す。-02 で失効したが、ユーザー・エージェント・クライアントの委任問題を整理した。
+  context_en: "Tokens naming both user and agent later shipped in other forms: AWS AgentCore Identity's On-Behalf-Of exchange (April 2026) carries both identities, and an actor profile draft the same day proposed one act claim format for them."
+  context_ja: ユーザーとエージェントの両方を示すトークンは、のちに別の形で実現した。AWS AgentCore Identity の On-Behalf-Of 交換 (2026 年 4 月) は両方の ID を持ち、同日の actor profile ドラフトは act クレームの共通形式を提案した。
   source: https://datatracker.ietf.org/doc/html/draft-oauth-ai-agents-on-behalf-of-user-00
   evidence: to enable AI agents to obtain delegated access tokens to act on behalf of users
   tags:
@@ -125,6 +221,8 @@
   title_ja: "個人ドラフト: AAuth - エージェント向け OAuth 2.1 拡張 (draft-patwhite-aauth-00)"
   summary_en: Defines an Agent Authorization Grant modeled on the device flow, letting long-lived agent clients request user consent and receive tokens by polling, SSE or WebSocket, with a natural-language reason parameter. Later continued as draft-rosenberg-oauth-aauth.
   summary_ja: デバイスフローを下敷きにした Agent Authorization Grant を定義。長寿命のエージェントがユーザー同意を求め、ポーリング / SSE / WebSocket でトークンを受け取る。自然言語の reason パラメータ付き。後に draft-rosenberg-oauth-aauth に継続。
+  context_en: The AAuth name was reused in April 2026 by Dick Hardt's separate AAuth Protocol draft, which the OpenID Foundation's Agent Auth (AAuth) working group took as an initial contribution in November 2026.
+  context_ja: AAuth という名前は 2026 年 4 月、Dick Hardt による別系統の AAuth Protocol ドラフトでも使われた。そちらは 2026 年 11 月に OpenID Foundation の Agent Auth (AAuth) WG の初期提案になった。
   source: https://datatracker.ietf.org/doc/html/draft-patwhite-aauth-00
   evidence: an OAuth 2.1 extension for *confidential agent clients*
   tags:
@@ -140,6 +238,8 @@
   title_ja: Cloudflare が Web Bot Auth を提案 (HTTP Message Signatures でボット・エージェントを識別)
   summary_en: Cloudflare argued that IP allowlists and User-Agent strings cannot identify agents and proposed signing requests with RFC 9421 HTTP Message Signatures, publishing keys in a well-known directory. This became the basis for the IETF webbotauth WG and payment-network agent protocols.
   summary_ja: IP や User-Agent ではエージェントを識別できないとして、RFC 9421 の HTTP Message Signatures でリクエストに署名し、公開鍵を well-known に置く方式を提案。後の IETF webbotauth WG や決済ネットワークのエージェント認証の土台になった。
+  context_en: Within five months Visa built its Trusted Agent Protocol on these signatures with Cloudflare, and the IETF's webbotauth WG was chartered with API and agent-to-agent authentication left out of scope.
+  context_ja: 5 か月以内に Visa が Cloudflare と組んでこの署名方式の上に Trusted Agent Protocol を作り、IETF の webbotauth WG は API とエージェント間の認証を対象外として設立された。
   source: https://blog.cloudflare.com/web-bot-auth/
   evidence: HTTP Message Signatures is a standard that defines the cryptographic authentication of a request sender.
   tags:
@@ -155,6 +255,8 @@
   title_ja: Microsoft が Build で Entra Agent ID をパブリックプレビュー発表
   summary_en: Entra began giving agents built in Copilot Studio and Azure AI Foundry their own directory identities, so Conditional Access, audit and lifecycle policies can apply to agents like workforce users.
   summary_ja: Copilot Studio や Azure AI Foundry で作ったエージェントにディレクトリ上の ID を付与し、条件付きアクセス・監査・ライフサイクル管理を従業員と同じように適用できるようにした。
+  context_en: Microsoft said it would integrate Agent ID with the ServiceNow AI Platform and Workday's Agent System of Record so agents created there get their own identities automatically. The platform reached GA in April 2026.
+  context_ja: Microsoft は Agent ID を ServiceNow AI Platform と Workday の Agent System of Record に統合し、そこで作られたエージェントにも自動で ID を付与する計画を示した。プラットフォームは 2026 年 4 月に GA になった。
   source: https://techcommunity.microsoft.com/blog/microsoft-entra-blog/announcing-microsoft-entra-agent-id-secure-and-manage-your-ai-agents/3827392
   evidence: the public preview of Microsoft Entra Agent ID that was announced today at Microsoft Build
   tags:
@@ -170,6 +272,8 @@
   title_ja: MCP 仕様 2025-06-18、MCP サーバを OAuth リソースサーバと位置づけ RFC 9728 メタデータを導入
   summary_en: The authorization server was split out of the MCP server; servers now publish Protected Resource Metadata (RFC 9728) pointing to an external authorization server. This let enterprises plug in existing IdPs instead of every MCP server running its own AS.
   summary_ja: 認可サーバを MCP サーバから分離し、MCP サーバは Protected Resource Metadata (RFC 9728) で外部の認可サーバを示す形に。各 MCP サーバが独自に AS を持たず、既存の IdP をつなげるようになった。
+  context_en: RFC 9728 had been an OAuth WG draft since 2023. With the authorization server external, the Enterprise-Managed Authorization extension (stable June 2026) later had clients exchange an IdP-issued ID-JAG at that server.
+  context_ja: RFC 9728 は 2023 年から OAuth WG のドラフトだった。認可サーバが外に出たことで、のちの Enterprise-Managed Authorization 拡張 (2026 年 6 月に安定版) では、IdP が出す ID-JAG をクライアントがその認可サーバで交換する。
   source: https://modelcontextprotocol.io/specification/2025-06-18/changelog
   evidence: adding protected resource metadata to discover the corresponding Authorization server
   tags:
@@ -181,10 +285,12 @@
   track: agent-auth
   kind: spec
   subject: mcp-spec
-  title_en: MCP spec 2025-06-18 requires RFC 8707 Resource Indicators and adds security best practices
-  title_ja: MCP 仕様 2025-06-18、RFC 8707 Resource Indicators を必須化しセキュリティベストプラクティスを追加
-  summary_en: Clients must bind tokens to the intended MCP server via the resource parameter, closing token pass-through and confused-deputy attacks where a malicious server reuses a token elsewhere. A separate security best practices page was published.
-  summary_ja: クライアントは resource パラメータでトークンの宛先 MCP サーバを指定することが必須に。悪意あるサーバがトークンを他所で使い回す攻撃 (トークンパススルー / confused deputy) を防ぐ。セキュリティベストプラクティスのページも新設。
+  title_en: MCP spec 2025-06-18 requires RFC 8707 Resource Indicators
+  title_ja: MCP 仕様 2025-06-18、RFC 8707 Resource Indicators を必須化
+  summary_en: Clients must bind tokens to the intended MCP server via the resource parameter, closing token pass-through and confused-deputy attacks where a malicious server reuses a token elsewhere.
+  summary_ja: クライアントは resource パラメータでトークンの宛先 MCP サーバを指定することが必須に。悪意あるサーバがトークンを他所で使い回す攻撃 (トークンパススルー / confused deputy) を防ぐ。
+  context_en: "The same release published a separate Security Best Practices document (filed under security). Client hardening continued: in July 2025 mcp-remote was found trusting server-supplied OAuth metadata, and the 2026-07-28 spec added RFC 9207 issuer checks."
+  context_ja: 同じ版で Security Best Practices 文書も別に公開された (セキュリティの層に記録)。クライアント側の強化も続き、2025 年 7 月には mcp-remote がサーバ提供の OAuth メタデータを信用していたことが判明し、2026-07-28 仕様で RFC 9207 の iss 検証が入った。
   source: https://modelcontextprotocol.io/specification/2025-06-18/changelog
   evidence: Require MCP clients to implement Resource Indicators as described in
   tags:
@@ -200,6 +306,8 @@
   title_ja: Linux Foundation が Agent2Agent プロジェクトを立ち上げ、Google が A2A を移管
   summary_en: Google transferred the A2A spec, SDKs and tooling to a vendor-neutral Linux Foundation project backed by AWS, Cisco, Microsoft, Salesforce, SAP and ServiceNow.
   summary_ja: Google が A2A 仕様・SDK・ツールを Linux Foundation の中立プロジェクトへ移管。AWS、Cisco、Microsoft、Salesforce、SAP、ServiceNow などが参加。
+  context_en: The transfer came 11 weeks after Google launched A2A. MCP moved under Linux Foundation governance in December 2025 via the Agentic AI Foundation, and A2A joined that foundation in August 2026.
+  context_ja: Google が A2A を発表してから 11 週間後の移管だった。MCP は 2025 年 12 月に Agentic AI Foundation を通じて Linux Foundation のガバナンス下に入り、A2A も 2026 年 8 月にこの財団に加わった。
   source: https://www.linuxfoundation.org/press/linux-foundation-launches-the-agent2agent-protocol-project-to-enable-secure-intelligent-communication-between-ai-agents
   evidence: the nonprofit organization enabling mass innovation through open source
   tags:
@@ -214,6 +322,8 @@
   title_ja: Okta が Cross App Access (XAA) を発表、エージェントとアプリ間連携のための OAuth 拡張
   summary_en: XAA puts the enterprise IdP in the middle of agent-to-app connections, issuing an Identity Assertion JWT Authorization Grant (ID-JAG) that the target app exchanges for a token. It replaces per-app user consent with IT policy.
   summary_ja: エージェントとアプリの接続に企業の IdP を介在させ、IdP が発行する ID-JAG を連携先アプリがアクセストークンに交換する仕組み。アプリごとのユーザー同意を IT 部門のポリシーで置き換える。
+  context_en: Okta said each per-app consent was invisible to the enterprise. The OAuth WG adopted the underlying grant (ID-JAG) in September 2025; it became MCP's Enterprise-Managed Authorization extension, stable in June 2026, and AWS Sign-In adopted it in November 2026.
+  context_ja: Okta は、アプリごとの同意が企業からは見えないと指摘した。中身の ID-JAG は 2025 年 9 月に OAuth WG が採択し、MCP の Enterprise-Managed Authorization 拡張として 2026 年 6 月に安定版になり、2026 年 11 月には AWS Sign-In も対応した。
   source: https://www.okta.com/newsroom/press-releases/okta-introduces-cross-app-access-to-help-secure-ai-agents-in-the/
   evidence: As an extension of OAuth, it brings visibility and control to both agent-driven and app-to-app interactions
   tags:
@@ -229,6 +339,8 @@
   title_ja: AWS が Amazon Bedrock AgentCore をプレビュー公開、AgentCore Identity を含む
   summary_en: AgentCore Identity lets agents be invoked through existing IdPs (Cognito, Entra ID, Okta) and holds OAuth credentials so agents can call AWS and third-party tools on behalf of users.
   summary_ja: AgentCore Identity は既存 IdP (Cognito、Entra ID、Okta) 経由でエージェントを呼び出せるようにし、OAuth 資格情報を預かってユーザーに代わり AWS や外部ツールを呼べるようにする。
+  context_en: Identity was one of seven AgentCore services in the preview, offered in four regions. AWS added a refresh-token vault at GA in October 2025 and On-Behalf-Of token exchange in April 2026.
+  context_ja: Identity はプレビュー時の AgentCore の 7 サービスの一つで、4 リージョンで提供された。AWS は 2025 年 10 月の GA でリフレッシュトークン用ボールトを、2026 年 4 月に On-Behalf-Of トークン交換を追加した。
   source: https://aws.amazon.com/about-aws/whats-new/2025/07/amazon-bedrock-agentcore-preview/
   evidence: AgentCore Identity allows users to invoke agents by integrating with existing identity providers
   tags:
@@ -243,6 +355,8 @@
   title_ja: A2A v0.3.0、mTLS・OAuth2 メタデータ URL・スキル単位のセキュリティ・Agent Card 署名を追加
   summary_en: A breaking release that expanded A2A security schemes with mTLS, let skills declare their own security requirements, and added a signatures field so Agent Cards can be cryptographically signed.
   summary_ja: 破壊的変更を含むリリース。セキュリティスキームに mTLS を追加し、スキルごとにセキュリティ要件を宣言できるようにした。Agent Card に signatures フィールドを追加し暗号署名に対応。
+  context_en: At launch in April, A2A only mirrored OpenAPI's auth schemes. v1.0 in March 2026 added cryptographic verification of the signed Agent Cards and removed the implicit and password OAuth flows.
+  context_ja: 4 月の発表時、A2A は OpenAPI の認証スキームをなぞるだけだった。2026 年 3 月の v1.0 で署名付き Agent Card の暗号検証が入り、OAuth の implicit / password フローは削除された。
   source: https://github.com/a2aproject/A2A/releases/tag/v0.3.0
   evidence: add oauth2 metadata url field, allow Skills to specify Security
   tags:
@@ -258,6 +372,8 @@
   title_ja: MCP メンテナが DCR から Client ID Metadata Document への移行方針を提示
   summary_en: The post listed DCR's operational problems (unauthenticated registration endpoints, one client ID per install, non-portable registrations) and proposed URL-based client IDs (CIMD), keeping DCR for compatibility.
   summary_ja: DCR の運用上の問題 (認証なしの登録エンドポイント、インストールごとに増える client ID、登録の非可搬性) を挙げ、URL を client ID とする CIMD への移行を提案。DCR は互換用に残す方針。
+  context_en: "The plan played out within a year: the OAuth WG adopted CIMD in October 2025, the 2025-11-25 spec made it the recommended mechanism, and the 2026-07-28 spec deprecated DCR. Microsoft Entra also previewed CIMD support for MCP clients."
+  context_ja: 方針は 1 年以内に実現した。2025 年 10 月に OAuth WG が CIMD を採択し、2025-11-25 仕様で推奨方式になり、2026-07-28 仕様で DCR は非推奨になった。Microsoft Entra も MCP クライアント向けの CIMD 対応をプレビューで追加した。
   source: https://blog.modelcontextprotocol.io/posts/client_registration/
   evidence: Instead of a registration step, clients use an HTTPS metadata URL as their client ID directly.
   tags:
@@ -273,6 +389,8 @@
   title_ja: Cloudflare が「署名済みエージェント」を検証済みボットと別カテゴリに
   summary_en: Using Web Bot Auth, Cloudflare let site owners distinguish user-directed agents (e.g. browser agents) from company-run crawlers and allow or block them separately.
   summary_ja: Web Bot Auth を使い、ユーザーの指示で動くエージェント (ブラウザエージェントなど) を企業運営のクローラーと区別し、別々に許可・ブロックできるようにした。
+  context_en: The category rests on the Web Bot Auth request signatures Cloudflare proposed in May 2025. Seven weeks later Visa launched its Trusted Agent Protocol for shopping agents, built with Cloudflare on the same signatures.
+  context_ja: このカテゴリは、Cloudflare が 2025 年 5 月に提案した Web Bot Auth のリクエスト署名に基づく。7 週間後、Visa が Cloudflare と同じ署名方式で作った買い物エージェント向けの Trusted Agent Protocol を発表した。
   source: https://blog.cloudflare.com/signed-agents/
   evidence: they are agents that are generally directed by an end user instead of a single company or entity
   tags:
@@ -287,6 +405,8 @@
   title_ja: OAuth WG が ID-JAG (draft-ietf-oauth-identity-assertion-authz-grant-00) を WG 文書として採択
   summary_en: The grant behind Okta's Cross App Access became an OAuth working-group document. An app uses an enterprise IdP-issued identity assertion, via Token Exchange and JWT bearer, to get a token for a third-party API.
   summary_ja: Okta の Cross App Access の中身である ID-JAG が OAuth WG 文書に。企業 IdP が出す ID アサーションを Token Exchange と JWT bearer で外部 API のアクセストークンに交換する。
+  context_en: It reuses the Token Exchange plus JWT grant combination of the identity chaining draft the WG adopted in 2023. MCP made it the Enterprise-Managed Authorization extension, stable in June 2026, and AWS Sign-In supported it from November 2026.
+  context_ja: WG が 2023 年に採択した identity chaining ドラフトの、Token Exchange と JWT グラントの組み合わせを使う。MCP はこれを Enterprise-Managed Authorization 拡張とし 2026 年 6 月に安定版に、AWS Sign-In も 2026 年 11 月に対応した。
   source: https://datatracker.ietf.org/doc/html/draft-ietf-oauth-identity-assertion-authz-grant-00
   evidence: to obtain an access token for a third-party API by coordinating through a common enterprise identity provider
   tags:
@@ -303,6 +423,8 @@
   title_ja: Google が Agent Payments Protocol (AP2) を発表、署名付き Mandate で購買を委任
   summary_en: AP2 extends A2A/MCP for agent-initiated payments; user intent and cart approval are captured as cryptographically signed mandates backed by verifiable credentials, giving an audit trail for delegated purchases.
   summary_ja: A2A / MCP を拡張してエージェントによる決済を扱う。ユーザーの意図とカート承認を検証可能クレデンシャルで署名した Mandate として記録し、委任購買の証跡にする。
+  context_en: Google said payment systems assume a human clicks buy on a trusted surface. AP2 launched with more than 60 organizations and an A2A x402 extension for crypto payments; in April 2026 Google contributed it to the FIDO Alliance.
+  context_ja: Google は、既存の決済は人間が信頼できる画面で購入ボタンを押す前提だと説明した。AP2 は 60 以上の組織と、暗号資産決済向けの A2A x402 拡張とともに公開された。2026 年 4 月、Google は AP2 を FIDO Alliance に寄贈した。
   source: https://cloud.google.com/blog/products/ai-machine-learning/announcing-agents-to-payments-ap2-protocol
   evidence: tamper-proof, cryptographically-signed digital contracts that serve as verifiable proof of a user's instructions
   tags:
@@ -318,6 +440,8 @@
   title_ja: OpenID Foundation がホワイトペーパー「Identity Management for Agentic AI」を公開
   summary_en: Produced by the AI Identity Management Community Group, it maps what existing standards (OAuth, OIDC, SCIM, etc.) cover today and lists open problems such as recursive delegation, consent at scale and agent identity fragmentation.
   summary_ja: AI Identity Management Community Group がまとめた文書。既存標準 (OAuth、OIDC、SCIM など) で今できることと、再帰的な委任・大規模な同意・エージェント ID の分断といった未解決課題を整理。
+  context_en: It told enterprises to treat agents as first-class citizens in their IAM and asked standards bodies to formalize agent identity and delegation. The same OpenID group answered NIST on agent security in March 2026, and OIDF chartered an Agent Auth WG in November 2026.
+  context_ja: 企業にはエージェントを IAM の第一級の主体として扱うよう、標準化団体にはエージェント ID と委任の定式化を急ぐよう求めた。同じ OpenID のグループは 2026 年 3 月に NIST へ回答し、OIDF は 2026 年 11 月に Agent Auth WG を設立した。
   source: https://openid.net/new-whitepaper-tackles-ai-agent-identity-challenges/
   evidence: The whitepaper reveals a number of significant challenges that have immediate implications for three key audiences.
   tags:
@@ -332,6 +456,8 @@
   title_ja: OAuth WG が Client ID Metadata Document (draft-ietf-oauth-client-id-metadata-document-00) を採択
   summary_en: The URL-as-client_id mechanism MCP wanted as a DCR replacement became an OAuth working-group document, giving it a standards-track home.
   summary_ja: MCP が DCR の代替として求めていた「URL を client_id にする」仕組みが OAuth WG 文書になり、標準化の受け皿ができた。
+  context_en: Adoption came seven weeks after MCP maintainers proposed CIMD. Seven weeks later the 2025-11-25 MCP spec recommended it, and the 2026-07-28 spec deprecated DCR.
+  context_ja: MCP メンテナが CIMD を提案してから 7 週間後の採択だった。さらに 7 週間後の 2025-11-25 仕様で推奨方式になり、2026-07-28 仕様で DCR は非推奨になった。
   source: https://datatracker.ietf.org/doc/html/draft-ietf-oauth-client-id-metadata-document-00
   evidence: without prior dynamic client registration or other existing registration
   tags:
@@ -347,6 +473,8 @@
   title_ja: Amazon Bedrock AgentCore が GA、AgentCore Identity も一般提供
   summary_en: At GA, AgentCore Identity added identity-aware authorization, a vault for refresh tokens and more OAuth integrations so agents can act for users or on their own.
   summary_ja: GA にあわせて AgentCore Identity にアイデンティティ連動の認可、リフレッシュトークン用ボールト、OAuth 連携先の拡充が入り、ユーザー代理でも自律でも動けるように。
+  context_en: GA came three months after the July preview. AWS later added On-Behalf-Of token exchange (April 2026) and in December 2026 previewed SPIFFE-based IAM identities for agents, covering AgentCore.
+  context_ja: 7 月のプレビューから 3 か月で GA になった。AWS はその後 On-Behalf-Of トークン交換 (2026 年 4 月) を追加し、2026 年 12 月には AgentCore を対象に SPIFFE ベースの IAM エージェント ID をプレビューした。
   source: https://aws.amazon.com/about-aws/whats-new/2025/10/amazon-bedrock-agentcore-available
   evidence: AgentCore Identity now offers identity-aware authorization, secure vault storage for refresh tokens
   tags:
@@ -361,6 +489,8 @@
   title_ja: Visa が Trusted Agent Protocol を発表、HTTP Message Signatures ベースのエージェント識別
   summary_en: Developed with Cloudflare, TAP lets merchants verify that a shopping agent is a known, Visa-registered agent by checking request signatures aligned with Web Bot Auth.
   summary_ja: Cloudflare と共同開発。Web Bot Auth に沿ったリクエスト署名を検証し、買い物エージェントが Visa に登録済みのものかを加盟店が確認できる。
+  context_en: Visa says merchants' bot detection can mistakenly block legitimate agentic transactions. Early feedback came from Adyen, Checkout.com, Shopify, Stripe and others, and the initial specification covers only the Visa network.
+  context_ja: Visa によると、加盟店のボット対策が正当なエージェントの購入を止めてしまうことがあった。初期のフィードバックは Adyen、Checkout.com、Shopify、Stripe などから得ており、初期の仕様は Visa のネットワークだけが対象。
   source: https://usa.visa.com/about-visa/newsroom/press-releases.releaseId.21716.html
   evidence: Built upon the foundational HTTP Message Signature standard
   tags:
@@ -376,6 +506,8 @@
   title_ja: IETF が Web Bot Auth (webbotauth) WG を正式に設立
   summary_en: The WG will standardize cryptographic authentication of automated clients to websites, explicitly including AI agents acting for end users, while leaving API and agent-to-agent auth out of scope.
   summary_ja: ウェブサイトに対する自動クライアントの暗号的認証を標準化する WG。エンドユーザーの代わりに動く AI エージェントを対象に含める一方、API やエージェント間の認証は対象外とした。
+  context_en: Agent-to-agent communication, left out here, went to a separate IETF group, agentproto, chartered in October 2026. The OpenID Foundation's AAuth WG (November 2026) says it will coordinate with webbotauth.
+  context_ja: ここで対象外とされたエージェント間通信は、2026 年 10 月に設立された別の IETF WG、agentproto が扱うことになった。OpenID Foundation の AAuth WG (2026 年 11 月) は webbotauth と連携するとしている。
   source: https://datatracker.ietf.org/wg/webbotauth/about/
   evidence: AI agents retrieving or interacting with content on behalf of end users
   tags:
@@ -390,6 +522,8 @@
   title_ja: "個人ドラフト: Transaction Tokens For Agents (draft-oauth-transaction-tokens-for-agents-00)"
   summary_en: Proposes actor and principal context fields in OAuth Transaction Tokens so services inside a call graph know which agent acted and which human initiated it. Later renamed draft-araut-oauth-transaction-tokens-for-agents.
   summary_ja: OAuth Transaction Tokens に actor と principal のコンテキストを追加し、呼び出しチェーン内のサービスが「どのエージェントが動き、誰が起点か」を判断できるようにする提案。後に draft-araut-... に改名。
+  context_en: It extends the OAuth WG's Transaction Tokens draft, adopted in 2023 for workload call chains. In 2026 the klrc agent auth draft listed transaction tokens among its building blocks, and an actor profile draft proposed one act claim format across them.
+  context_ja: 2023 年にワークロードの呼び出しチェーン向けに採択された OAuth WG の Transaction Tokens ドラフトを拡張する。2026 年には klrc のエージェント認証ドラフトが Transaction Tokens を構成要素に挙げ、actor profile ドラフトがそこでの act クレームの共通形式を提案した。
   source: https://datatracker.ietf.org/doc/html/draft-oauth-transaction-tokens-for-agents-00
   evidence: to support agent context propagation within Transaction Tokens for agent-based workloads
   tags:
@@ -420,6 +554,8 @@
   title_ja: Auth0 for AI Agents が GA
   summary_en: User authentication, Token Vault, asynchronous authorization via CIBA and FGA for RAG moved to GA, making delegated third-party API access a packaged CIAM feature.
   summary_ja: ユーザー認証、Token Vault、CIBA による非同期承認、RAG 向け FGA が一般提供に。外部 API への委任アクセスが CIAM の標準機能として売られるようになった。
+  context_en: GA came 13 months after Okta announced the product as Auth for GenAI and seven months after the developer preview. AWS's AgentCore Identity, GA a month earlier, also offers a token vault for agents.
+  context_ja: Okta が Auth for GenAI として発表してから 13 か月、Developer Preview から 7 か月での GA。1 か月前に GA になった AWS の AgentCore Identity もエージェント向けのトークン保管庫を提供している。
   source: https://auth0.com/blog/auth0-for-ai-agents-generally-available/
   evidence: is now available in GA
   tags:
@@ -435,6 +571,8 @@
   title_ja: MCP 仕様 2025-11-25、クライアント登録に CIMD を推奨
   summary_en: CIMD became the recommended way for MCP clients to identify themselves to authorization servers they have never met, demoting DCR to a fallback.
   summary_ja: 初対面の認可サーバに対してクライアントが名乗る方法として CIMD を推奨に。DCR は代替手段の位置づけに下がった。
+  context_en: DCR had been the registration path since the 2025-03-26 revision. The 2026-07-28 spec went further and deprecated DCR, and Microsoft Entra previewed CIMD support for MCP clients after its Agent ID GA.
+  context_ja: DCR は 2025-03-26 の改訂以来の登録手段だった。2026-07-28 仕様はさらに DCR を非推奨とし、Microsoft Entra も Agent ID の GA 後に MCP クライアント向けの CIMD 対応をプレビューした。
   source: https://modelcontextprotocol.io/specification/2025-11-25/changelog
   evidence: Add support for OAuth Client ID Metadata Documents as a recommended client registration mechanism
   tags:
@@ -465,6 +603,8 @@
   title_ja: MCP 仕様 2025-11-25、URL モード elicitation で資格情報が MCP クライアントを経由しない形に
   summary_en: Servers can send the user to a browser URL to complete third-party OAuth or enter secrets, so upstream tokens go straight to the server and never pass through the client or model context.
   summary_ja: サーバがユーザーをブラウザの URL に誘導して外部サービスの OAuth や秘密情報の入力を済ませられる。上流トークンはサーバに直接届き、クライアントやモデルのコンテキストを通らない。
+  context_en: The 2025-06-18 best practices had already forbidden passing client tokens through to upstream APIs. Servers that need their own third-party OAuth, the pattern Cloudflare's March 2025 library implemented, now have a spec-defined way to collect those tokens.
+  context_ja: 2025-06-18 のベストプラクティスで、クライアントのトークンを上流 API にそのまま渡すことはすでに禁止されていた。Cloudflare の 2025 年 3 月のライブラリが実装したように自前で外部 OAuth を行うサーバは、そのトークンを仕様に沿って取得できるようになった。
   source: https://blog.modelcontextprotocol.io/posts/2025-11-25-first-mcp-anniversary/
   evidence: API keys and passwords never transit through the MCP client
   tags:
@@ -479,6 +619,8 @@
   title_ja: MCP が認可拡張の枠組みを導入、client credentials とエンタープライズ IdP 制御 (Cross App Access) から
   summary_en: Alongside the spec release, MCP defined optional authorization extensions; the first were OAuth client credentials for machine-to-machine use (SEP-1046) and enterprise IdP policy control via Cross App Access (SEP-990).
   summary_ja: 仕様リリースとあわせて任意採用の認可拡張を定義。最初の拡張はマシン間認可の OAuth client credentials (SEP-1046) と、Cross App Access による企業 IdP のポリシー制御 (SEP-990)。
+  context_en: Okta had announced Cross App Access five months earlier. The enterprise extension was declared stable in June 2026, and both extensions were published as stable revisions keyed to the 2026-07-28 core spec.
+  context_ja: Okta が Cross App Access を発表したのは 5 か月前だった。企業向け拡張は 2026 年 6 月に安定版と宣言され、両拡張は 2026-07-28 のコア仕様に対応した安定版リビジョンとして公開された。
   source: https://blog.modelcontextprotocol.io/posts/2025-11-25-first-mcp-anniversary/
   evidence: This enables users within an enterprise to sign in to the MCP client once
   tags:
@@ -494,6 +636,8 @@
   title_ja: Anthropic が MCP を Linux Foundation 傘下の Agentic AI Foundation に寄贈
   summary_en: MCP moved to a vendor-neutral directed fund co-founded by Anthropic, Block and OpenAI, alongside goose and AGENTS.md, putting the auth spec under multi-vendor governance.
   summary_ja: Anthropic・Block・OpenAI が共同設立した中立の基金 AAIF に、goose や AGENTS.md とともに MCP を移管。認可仕様もマルチベンダーのガバナンス下に入った。
+  context_en: MCP reported 97 million monthly SDK downloads and 10,000 active servers, and said its existing maintainers and SEP process still decide the spec. A2A joined the same foundation in August 2026.
+  context_ja: MCP は月間 9,700 万の SDK ダウンロードと 1 万の稼働サーバを報告し、仕様の決定は引き続き既存のメンテナと SEP プロセスが担うとした。A2A も 2026 年 8 月に同じ財団に加わった。
   source: https://blog.modelcontextprotocol.io/posts/2025-12-09-mcp-joins-agentic-ai-foundation/
   evidence: co-founded by Anthropic, Block and OpenAI
   tags:
@@ -509,6 +653,8 @@
   title_ja: NIST CAISI が AI Agent Standards Initiative を開始、エージェントの ID・認可に関するコンセプトペーパーの意見募集も
   summary_en: The US initiative lists AI agent security and identity research as one of three pillars and solicited comments on ITL's AI Agent Identity and Authorization concept paper (due April 2).
   summary_ja: 3 本柱の一つに AI エージェントのセキュリティと ID の研究を置き、ITL の「AI Agent Identity and Authorization」コンセプトペーパーへの意見を募集 (締切 4 月 2 日)。
+  context_en: The other two pillars back industry-led standards work and community-led open source agent protocols. In March 2026 the OpenID Foundation's AI identity group answered NIST on agent security, recommending existing standards over new mandates.
+  context_ja: 残る 2 本の柱は、業界主導の標準化とコミュニティ主導のオープンソースのエージェントプロトコル。2026 年 3 月には OpenID Foundation の AI Identity グループが NIST に回答し、新たな規制より既存標準の活用を推奨した。
   source: https://www.nist.gov/news-events/news/2026/02/announcing-ai-agent-standards-initiative-interoperable-and-secure
   evidence: Advancing research in areas of AI agent security and identity to enable new use cases
   tags:
@@ -523,6 +669,8 @@
   title_ja: "個人ドラフト: AI Agent Authentication and Authorization (draft-klrc-aiagent-auth-00)"
   summary_en: Authors from Defakto, AWS, Zscaler, Ping and OpenAI (later Okta) describe how to treat agents as workloads using WIMSE identities, OAuth token exchange, transaction tokens and CIBA, explicitly without inventing a new protocol.
   summary_ja: Defakto・AWS・Zscaler・Ping・OpenAI (後に Okta も) の著者が、エージェントをワークロードとして扱い、WIMSE の ID、OAuth Token Exchange、Transaction Tokens、CIBA を組み合わせる方法を整理。新プロトコルは作らない方針。
+  context_en: "It ties together pieces already moving at the IETF: the WIMSE WG (chartered 2024) and OAuth Transaction Tokens (adopted 2023). The WIMSE WG adopted it as draft-ietf-wimse-aims-00 in September 2026."
+  context_ja: IETF ですでに進んでいた WIMSE WG (2024 年設立) と OAuth Transaction Tokens (2023 年採択) をつなぐ。2026 年 9 月、WIMSE WG が draft-ietf-wimse-aims-00 として採択した。
   source: https://datatracker.ietf.org/doc/html/draft-klrc-aiagent-auth-00
   evidence: Rather than defining new protocols, this document describes how existing and widely deployed standards
   tags:
@@ -538,6 +686,8 @@
   title_ja: OpenID Foundation の AI Identity グループが NIST の AI エージェントセキュリティ RFI に回答
   summary_en: The Threat Modeling Subgroup argued the main risks are unverified authorization and missing accountability rather than purely technical flaws, and recommended existing standards over new mandates.
   summary_ja: 脅威モデリング分科会が、主なリスクは技術的欠陥よりも検証されない認可や説明責任の欠如にあると主張し、新たな規制より既存標準の活用を推奨。
+  context_en: It came a month after NIST launched its AI Agent Standards Initiative, and follows the group's October 2025 whitepaper, which listed open problems such as recursive delegation and consent at scale.
+  context_ja: NIST が AI Agent Standards Initiative を始めて 1 か月後の回答で、再帰的な委任や大規模な同意などの未解決課題を挙げた同グループの 2025 年 10 月のホワイトペーパーに続くもの。
   source: https://openid.net/oidf-responds-to-nist-on-ai-agent-security/
   evidence: The submission calls for a 'trust fabric' beneath the technical controls.
   tags:
@@ -552,6 +702,8 @@
   title_ja: A2A v1.0 リリース、署名付き Agent Card と OAuth フローの刷新
   summary_en: The first stable A2A spec added cryptographic verification of Agent Cards and removed implicit and password OAuth flows in favor of device code and PKCE.
   summary_ja: 初の安定版。Agent Card の暗号検証を導入し、OAuth の implicit / password フローを削除して device code と PKCE に置き換えた。
+  context_en: v0.3.0 (July 2025) had added a signatures field to Agent Cards; v1.0 adds their verification. Five months later A2A moved under the Agentic AI Foundation, which already hosted MCP.
+  context_ja: v0.3.0 (2025 年 7 月) で Agent Card に signatures フィールドが入り、v1.0 でその検証が加わった。5 か月後、A2A はすでに MCP を抱える Agentic AI Foundation に移った。
   source: https://github.com/a2aproject/A2A/releases/tag/v1.0.0
   evidence: modernize oauth 2.0 flows - remove implicit/password, add device code / pkce
   tags:
@@ -564,10 +716,12 @@
   track: agent-auth
   kind: product
   subject: okta
-  title_en: Okta announces Okta for AI Agents (GA April 30, 2026) for agent discovery, registration and revocation
-  title_ja: Okta が Okta for AI Agents を発表 (2026-04-30 GA)、エージェントの検出・登録・失効を扱う
+  title_en: Okta announces Okta for AI Agents, with GA set for April 30, 2026, for agent discovery, registration and revocation
+  title_ja: Okta が Okta for AI Agents を発表、GA は 2026-04-30 予定とし、エージェントの検出・登録・失効を扱う
   summary_en: Okta framed agent security around where agents are, what they connect to and what they can do, adding shadow-agent discovery, agents as first-class identities in Universal Directory and Universal Logout to revoke agent tokens.
   summary_ja: 「エージェントはどこにいるか・何につながるか・何ができるか」を軸に、シャドーエージェント検出、Universal Directory でのエージェント ID 管理、Universal Logout によるトークン一括失効を提供。
+  context_en: "Okta cites a Gravitee study: 88% of organizations report suspected or confirmed AI agent security incidents, and only 22% treat agents as identity-bearing entities. Agent SSO, which put Cross App Access into core Okta SSO, followed in August 2026."
+  context_ja: Okta は Gravitee の調査を引き、88% の組織が AI エージェントのセキュリティインシデント (疑い含む) を報告し、エージェントを ID を持つ主体として扱う組織は 22% にとどまるとした。Cross App Access を標準の SSO に組み込む Agent SSO が 2026 年 8 月に続いた。
   source: https://www.okta.com/newsroom/press-releases/showcase-2026/
   evidence: Customers can leverage Okta for AI Agents, generally available (GA) April 30, 2026
   tags:
@@ -584,6 +738,8 @@
   title_ja: Microsoft Entra Agent ID プラットフォームが GA
   summary_en: Entra's agent identity constructs (agent identity blueprints, agent-specific OAuth flows, Conditional Access for agents) reached GA, with later previews adding CIMD support for MCP clients and local agents as public clients.
   summary_ja: エージェント ID の仕組み (blueprint、エージェント専用の OAuth フロー、エージェント向け条件付きアクセス) が GA に。その後 MCP クライアント向けの CIMD 対応やローカルエージェントの public client 化もプレビューで追加。
+  context_en: GA came about eleven months after the Build 2025 preview; Okta had set April 30 as the GA date for Okta for AI Agents. Google Cloud's Agent Identity also reached GA in April 2026.
+  context_ja: Build 2025 のプレビューから約 11 か月での GA。Okta は Okta for AI Agents の GA を 4 月 30 日としていた。Google Cloud の Agent Identity も 2026 年 4 月に GA になった。
   source: https://learn.microsoft.com/en-us/entra/fundamentals/whats-new
   evidence: The Microsoft Entra Agent ID platform is now generally available.
   tags:
@@ -599,6 +755,8 @@
   title_ja: "個人ドラフト: Dick Hardt の AAuth Protocol (draft-hardt-aauth-protocol-00)"
   summary_en: A clean-slate agent authorization protocol where every agent has its own key, signs HTTP requests, and obtains proof-of-possession tokens, with no authorization codes. Renamed draft-hardt-oauth-aauth-protocol later in April and revised to -11 by September 2026.
   summary_ja: 各エージェントが自分の鍵を持ち HTTP リクエストに署名し、所持証明 (PoP) トークンを得る、認可コードを使わない新設計のプロトコル。4 月中に draft-hardt-oauth-aauth-protocol に改名し、2026 年 9 月までに -11 まで改訂。
+  context_en: It is unrelated to the 2025 draft-patwhite AAuth, which extended OAuth's device flow. The OpenID Foundation's Agent Auth (AAuth) WG, chartered in November 2026, took this draft as an initial contribution.
+  context_ja: OAuth のデバイスフローを拡張した 2025 年の draft-patwhite の AAuth とは別物。2026 年 11 月に設立された OpenID Foundation の Agent Auth (AAuth) WG が、このドラフトを初期提案として受け入れた。
   source: https://datatracker.ietf.org/doc/html/draft-hardt-aauth-protocol-00
   evidence: in which agents obtain proof-of-possession tokens from auth servers to access resources
   tags:
@@ -614,6 +772,8 @@
   title_ja: Google Cloud が Gemini Enterprise Agent Platform とともに Agent Identity を GA 提供
   summary_en: Agents deployed on Google Cloud get a SPIFFE-based identity and short-lived X.509 certificate as a distinct IAM principal type, used to authenticate to MCP servers, cloud resources and other agents.
   summary_ja: Google Cloud 上のエージェントに SPIFFE ベースの ID と短命の X.509 証明書を割り当て、独立した IAM プリンシパルとして扱う。MCP サーバ、クラウドリソース、他エージェントへの認証に使う。
+  context_en: Google gave agents workload-style certificates, while Microsoft and Okta that month put agents into their user directories. AWS took the same SPIFFE route in December 2026 with IAM agent and workload identity (preview).
+  context_ja: Microsoft と Okta が同じ月にエージェントをディレクトリに載せたのに対し、Google はワークロード型の証明書を与えた。AWS も 2026 年 12 月に IAM agent and workload identity (プレビュー) で同じ SPIFFE の路線をとった。
   source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/release-notes
   evidence: Agent Identity helps let your agent securely authenticate to MCP servers, cloud resources, endpoints, and other agents
   tags:
@@ -629,6 +789,8 @@
   title_ja: FIDO Alliance がエージェント認証と決済の WG を設立、Google は AP2 を寄贈
   summary_en: FIDO started standards work on how users delegate actions to agents with phishing-resistant authentication, and took ownership of Google's AP2 alongside Mastercard's Verifiable Intent contribution.
   summary_ja: ユーザーがフィッシング耐性のある認証でエージェントに操作を委任する方法の標準化を開始。Google の AP2 と Mastercard の Verifiable Intent を引き受けた。
+  context_en: The authentication group is chaired by CVS Health, Google and OpenAI, and the payments group by Mastercard and Visa. Google had launched AP2 seven months earlier as an extension of A2A and MCP.
+  context_ja: 認証 WG の議長は CVS Health、Google、OpenAI、決済 WG の議長は Mastercard と Visa。Google は 7 か月前に AP2 を A2A と MCP の拡張として発表していた。
   source: https://fidoalliance.org/fido-alliance-to-develop-standards-for-trusted-ai-agent-interactions/
   evidence: is focused on how users securely and privately delegate actions to AI agents
   tags:
@@ -644,6 +806,8 @@
   title_ja: "個人ドラフト: OAuth Actor Profile for Delegation (draft-mcguinness-oauth-actor-profile-00)"
   summary_en: Proposes a consistent profile for the act claim across JWT grants, JWT access tokens and Transaction Tokens, so agent-acting-for-user relationships are represented the same way across vendors.
   summary_ja: JWT グラント、JWT アクセストークン、Transaction Tokens をまたいで act クレームの表し方を揃えるプロファイル。「ユーザーの代わりにエージェントが動く」関係をベンダー間で同じ形で表現する狙い。
+  context_en: Earlier proposals each recorded the acting agent their own way, such as WSO2's requested_agent parameter and actor fields for Transaction Tokens (both 2025). A day later the actor chain draft took on multi-hop delegation paths.
+  context_ja: それまでの提案は、WSO2 の requested_agent パラメータや Transaction Tokens の actor フィールド (いずれも 2025 年) など、実行エージェントの記録方法がばらばらだった。翌日には、多段の委任経路を扱う actor chain ドラフトが出た。
   source: https://datatracker.ietf.org/doc/html/draft-mcguinness-oauth-actor-profile-00
   evidence: OAuth deployments increasingly involve agents and workloads acting on behalf of human users
   tags:
@@ -659,6 +823,8 @@
   title_ja: AgentCore Identity が On-Behalf-Of トークン交換に対応 (GA)
   summary_en: Agents and MCP servers can exchange an inbound user token for a scoped-down token carrying both user and agent identity for a specific downstream resource, without extra consent prompts.
   summary_ja: エージェントや MCP サーバが受け取ったユーザートークンを、ユーザーとエージェント両方の ID を持ち特定の下流リソース向けに絞ったトークンへ交換できる。追加の同意画面は不要。
+  context_en: A 2025 IETF individual draft from WSO2 had proposed tokens recording both user and agent, and expired at -02. The same day, an IETF draft proposed a common act claim profile for user-plus-agent tokens.
+  context_ja: ユーザーとエージェントの両方を記録するトークンは 2025 年に WSO2 が IETF の個人ドラフトで提案し、-02 で失効していた。同じ日、ユーザーとエージェントを示すトークン向けに act クレームの共通プロファイルを提案するドラフトも出た。
   source: https://aws.amazon.com/about-aws/whats-new/2026/04/amazon-bedrock-agentcore/
   evidence: Amazon Bedrock AgentCore Identity now supports On-Behalf-Of (OBO) token exchange
   tags:
@@ -674,6 +840,8 @@
   title_ja: "個人ドラフト: OAuth Actor Chain (draft-mw-oauth-actor-chain-00)"
   summary_en: Defines actor-chain profiles for Token Exchange so multi-hop agentic workflows can preserve and validate the full delegation path, not just the latest actor. Moved over from the SPICE-named draft-mw-spice-actor-chain.
   summary_ja: Token Exchange 向けのアクターチェーンのプロファイルを定義し、多段のエージェント処理で直前のアクターだけでなく委任経路全体を保持・検証できるようにする。draft-mw-spice-actor-chain から移行。
+  context_en: It came a day after the actor profile draft, which standardizes how a single acting party is shown. The OpenID Foundation's AAuth WG (November 2026) also lists agent-to-agent delegation in its scope.
+  context_ja: 単一の実行主体の表し方を揃える actor profile ドラフトの翌日に出た。2026 年 11 月に設立された OpenID Foundation の AAuth WG も、エージェント間の委任を対象範囲に含めている。
   source: https://datatracker.ietf.org/doc/html/draft-mw-oauth-actor-chain-00
   evidence: Multi-hop service-to-service and agentic workflows need a standardized way to preserve and validate
   tags:
@@ -689,6 +857,8 @@
   title_ja: OpenID AuthZEN WG が MCP ツール認可プロファイル (COAZ) とアクセス要求プロファイル (AARP) を採択
   summary_en: COAZ targets letting MCP tools expose the authorization checks needed to call them, moving fine-grained, per-tool policy decisions into a standard PDP interface.
   summary_ja: COAZ は MCP ツールが呼び出しに必要な認可チェックを公開できるようにするもので、ツール単位の細粒度な判断を標準の PDP インターフェースに乗せる。
+  context_en: Both build on the AuthZEN Authorization API, a common interface for authorization requests and policy decisions. AARP covers actions that policy cannot approve yet, defining how to request and track prerequisites such as an approval or risk check.
+  context_ja: どちらも、認可リクエストとポリシー判断の共通インターフェースである AuthZEN Authorization API の上に立つ。AARP は、承認やリスク確認などの前提条件が満たされるまでポリシーが許可できない操作について、その要求と追跡の方法を定める。
   source: https://openid.net/openid-foundation-advances-authorization-for-the-agent-era-with-new-authzen-working-group-drafts/
   evidence: to enable Model Context Protocol tools to expose the authorization checks required to call a tool
   tags:
@@ -704,6 +874,8 @@
   title_ja: MCP の Enterprise-Managed Authorization 拡張 (XAA / ID-JAG) が安定版に
   summary_en: Organizations can provision MCP server access centrally through their IdP; clients get an ID-JAG at SSO and exchange it at the server's authorization server, with no per-server consent screen. Okta is the first IdP to support it and Microsoft has said it will adopt it; clients include Claude and VS Code.
   summary_ja: 企業は IdP で MCP サーバへのアクセスを一元的に配布できる。クライアントは SSO 時に ID-JAG を受け取り、サーバ側の認可サーバでトークンに交換するため、サーバごとの同意画面がない。IdP は Okta が先行し Microsoft も採用を表明、クライアントは Claude や VS Code など。
+  context_en: Before, each employee authorized every MCP server separately, and nothing stopped a personal account being connected to a work tool. Launch servers include Asana, Atlassian, Canva, Figma, Linear and Supabase; AWS Sign-In added support in November 2026.
+  context_ja: それまでは社員一人ひとりが MCP サーバごとに認可し、業務ツールに個人アカウントをつなぐことも防げなかった。対応サーバは Asana、Atlassian、Canva、Figma、Linear、Supabase など。2026 年 11 月には AWS Sign-In も対応した。
   source: https://blog.modelcontextprotocol.io/posts/enterprise-managed-auth/
   evidence: The Enterprise-Managed Authorization extension is now stable.
   tags:
@@ -720,6 +892,8 @@
   title_ja: IESG が OAuth Identity and Authorization Chaining Across Domains を RFC 化承認
   summary_en: The cross-domain token exchange plus JWT grant pattern that agent drafts rely on (and ID-JAG builds on) was approved as a Proposed Standard and entered the RFC Editor queue.
   summary_ja: エージェント関連のドラフトが前提とし ID-JAG の土台でもある、ドメインをまたぐ Token Exchange と JWT グラントの組み合わせが Proposed Standard として承認され、RFC Editor キューに入った。
+  context_en: Approval came two and a half years after OAuth WG adoption in December 2023. ID-JAG, built on this pattern, had become MCP's Enterprise-Managed Authorization extension, declared stable four days earlier.
+  context_ja: 2023 年 12 月の OAuth WG 採択から 2 年半での承認だった。このパターンを土台にした ID-JAG は、4 日前に安定版と宣言された MCP の Enterprise-Managed Authorization 拡張の中身になっていた。
   source: https://datatracker.ietf.org/doc/draft-ietf-oauth-identity-chaining/history/
   evidence: IESG state changed to Approved-announcement sent
   tags:
@@ -735,6 +909,8 @@
   title_ja: Okta、公式 MCP SDK が XAA を Enterprise-Managed Authorization 拡張として実装と発表
   summary_en: A year after launch, Okta reported XAA was formally incorporated as an official MCP authorization extension, with TypeScript and Java SDK support available and partners such as Anthropic, Canva and Keycard.
   summary_ja: 発表から 1 年で XAA が MCP 公式の認可拡張に組み込まれたと報告。TypeScript と Java の SDK が対応済みで、Anthropic、Canva、Keycard などが参加。
+  context_en: It came five days after MCP declared the extension stable. Two months later Okta folded Cross App Access into core SSO as Agent SSO, at no extra cost.
+  context_ja: MCP が拡張を安定版と宣言した 5 日後の発表だった。2 か月後、Okta は Cross App Access を Agent SSO として追加費用なしで標準の SSO に組み込んだ。
   source: https://www.okta.com/newsroom/press-releases/okta-announces-cross-app-access-partners/
   evidence: natively adopting XAA as the Enterprise-Managed Authorization extension
   tags:
@@ -750,6 +926,8 @@
   title_ja: MCP 仕様 2026-07-28、DCR を非推奨にし CIMD へ移行
   summary_en: The stateless MCP revision formally deprecated RFC 7591 DCR as a registration mechanism; it remains only for authorization servers without CIMD support and is slated for removal.
   summary_ja: ステートレス化した改訂版で、RFC 7591 の DCR を登録手段として正式に非推奨化。CIMD 非対応の認可サーバ向けに残るだけで、将来削除予定。
+  context_en: DCR had been the default since the 2025-03-26 revision. MCP maintainers listed its operational problems in August 2025, and the 2025-11-25 spec demoted it to a fallback.
+  context_ja: DCR は 2025-03-26 の改訂以来の標準的な登録手段だった。2025 年 8 月に MCP メンテナが運用上の問題を挙げ、2025-11-25 仕様で代替手段に格下げされていた。
   source: https://modelcontextprotocol.io/specification/2026-07-28/changelog
   evidence: Deprecate the OAuth 2.0 Dynamic Client Registration Protocol
   tags:
@@ -765,6 +943,8 @@
   title_ja: MCP 仕様 2026-07-28、RFC 9207 の iss 検証と発行元へのクライアント資格情報の紐づけを追加
   summary_en: Clients must validate the iss parameter before redeeming an authorization code, closing authorization-server mix-up attacks, and must key stored credentials by issuer and never reuse them with another AS. DCR clients must also set application_type.
   summary_ja: クライアントは認可コードを使う前に iss パラメータを検証することが必須になり、認可サーバの取り違え (mix-up) 攻撃を防ぐ。保存した資格情報は発行元ごとに管理し、別の AS で使い回さない。DCR 時の application_type 指定も必須化。
+  context_en: It extends the 2025-06-18 hardening, which bound tokens to one MCP server with RFC 8707. In July 2025 the mcp-remote client had been found trusting server-supplied OAuth metadata, which allowed command execution.
+  context_ja: RFC 8707 でトークンを特定の MCP サーバに紐づけた 2025-06-18 の強化をさらに進める。2025 年 7 月には、クライアントの mcp-remote がサーバ提供の OAuth メタデータを信用し、コマンド実行を許していたことが判明していた。
   source: https://modelcontextprotocol.io/specification/2026-07-28/changelog
   evidence: MCP clients **MUST** validate a
   tags:
@@ -780,6 +960,8 @@
   title_ja: MCP の認可拡張 Enterprise-Managed Authorization と OAuth Client Credentials が安定版リビジョンとして公開
   summary_en: The ext-auth repository published both extensions as stable revisions keyed to the 2026-07-28 core spec, while DPoP and workload identity federation profiles remain experimental.
   summary_ja: ext-auth リポジトリで両拡張をコア仕様 2026-07-28 に対応した安定版として公開。DPoP と Workload Identity Federation のプロファイルは実験的扱いのまま。
+  context_en: The same core revision added a general extensions framework. Both extensions were first defined alongside the 2025-11-25 spec, and the enterprise one had been declared stable in June 2026.
+  context_ja: 同じコア改訂で汎用の拡張フレームワークが入った。両拡張は 2025-11-25 仕様とあわせて初めて定義され、企業向けの方は 2026 年 6 月に安定版と宣言されていた。
   source: https://github.com/modelcontextprotocol/ext-auth
   evidence: A Stable extension is published as revisions keyed to core protocol revisions
   tags:
@@ -796,6 +978,8 @@
   title_ja: A2A が MCP と同じ Agentic AI Foundation に参加
   summary_en: A2A moved into AAIF as a hosted project, putting the two main agent protocols (and their auth models) under one foundation's governance.
   summary_ja: A2A が AAIF のホストプロジェクトに。主要な 2 つのエージェントプロトコル (とその認可モデル) が同じ財団のガバナンス下に入った。
+  context_en: AAIF says A2A is backed by over 150 organizations, up from the 50+ partners at its April 2025 launch. It had been a standalone Linux Foundation project since June 2025.
+  context_ja: AAIF によると A2A を支持する組織は 150 を超え、2025 年 4 月の発表時の 50 社超から増えた。2025 年 6 月からは Linux Foundation の単独プロジェクトだった。
   source: https://aaif.io/blog/a2a-joins-aaif
   evidence: A2A joins AAIF
   tags:
@@ -810,6 +994,8 @@
   title_ja: Okta が Agent SSO を GA、Cross App Access を標準の SSO に統合
   summary_en: Agents that support XAA are registered in Universal Directory and receive short-lived, policy-governed tokens for apps and MCP servers instead of stored credentials, at no extra cost.
   summary_ja: XAA 対応エージェントを Universal Directory に登録し、保存済みの資格情報ではなく、ポリシーで管理された短命トークンでアプリや MCP サーバに接続させる。追加費用なし。
+  context_en: Okta says agents had reached enterprise data through static API keys, one-off OAuth grants and per-app custom integrations. Apps listed as supporting Cross App Access include Claude, Asana, Atlassian, Canva, Figma, Notion and Slack.
+  context_ja: Okta によると、エージェントはそれまで静的な API キー、その場限りの OAuth 許可、アプリごとの独自連携で企業データにアクセスしていた。Cross App Access 対応として Claude、Asana、Atlassian、Canva、Figma、Notion、Slack などが挙がっている。
   source: https://www.okta.com/newsroom/press-releases/okta-brings-first-class-identity-to-ai-agents-with-agent-sso/
   evidence: Agent SSO makes the open Cross App Access standard part of core Okta SSO
   tags:
@@ -820,11 +1006,13 @@
 - date: 2026-09-15
   track: agent-auth
   kind: draft
-  subject: ietf
+  subject: ietf-wimse
   title_en: WIMSE WG adopts AI Identity Management System (draft-ietf-wimse-aims-00)
   title_ja: WIMSE WG が AI Identity Management System (draft-ietf-wimse-aims-00) を採択
-  summary_en: The klrc draft on AI agent authentication and authorization was adopted as a WIMSE working-group document.
-  summary_ja: AI エージェントの認証・認可を扱う klrc のドラフトが、WIMSE の WG 文書として採択された。
+  summary_en: A WIMSE working-group draft by Kasselman, Lombardo, Rosomakho, Campbell, Steele and Parecki proposes best practices for authenticating and authorizing AI agent interactions. The datatracker lists it as the successor of draft-klrc-aiagent-auth.
+  summary_ja: Kasselman、Lombardo、Rosomakho、Campbell、Steele、Parecki による WIMSE の WG ドラフト。AI エージェントのやり取りの認証・認可のベストプラクティスを提案する。datatracker は draft-klrc-aiagent-auth の後継として扱っている。
+  context_en: The klrc draft was first submitted in March 2026 by authors from Defakto, AWS, Zscaler, Ping and OpenAI. Adoption puts agent auth inside a WG chartered in 2024 for workload identity.
+  context_ja: klrc ドラフトは 2026 年 3 月に Defakto、AWS、Zscaler、Ping、OpenAI の著者が初めて提出した。採択により、エージェント認証は 2024 年にワークロード ID 向けに設立された WG で扱われることになった。
   source: https://datatracker.ietf.org/doc/html/draft-ietf-wimse-aims-00
   evidence: This document proposes best practices for authentication and authorization of AI agent interactions.
   tags:
@@ -839,28 +1027,14 @@
   title_ja: IETF が Agent Communication Protocols (agentproto) WG を設立
   summary_en: Following a BoF at IETF 126, agentproto was chartered to define a baseline agentic dialog management protocol and reference architecture across user-agent, agent-agent and agent-tool interactions; identity and authorization are among the building blocks it must integrate.
   summary_ja: IETF 126 の BoF を経て設立。ユーザー・エージェント・ツール間の対話を管理する共通プロトコルと参照アーキテクチャを定める。ID と認可も統合すべき構成要素に含まれる。
+  context_en: The IETF's Web Bot Auth WG (2025) had left agent-to-agent authentication out of scope. A month after chartering, agentproto adopted a use cases and requirements draft that includes agent identity and delegated tasks.
+  context_ja: 2025 年設立の IETF Web Bot Auth WG は、エージェント間の認証を対象外としていた。agentproto は設立の 1 か月後、エージェントの ID と委任を含むユースケースと要件のドラフトを採択した。
   source: https://datatracker.ietf.org/wg/agentproto/about/
   evidence: define a common baseline agentic dialog management protocol
   tags:
     - ietf
     - agentproto
     - governance
-- date: 2026-11-24
-  track: agent-auth
-  kind: governance
-  subject: openid
-  title_en: OpenID Foundation launches the Agent Auth (AAuth) Working Group
-  title_ja: OpenID Foundation が Agent Auth (AAuth) WG を設立
-  summary_en: The WG will specify how an agent proves who it is and who it acts for across trust domains, covering person identity, agent-to-agent delegation and token lifecycle; the AAuth Protocol Internet-Draft is an initial contribution.
-  summary_ja: エージェントが「自分が誰で、誰の代理か」をトラストドメインをまたいで証明する方法を仕様化する WG。本人 ID、エージェント間の委任、トークンのライフサイクルを扱い、AAuth Protocol のドラフトを初期提案として持ち込む。
-  source: https://openid.net/announcing-the-agent-auth-aauth-working-group/
-  evidence: The AAuth WG will develop specifications for how an agent proves who it is and who it acts for
-  tags:
-    - openid
-    - aauth
-    - delegation
-    - agent-identity
-
 - date: 2026-11-20
   track: agent-auth
   kind: draft
@@ -876,7 +1050,23 @@
     - agentproto
     - agent-identity
     - delegation
-
+- date: 2026-11-24
+  track: agent-auth
+  kind: governance
+  subject: openid
+  title_en: OpenID Foundation launches the Agent Auth (AAuth) Working Group
+  title_ja: OpenID Foundation が Agent Auth (AAuth) WG を設立
+  summary_en: The WG will specify how an agent proves who it is and who it acts for across trust domains, covering person identity, agent-to-agent delegation and token lifecycle; the AAuth Protocol Internet-Draft is an initial contribution.
+  summary_ja: エージェントが「自分が誰で、誰の代理か」をトラストドメインをまたいで証明する方法を仕様化する WG。本人 ID、エージェント間の委任、トークンのライフサイクルを扱い、AAuth Protocol のドラフトを初期提案として持ち込む。
+  context_en: The charter commits to coordinate with the IETF's OAuth, HTTP, WIMSE and Web Bot Auth WGs, and includes proof of possession on every request and conformance testing. The AAuth draft it starts from was first published in April 2026.
+  context_ja: 憲章は IETF の OAuth、HTTP、WIMSE、Web Bot Auth の各 WG との連携を掲げ、全リクエストでの所持証明と適合性テストも範囲に含める。出発点となる AAuth のドラフトは 2026 年 4 月に初めて公開された。
+  source: https://openid.net/announcing-the-agent-auth-aauth-working-group/
+  evidence: The AAuth WG will develop specifications for how an agent proves who it is and who it acts for
+  tags:
+    - openid
+    - aauth
+    - delegation
+    - agent-identity
 - date: 2026-12-03
   track: agent-auth
   kind: product
@@ -885,6 +1075,8 @@
   title_ja: GitHub Copilot のサーバー間認証が一般提供に
   summary_en: Services and agents built with the Copilot SDK can use short-lived GitHub App installation tokens to act for an organization, not a signed-in user. Usage is billed to the organization, and owners can stop an app by suspending or uninstalling it.
   summary_ja: Copilot SDK で作ったサービスやエージェントが、サインイン中のユーザーの資格情報ではなく、短命な GitHub App インストールトークンで組織の代理としてリクエストできる。利用は組織に課金され、オーナーはアプリの停止かアンインストールで止められる。
+  context_en: GA followed a public preview that began in October. The organization's model policies, budgets and spending controls still apply, and app-attributed usage shows up in AI usage reports.
+  context_ja: 10 月に始まったパブリックプレビューを経ての GA。組織のモデルポリシー、予算、支出管理はそのまま適用され、アプリに帰属する利用は AI 利用状況のレポートに表示される。
   source: https://blog.github.com/changelog/2026-12-03-github-copilot-server-to-server-authentication-is-now-generally-available/
   evidence: use short-lived GitHub App installation tokens to make requests on behalf of an organization
   tags:
@@ -892,7 +1084,6 @@
     - copilot
     - github-app
     - delegation
-
 - date: 2026-12-03
   track: agent-auth
   kind: governance
@@ -908,7 +1099,6 @@
     - fapi
     - consultation
     - ai-agents
-
 - date: 2026-12-04
   track: agent-auth
   kind: product
@@ -917,6 +1107,8 @@
   title_ja: AWS IAM が AI エージェントとワークロード固有の ID をプレビュー
   summary_en: AWS says IAM agent and workload identity gives each agent a SPIFFE-based identity, checked by STS before short-lived credentials are issued. The preview covers EKS and Bedrock AgentCore; CloudTrail records the workload identifier.
   summary_ja: AWS によると、IAM agent and workload identity で各エージェントに SPIFFE ベースの ID を割り当て、STS が検証した上で短命の認証情報を発行し、CloudTrail がワークロード ID を記録する。プレビューは EKS と Bedrock AgentCore が対象。
+  context_en: Google Cloud had given agents SPIFFE-based identities in April 2026. The same day, AWS open-sourced credsd to keep local AI agents from inheriting developers' plaintext AWS credentials.
+  context_ja: Google Cloud は 2026 年 4 月にエージェントへ SPIFFE ベースの ID を与えていた。同じ日、AWS はローカルの AI エージェントが開発者の平文の AWS 資格情報を引き継がないようにする credsd をオープンソース化した。
   source: https://aws.amazon.com/blogs/security/aws-iam-now-gives-each-ai-agent-and-workload-its-own-identity-preview/
   evidence: a unique identity in AWS Identity and Access Management (IAM) with IAM agent and workload identity
   tags:
@@ -925,7 +1117,6 @@
     - workload-identity
     - spiffe
     - agentcore
-
 - date: 2026-11-25
   track: agent-auth
   kind: product
@@ -934,6 +1125,8 @@
   title_ja: AWS Sign-In が AWS MCP Server 向けに Enterprise-Managed Authorization に対応
   summary_en: AWS says organizations can authorize AI agents to reach AWS MCP Server through an enterprise IdP such as Okta, using ID-JAG. Access stays bounded by the IAM role's policies, with no separate user consent flow.
   summary_ja: AWS によると、Okta など企業 IdP が ID-JAG で AI エージェントの AWS MCP Server へのアクセスを許可する。権限は IAM ロールのポリシーで制限され、個別の同意画面は不要。
+  context_en: MCP declared the extension stable in June 2026 with Okta as the first supported IdP, and Okta made Cross App Access part of core SSO in August.
+  context_ja: MCP は 2026 年 6 月にこの拡張を安定版と宣言し、最初の対応 IdP は Okta だった。Okta は 8 月に Cross App Access を標準の SSO に組み込んだ。
   source: https://aws.amazon.com/blogs/security/secure-agentic-access-to-aws-with-enterprise-managed-authorization/
   evidence: AWS Sign-In is introducing support for Enterprise-Managed Authorization (EMA) using the Identity Assertion JWT Authorization Grant (ID-JAG)
   tags:

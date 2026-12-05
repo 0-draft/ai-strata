@@ -1,6 +1,8 @@
 @import "@fontsource-variable/archivo/standard.css";
 @import "@fontsource/zen-kaku-gothic-new/400.css";
 @import "@fontsource/zen-kaku-gothic-new/700.css";
+@import "@fontsource-variable/source-serif-4/opsz.css";
+@import "@fontsource-variable/jetbrains-mono/index.css";
 
 /*
   Palette: the colours of a geological survey map, not a product UI.
@@ -11,6 +13,7 @@
 :root {
   --paper: #e4e8e2;
   --paper-deep: #d6dcd4;
+  --card: #f1f4ef;
   --ink: #1d2b2e;
   --ink-soft: #4d5d5f;
   --rule: #a9b5b0;
@@ -21,6 +24,10 @@
   --security: #b04a86;
 
   --font: "Archivo Variable", "Zen Kaku Gothic New", system-ui, sans-serif;
+  /* Quotes, margin notes and the mark: the words that came from somewhere else. */
+  --serif: "Source Serif 4 Variable", "Zen Kaku Gothic New", Georgia, serif;
+  /* Dates, counts, tags and IDs: things a reader compares, so they line up. */
+  --mono: "JetBrains Mono Variable", ui-monospace, "SF Mono", Menlo, monospace;
   --gutter: clamp(1rem, 4vw, 3rem);
   --measure: 68ch;
 
@@ -100,6 +107,18 @@ p {
   font-size: 1.125rem;
   color: var(--ink-soft);
   max-width: var(--measure);
+}
+
+.kicker {
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.02em;
+  color: var(--ink-soft);
+}
+
+.num {
+  font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
 }
 
 .visually-hidden {

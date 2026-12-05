@@ -41,6 +41,7 @@ for (const e of result.events ?? []) {
     title_ja: e.title_ja,
     summary_en: e.summary_en,
     summary_ja: e.summary_ja,
+    ...(e.context_en && e.context_ja ? { context_en: e.context_en, context_ja: e.context_ja } : {}),
     ...(e.cve ? { cve: e.cve } : {}),
     source: e.source,
     evidence: e.evidence,
