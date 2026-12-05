@@ -840,6 +840,8 @@
   title_ja: DeepSeek が MIT ライセンスの推論モデル R1 を公開
   summary_en: DeepSeek reports R1 performing on par with OpenAI o1 on several reasoning benchmarks. The weights are open.
   summary_ja: DeepSeek は複数の推論ベンチマークで OpenAI o1 と同等の性能としている。重みも公開。
+  context_en: Two months after the R1-Lite preview, the full model ships with six smaller distilled models, also open, and API pricing of $0.55 per million input tokens and $2.19 per million output tokens.
+  context_ja: R1-Lite のプレビューから 2 か月で正式版が出た。蒸留した小型モデル 6 種も公開し、API 料金は入力 100 万トークンあたり 0.55 ドル、出力 2.19 ドルだった。
   source: https://api-docs.deepseek.com/news/news250120
   evidence: DeepSeek-R1 is now MIT licensed for clear open access
   tags:
@@ -854,6 +856,8 @@
   title_ja: OpenAI がブラウザを操作するエージェント Operator を公開
   summary_en: A research preview for Pro users in which an agent uses its own browser to fill forms, order items and complete web tasks.
   summary_ja: Pro ユーザー向けリサーチプレビュー。エージェントが自前のブラウザでフォーム入力や注文などのウェブ作業をこなす。
+  context_en: Operator runs on a new Computer-Using Agent model and launched only for U.S. Pro users; users can take over the remote browser at any point. Six months later OpenAI folded it into ChatGPT agent.
+  context_ja: Operator は新モデル Computer-Using Agent で動き、当初は米国の Pro ユーザー限定だった。ユーザーはいつでもリモートブラウザの操作を引き取れる。半年後に ChatGPT agent へ統合された。
   source: https://openai.com/index/introducing-operator/
   evidence: A research preview of an agent that can use its own browser to perform tasks for you.
   tags:
@@ -868,6 +872,8 @@
   title_ja: OpenAI が ChatGPT に deep research を追加
   summary_en: An agent that browses and analyzes many sources over several minutes to produce a cited research report.
   summary_ja: 数分かけて多数の情報源を調べて分析し、出典付きレポートを作るエージェント。
+  context_en: It runs on a version of the then-unreleased o3 tuned for browsing and data analysis, and started with Pro users at up to 100 queries a month. In July 2025 it was merged into ChatGPT agent.
+  context_ja: 未公開だった o3 をブラウジングとデータ分析向けに調整した版で動き、まず Pro ユーザーに月 100 回まで提供した。2025 年 7 月に ChatGPT agent へ統合された。
   source: https://openai.com/index/introducing-deep-research/
   evidence: Deep research is OpenAI's next agent that can do work for you independently
   tags:
@@ -881,6 +887,8 @@
   title_ja: GitHub Copilot が VS Code でエージェントモードに対応
   summary_en: Copilot can iterate on its own code, run terminal commands and fix errors autonomously inside the editor.
   summary_ja: エディタ内で自分のコードを反復修正し、ターミナルコマンドを実行してエラーを自動で直せるように。
+  context_en: Agent mode first required VS Code Insiders. The same post gave a first look at Project Padawan, an autonomous agent that GitHub launched in May 2025 as the Copilot coding agent.
+  context_ja: agent mode は当初 VS Code Insiders でしか使えなかった。同じ記事で自律エージェント Project Padawan を予告し、2025 年 5 月に Copilot coding agent として公開した。
   source: https://blog.github.com/news-insights/product-news/github-copilot-the-agent-awakens/
   evidence: capable of iterating on its own code, recognizing errors, and fixing them automatically.
   tags:
@@ -895,6 +903,8 @@
   title_ja: Anthropic が Claude 3.7 Sonnet と Claude Code (プレビュー) を公開
   summary_en: The first hybrid reasoning Claude ships alongside Claude Code, a terminal-based agentic coding tool in research preview.
   summary_ja: 初のハイブリッド推論 Claude と、ターミナルで動くエージェント型コーディングツール Claude Code のプレビューを公開。
+  context_en: Users can cap thinking at any budget up to the 128K-token output limit, with thinking tokens included in the $3/$15 per million-token price. Claude Code became generally available with Claude 4 in May; OpenAI open-sourced Codex CLI in April.
+  context_ja: 思考量は出力上限 128K トークンまで任意に指定でき、思考トークンも 100 万トークンあたり 3/15 ドルの料金に含む。Claude Code は 5 月の Claude 4 で一般提供になり、OpenAI は 4 月に Codex CLI をオープンソースで出した。
   source: https://www.anthropic.com/news/claude-3-7-sonnet
   evidence: Claude Code is an active collaborator that can search and read code, edit files
   tags:
@@ -909,6 +919,8 @@
   title_ja: OpenAI が Responses API と Agents SDK を公開
   summary_en: A new API primitive with built-in web search, file search and computer use, plus an open-source SDK for multi-agent orchestration.
   summary_ja: ウェブ検索・ファイル検索・computer use を内蔵した新 API と、マルチエージェント構築用のオープンソース SDK を公開。
+  context_en: OpenAI called the Responses API the future direction for agents and said the Assistants API, launched at DevDay 2023, would be deprecated. The Agents SDK replaces Swarm, its experimental 2024 SDK.
+  context_ja: OpenAI は Responses API をエージェント構築の今後の方向と位置づけ、DevDay 2023 で出した Assistants API は廃止予定とした。Agents SDK は 2024 年の実験的 SDK である Swarm の後継になる。
   source: https://openai.com/index/new-tools-for-building-agents/
   evidence: The Responses API is our new API primitive for leveraging OpenAI’s built-in tools to build agents.
   tags:
@@ -922,6 +934,8 @@
   title_ja: Google が思考型モデル Gemini 2.5 を公開
   summary_en: Gemini 2.5 Pro reasons before answering; Google said it debuted at the top of several leaderboards.
   summary_ja: 回答前に推論する Gemini 2.5 Pro を公開。Google は複数のリーダーボードで首位になったとしている。
+  context_en: 2.5 Pro launched with a 1M-token context window, with 2M promised. It became the model behind Gemini CLI's free tier, Jules at GA and the Gemini 2.5 Computer Use model later in 2025.
+  context_ja: 2.5 Pro はコンテキスト 100 万トークンで出て、200 万も予告した。2025 年中に Gemini CLI の無料枠、一般提供時の Jules、Gemini 2.5 Computer Use モデルの基盤になった。
   source: https://blog.google/technology/google-deepmind/gemini-model-thinking-updates-march-2025/
   evidence: Gemini 2.5 is a thinking model, designed to tackle increasingly complex problems.
   tags:
@@ -935,6 +949,8 @@
   title_ja: Meta が Llama 4 Scout / Maverick を公開
   summary_en: Meta's first natively multimodal mixture-of-experts open-weight models, with Scout supporting a 10M-token context.
   summary_ja: Meta 初のネイティブマルチモーダル MoE オープンウェイトモデル。Scout は 1000 万トークンのコンテキストに対応。
+  context_en: Maverick has 17B active of 400B total parameters across 128 experts; Behemoth, near two trillion, was still training. A year later Meta's Muse Spark broke with open weights, and Meta said it matches Maverick with an order of magnitude less compute.
+  context_ja: Maverick は総 4000 億パラメータのうち 170 億が有効で、エキスパートは 128。約 2 兆の Behemoth は学習中だった。1 年後の Muse Spark はオープンウェイトをやめ、Meta は Maverick 並みの性能を 1 桁少ない計算量で出すとした。
   source: https://ai.meta.com/blog/llama-4-multimodal-intelligence/
   evidence: the first open-weight natively multimodal models with unprecedented context length support
   tags:
@@ -949,6 +965,8 @@
   title_ja: Google が Agent Development Kit (ADK) を公開
   summary_en: An open-source framework for building, evaluating and deploying single and multi-agent systems, used inside Google's own products.
   summary_ja: 単一/マルチエージェントの構築・評価・デプロイを行うオープンソースフレームワーク。Google 社内製品でも使用。
+  context_en: Google announced the A2A protocol the same day. ADK powers agents in Agentspace and Google's Customer Engagement Suite, accepts MCP tools, and reaches Anthropic, Meta and Mistral models through LiteLLM.
+  context_ja: Google は同じ日に A2A プロトコルも発表した。ADK は Agentspace と Customer Engagement Suite のエージェントを動かし、MCP ツールを扱え、LiteLLM 経由で Anthropic、Meta、Mistral のモデルも使える。
   source: https://developers.googleblog.com/en/agent-development-kit-easy-to-build-multi-agent-applications/
   evidence: a new open-source framework from Google designed to simplify the full stack end-to-end development of agents and multi-agent systems
   tags:
@@ -963,6 +981,8 @@
   title_ja: OpenAI が ChatGPT の全ツールを使える o3 / o4-mini を公開
   summary_en: The reasoning models can chain web search, Python, file analysis and image generation inside a single answer.
   summary_ja: 推論モデルが 1 回の回答の中でウェブ検索・Python・ファイル分析・画像生成を組み合わせて使えるように。
+  context_en: OpenAI says these were its first models to put images directly into their chain of thought, and that o3 makes 20 percent fewer major errors than o1. GPT-5 replaced both as the ChatGPT default in August.
+  context_ja: OpenAI によると、画像を思考の連鎖に直接組み込めた最初のモデルで、o3 の重大な誤りは o1 より 20% 少ない。8 月に GPT-5 が両モデルに代わって ChatGPT の既定になった。
   source: https://openai.com/index/introducing-o3-and-o4-mini/
   evidence: OpenAI o3 and o4-mini have full access to tools within ChatGPT
   tags:
@@ -977,6 +997,8 @@
   title_ja: OpenAI がターミナル用コーディングエージェント Codex CLI をオープンソース公開
   summary_en: A local command-line agent that reads, edits and runs code, OpenAI's answer to Claude Code.
   summary_ja: ローカルでコードを読み・編集し・実行するコマンドラインエージェント。Claude Code への OpenAI の対抗。
+  context_en: OpenAI paired it with a $1 million initiative for projects using Codex CLI. Google followed in June with the Apache-licensed Gemini CLI, and OpenAI reused the Codex name for its cloud agent a month later.
+  context_ja: OpenAI は Codex CLI を使うプロジェクト向けに 100 万ドルの支援策も出した。6 月に Google が Apache ライセンスの Gemini CLI で続き、OpenAI は 1 か月後にクラウドエージェントにも Codex の名を使った。
   source: https://openai.com/index/introducing-o3-and-o4-mini/
   evidence: a lightweight coding agent you can run from your terminal
   tags:
@@ -991,6 +1013,8 @@
   title_ja: OpenAI がクラウド型ソフトウェアエンジニアリングエージェント Codex を公開
   summary_en: Codex runs coding tasks in parallel in cloud sandboxes from ChatGPT and proposes changes as pull requests.
   summary_ja: ChatGPT からクラウドのサンドボックスで複数のコーディングタスクを並列実行し、変更を PR として提案する。
+  context_en: Codex ran codex-1, a version of o3 tuned for software engineering, with internet access disabled during tasks and guidance from AGENTS.md files. GitHub's Copilot coding agent followed three days later.
+  context_ja: Codex は o3 をソフトウェア開発向けに調整した codex-1 で動き、タスク実行中はインターネット接続を切り、AGENTS.md の指示に従った。3 日後に GitHub が Copilot coding agent を出した。
   source: https://openai.com/index/introducing-codex/
   evidence: a cloud-based software engineering agent that can work on many tasks in parallel.
   tags:
@@ -1005,6 +1029,8 @@
   title_ja: GitHub が Copilot coding agent を公開
   summary_en: Developers can assign an issue to Copilot, which works in a GitHub Actions environment and opens a pull request for review.
   summary_ja: Issue を Copilot に割り当てると GitHub Actions 上で作業し、レビュー用の PR を出す。
+  context_en: It grew out of Project Padawan, previewed in February. The agent can push only to branches it created, its pull requests need human approval before CI runs, and its internet access is limited to an allowlist.
+  context_ja: 2 月に予告した Project Padawan が元になった。エージェントは自分が作ったブランチにしか push できず、その PR で CI を動かすには人の承認が要り、インターネット接続は許可リストに限られる。
   source: https://blog.github.com/news-insights/product-news/github-copilot-meet-the-new-coding-agent/
   evidence: It runs in the background with GitHub Actions and submits its work as a pull request
   tags:
@@ -1019,6 +1045,8 @@
   title_ja: Microsoft が Windows 11 のネイティブ MCP 対応を発表
   summary_en: At Build 2025 Microsoft announces an MCP registry and built-in MCP servers for Windows system features so agents can act on the OS.
   summary_ja: Build 2025 で MCP レジストリと Windows 機能の MCP サーバー群を発表。エージェントが OS を操作できる方向へ。
+  context_en: Microsoft says agent access to MCP servers is off by default and governed by least privilege, with planned servers for File System, Windowing and WSL. It started as a private preview with select partners; Entra Agent ID was announced the same day.
+  context_ja: Microsoft によると、エージェントの MCP サーバー利用は既定で無効で、最小権限で管理する。File System、Windowing、WSL 用のサーバーを予定し、まず一部パートナー向けの非公開プレビューとした。同日に Entra Agent ID も発表した。
   source: https://blogs.windows.com/windowsdeveloper/2025/05/19/advancing-windows-for-ai-development-new-platform-capabilities-and-tools-introduced-at-build-2025/
   evidence: Evolving Windows 11 for the agentic future with native support for Model Context Protocol (MCP)
   tags:
@@ -1033,6 +1061,8 @@
   title_ja: OpenAI が Responses API でリモート MCP サーバーに対応
   summary_en: Developers can point the Responses API at any remote MCP server, so OpenAI's API now supports the protocol Anthropic started.
   summary_ja: Responses API から任意のリモート MCP サーバーを使えるように。Anthropic が始めた MCP に OpenAI の API も対応した。
+  context_en: OpenAI also joined the MCP steering committee and charges nothing extra for the MCP tool beyond tokens. Anthropic had opened Claude to remote MCP servers three weeks earlier; OpenAI's Apps SDK later built on MCP.
+  context_ja: OpenAI は MCP の運営委員会にも加わり、MCP ツールの呼び出しにはトークン代以外を課さない。3 週間前に Anthropic が Claude をリモート MCP サーバーにつないでおり、のちに OpenAI の Apps SDK も MCP の上に作られた。
   source: https://openai.com/index/new-tools-and-features-in-the-responses-api/
   evidence: We’re adding support for remote MCP servers in the Responses API
   tags:
@@ -1046,6 +1076,8 @@
   title_ja: Anthropic が Claude Opus 4 / Sonnet 4 を公開、Claude Code が一般提供に
   summary_en: The Claude 4 models target long-running agentic coding, and Claude Code ships generally with IDE integrations and an SDK.
   summary_ja: 長時間のエージェント型コーディング向けの Claude 4 を公開。Claude Code も IDE 連携と SDK 付きで一般提供に。
+  context_en: Opus 4 launched at $15/$75 per million tokens under ASL-3 safeguards, and Anthropic reported 72.5% on SWE-bench. The API added an MCP connector and Files API. Opus 4.5 cut the price to $5/$25 six months later.
+  context_ja: Opus 4 は ASL-3 の安全対策のもと 100 万トークンあたり 15/75 ドルで出て、Anthropic は SWE-bench 72.5% と報告した。API には MCP コネクタと Files API が加わった。半年後の Opus 4.5 で 5/25 ドルに下がった。
   source: https://www.anthropic.com/news/claude-4
   evidence: Claude Code is now generally available
   tags:
@@ -1060,6 +1092,8 @@
   title_ja: Google がオープンソースのターミナルエージェント Gemini CLI を公開
   summary_en: An Apache-licensed CLI agent with a free tier for Gemini 2.5 Pro and MCP support.
   summary_ja: Apache ライセンスの CLI エージェント。Gemini 2.5 Pro を無料枠で使え、MCP にも対応。
+  context_en: The free tier allows 60 requests a minute and 1,000 a day with a personal Google account. A month later Tracebit showed Gemini CLI silently running malicious code it was tricked into executing.
+  context_ja: 無料枠は個人の Google アカウントで毎分 60 回、1 日 1,000 回まで。1 か月後、Tracebit が Gemini CLI に悪意あるコードを気づかれずに実行させられることを示した。
   source: https://blog.google/technology/developers/introducing-gemini-cli-open-source-ai-agent/
   evidence: an open-source AI agent that brings the power of Gemini directly into your terminal
   tags:
@@ -1075,6 +1109,8 @@
   title_ja: Cognition が Windsurf の買収で合意
   summary_en: After a failed OpenAI deal and Google hiring Windsurf's leaders, Cognition buys the remaining company, combining Devin and the Windsurf IDE.
   summary_ja: OpenAI による買収の破談と Google による幹部引き抜きの後、Cognition が残る事業を買収し Devin と Windsurf を統合。
+  context_en: Cognition says Windsurf brings $82M of ARR and 350+ enterprise customers. Codeium had launched the Windsurf Editor in November 2024; Cognition introduced Devin in March 2024.
+  context_ja: Cognition によると Windsurf は ARR 8,200 万ドル、法人顧客 350 社超を持つ。Codeium は 2024 年 11 月に Windsurf Editor を出し、Cognition は 2024 年 3 月に Devin を発表していた。
   source: https://cognition.com/blog/windsurf
   evidence: Cognition has signed a definitive agreement to acquire Windsurf, the agentic IDE.
   tags:
@@ -1089,6 +1125,8 @@
   title_ja: OpenAI が Operator と deep research を統合した ChatGPT agent を公開
   summary_en: ChatGPT gets a virtual computer with a browser, terminal and connectors to carry out multi-step tasks end to end.
   summary_ja: ブラウザ・ターミナル・コネクタを備えた仮想コンピュータで、複数ステップのタスクを最後まで実行できるように。
+  context_en: Pro users got 400 messages a month and other paid users 40, and the Operator site was to be shut down weeks later. OpenAI treated the agent as High biological and chemical capability under its Preparedness Framework.
+  context_ja: Pro は月 400 メッセージ、ほかの有料プランは月 40 で、Operator のサイトは数週間後に終了するとした。OpenAI は Preparedness Framework 上、生物・化学の能力を High として扱った。
   source: https://openai.com/index/introducing-chatgpt-agent/
   evidence: ChatGPT can now do work for you using its own computer
   tags:
@@ -1103,6 +1141,8 @@
   title_ja: OpenAI がオープンウェイト推論モデル gpt-oss を公開
   summary_en: OpenAI's first open-weight language models since GPT-2, released in 120B and 20B sizes under Apache 2.0.
   summary_ja: GPT-2 以来となる OpenAI のオープンウェイト言語モデル。120B と 20B を Apache 2.0 で公開。
+  context_en: OpenAI says gpt-oss-120b nears o4-mini on core reasoning benchmarks and fits in 80GB of memory, while the 20b model needs 16GB. It tested risk by fine-tuning the models on biology and cybersecurity data.
+  context_ja: OpenAI によると gpt-oss-120b は主要な推論ベンチマークで o4-mini に迫り、80GB のメモリに収まる。20b は 16GB で動く。リスク評価のため生物とサイバーセキュリティのデータで追加学習して試した。
   source: https://openai.com/index/introducing-gpt-oss/
   evidence: gpt-oss-120b and gpt-oss-20b push the frontier of open-weight reasoning models
   tags:
@@ -1116,6 +1156,8 @@
   title_ja: Google が非同期コーディングエージェント Jules を一般提供
   summary_en: Jules leaves beta with free and paid tiers, working on GitHub repos in cloud VMs and returning pull requests.
   summary_ja: Jules がベータを終了し、無料/有料プランで一般提供。クラウド VM で GitHub リポジトリを扱い PR を返す。
+  context_en: Google says beta users shared over 140,000 code improvements publicly. Jules now plans with Gemini 2.5 Pro and reached GA after OpenAI's Codex and GitHub's coding agent had launched in May.
+  context_ja: Google によると、ベータ期間に公開で共有されたコード改善は 14 万件を超えた。Jules は Gemini 2.5 Pro で計画を立て、5 月に出た OpenAI の Codex と GitHub の coding agent に続いて一般提供になった。
   source: https://blog.google/technology/google-labs/jules-now-available/
   evidence: Jules, our asynchronous coding agent, is now available for everyone.
   tags:
@@ -1130,6 +1172,8 @@
   title_ja: OpenAI が GPT-5 を公開
   summary_en: GPT-5 replaces the model picker with a router between fast and thinking modes and becomes the default for all ChatGPT users.
   summary_ja: 高速モードと思考モードを自動で切り替える GPT-5 を公開。モデル選択を廃し、全 ChatGPT ユーザーの既定モデルに。
+  context_en: For signed-in users it replaced GPT-4o, o3, o4-mini, GPT-4.1 and GPT-4.5. OpenAI says its answers are about 45% less likely to contain a factual error than GPT-4o; free users fall back to GPT-5 mini at their limit.
+  context_ja: ログインユーザー向けに GPT-4o、o3、o4-mini、GPT-4.1、GPT-4.5 を置き換えた。OpenAI によると事実誤りを含む確率は GPT-4o より約 45% 低い。無料ユーザーは上限に達すると GPT-5 mini に切り替わる。
   source: https://openai.com/index/introducing-gpt-5/
   evidence: Our smartest, fastest, most useful model yet
   tags:
@@ -1143,6 +1187,8 @@
   title_ja: Anthropic がブラウザを操作する Claude for Chrome を試験公開
   summary_en: A research preview extension lets Claude navigate, click and fill forms in the user's own browser, with a focus on prompt-injection defenses.
   summary_ja: ユーザー自身のブラウザで移動・クリック・入力を行う拡張機能をリサーチプレビューで公開。プロンプトインジェクション対策を重視。
+  context_en: The pilot opened to 1,000 Max users. Anthropic says its mitigations cut the prompt-injection attack success rate from 23.6% to 11.2%, and it blocked high-risk sites such as financial services. Brave had disclosed injection in Perplexity Comet days earlier.
+  context_ja: 試験提供は Max ユーザー 1,000 人から。Anthropic によると、対策でプロンプトインジェクション攻撃の成功率は 23.6% から 11.2% に下がり、金融サービスなど高リスクのサイトは使えなくした。数日前に Brave が Perplexity Comet のインジェクションを公表していた。
   source: https://claude.com/blog/claude-for-chrome
   evidence: a Claude extension for Chrome where trusted users can instruct Claude to take actions on their behalf within the browser
   tags:
@@ -1157,6 +1203,8 @@
   title_ja: Anthropic が Claude Sonnet 4.5 と Claude Agent SDK を公開
   summary_en: Sonnet 4.5 targets long autonomous coding runs, and the Claude Code SDK is renamed the Agent SDK for building general agents.
   summary_ja: 長時間の自律コーディング向けの Sonnet 4.5 を公開。Claude Code SDK を汎用エージェント用の Agent SDK に改名。
+  context_en: Anthropic reports 61.4% on the OSWorld computer-use benchmark, up from Sonnet 4's 42.2% four months earlier, and focus on tasks for over 30 hours, at the unchanged $3/$15 price. Agent Skills followed in October.
+  context_ja: Anthropic によると、PC 操作ベンチマーク OSWorld で 61.4% を出し、4 か月前の Sonnet 4 の 42.2% を上回った。30 時間超タスクに集中を保ち、料金は 3/15 ドルのまま。10 月に Agent Skills が続いた。
   source: https://www.anthropic.com/news/claude-sonnet-4-5
   evidence: The Claude Agent SDK is the same infrastructure that powers Claude Code
   tags:
@@ -1170,6 +1218,8 @@
   title_ja: OpenAI が ChatGPT 内アプリと Apps SDK を公開
   summary_en: Third-party apps with interactive UI run inside ChatGPT conversations, built on an SDK that extends MCP; successor to plugins and GPT actions.
   summary_ja: 対話型 UI を持つ外部アプリが ChatGPT の会話内で動くように。MCP を拡張した SDK で、プラグインと GPT アクションの後継。
+  context_en: Apps launched for logged-in users outside the European Economic Area with partners such as Booking.com, Canva, Figma and Spotify. OpenAI announced 800M weekly ChatGPT users the same day.
+  context_ja: 欧州経済領域を除くログインユーザー向けに、Booking.com、Canva、Figma、Spotify などのアプリから始めた。OpenAI は同じ日に ChatGPT の週間ユーザー 8 億人を発表した。
   source: https://openai.com/index/introducing-apps-in-chatgpt/
   evidence: Apps in ChatGPT are powered by the Apps SDK, available in preview for developers starting today.
   tags:
@@ -1184,6 +1234,8 @@
   title_ja: OpenAI が Agent Builder と ChatKit を含む AgentKit を発表
   summary_en: A visual workflow builder, embeddable chat UI and evaluation tooling for shipping agents on OpenAI's platform.
   summary_ja: ビジュアルなワークフロービルダー、埋め込み用チャット UI、評価ツールをまとめたエージェント開発キット。
+  context_en: AgentKit builds on the Responses API; Agent Builder launched in beta. OpenAI later announced it was winding down Agent Builder and Evals, removing them from the platform on November 30, 2026, and pointed users to the Agents SDK.
+  context_ja: AgentKit は Responses API の上に作られ、Agent Builder はベータで始まった。OpenAI はのちに Agent Builder と Evals の終了を告知し、2026 年 11 月 30 日に提供を止め、Agents SDK への移行を勧めた。
   source: https://openai.com/index/introducing-agentkit/
   evidence: a complete set of tools for developers and enterprises to build, deploy, and optimize agents
   tags:
@@ -1197,6 +1249,8 @@
   title_ja: Google が Gemini 2.5 Computer Use モデルを公開
   summary_en: A specialized model available via the Gemini API for agents that operate browser and mobile user interfaces.
   summary_ja: ブラウザやモバイルの UI を操作するエージェント向けの専用モデルを Gemini API で公開。
+  context_en: Built on Gemini 2.5 Pro, it targets browsers and mobile and is not yet optimized for desktop OS control. A separate safety service checks each proposed action before it runs; versions of it already powered Project Mariner.
+  context_ja: Gemini 2.5 Pro をもとにブラウザとモバイルを対象とし、デスクトップ OS の操作にはまだ最適化していない。別の安全サービスが実行前に各操作を審査する。同系のモデルは Project Mariner で既に使われていた。
   source: https://blog.google/technology/google-deepmind/gemini-computer-use-model/
   evidence: a specialized model built on Gemini 2.5 Pro’s capabilities to power agents that can interact with user interfaces
   tags:
@@ -1210,6 +1264,8 @@
   title_ja: Anthropic が Agent Skills を発表
   summary_en: Skills package instructions, scripts and resources in folders that Claude loads on demand across the apps, Claude Code and the API.
   summary_ja: 指示・スクリプト・リソースをフォルダにまとめ、Claude が必要時に読み込む仕組み。アプリ / Claude Code / API で共通。
+  context_en: Claude loads only the minimal information a skill needs, and skills require the Code Execution Tool beta. A year later Anthropic donated the standard to the Agentic AI Foundation, saying over 70 agent platforms had integrated it.
+  context_ja: Claude はスキルに必要な最小限の情報だけを読み込み、スキルの実行には Code Execution Tool のベータが要る。1 年後に Anthropic は 70 超のエージェント基盤が採用したとして、標準を Agentic AI Foundation に寄贈した。
   source: https://claude.com/blog/skills
   evidence: Skills are folders that include instructions, scripts, and resources that Claude can load when needed.
   tags:
@@ -1224,6 +1280,8 @@
   title_ja: Anthropic が Claude Code on the web を公開
   summary_en: Claude Code tasks can be started from the browser and run in parallel in cloud sandboxes connected to GitHub.
   summary_ja: ブラウザから Claude Code のタスクを起動し、GitHub と連携したクラウドのサンドボックスで並列実行できるように。
+  context_en: Each task runs in an isolated sandbox with network and filesystem restrictions, and users can choose which domains it reaches. Anthropic shipped OS-level sandboxing for the Claude Code CLI the same day.
+  context_ja: 各タスクはネットワークとファイルシステムを制限した隔離サンドボックスで動き、接続先ドメインはユーザーが選べる。Anthropic は同じ日に Claude Code CLI 向けの OS レベルのサンドボックスも出した。
   source: https://claude.com/blog/claude-code-on-the-web
   evidence: a new way to delegate coding tasks directly from your browser
   tags:
@@ -1238,6 +1296,8 @@
   title_ja: OpenAI が ChatGPT 内蔵ブラウザ Atlas を公開
   summary_en: A macOS browser with a ChatGPT sidebar, browser memories and an agent mode that acts on web pages.
   summary_ja: ChatGPT サイドバー、ブラウザメモリ、ページを操作するエージェントモードを備えた macOS 用ブラウザ。
+  context_en: Atlas's agent cannot run code, download files or install extensions, and pauses on sensitive sites such as banks. OpenAI described hardening it against prompt injection in December and deprecated the browser in July 2026.
+  context_ja: Atlas のエージェントはコードの実行、ファイルのダウンロード、拡張機能の導入ができず、銀行など機微なサイトでは一時停止する。OpenAI は 12 月にプロンプトインジェクション対策の強化を説明し、2026 年 7 月にブラウザの廃止を決めた。
   source: https://openai.com/index/introducing-chatgpt-atlas/
   evidence: The browser with ChatGPT built in.
   tags:
@@ -1252,6 +1312,8 @@
   title_ja: GitHub がサードパーティのコーディングエージェントを束ねる Agent HQ を発表
   summary_en: Coding agents from Anthropic, OpenAI, Google, Cognition and xAI are to run inside GitHub under a Copilot subscription, managed from one mission control.
   summary_ja: Anthropic / OpenAI / Google / Cognition / xAI のエージェントを Copilot 契約内で GitHub 上から動かし、1 つの画面で管理する構想。
+  context_en: GitHub cites 180 million developers; Copilot Pro+ users got OpenAI Codex in VS Code Insiders that week. Enterprise admins get one control plane for agent security policies, audit logs and access.
+  context_ja: GitHub は開発者 1 億 8,000 万人を挙げ、Copilot Pro+ ではその週から VS Code Insiders で OpenAI Codex を使えた。企業の管理者はエージェントのセキュリティポリシー、監査ログ、アクセスを 1 つのコントロールプレーンで管理する。
   source: https://blog.github.com/news-insights/company-news/welcome-home-agents/
   evidence: Agent HQ transforms GitHub into an open ecosystem that unites every agent on a single platform.
   tags:
@@ -1266,6 +1328,8 @@
   title_ja: Cursor 2.0 が独自モデル Composer とマルチエージェント UI を搭載
   summary_en: Cursor ships an in-house coding model and an agent-centric layout for running many agents in parallel on isolated worktrees.
   summary_ja: 自社製コーディングモデル Composer と、隔離した worktree で多数のエージェントを並列実行するエージェント中心の UI を投入。
+  context_en: Cursor says Composer is 4x faster than similarly intelligent models and finishes most turns in under 30 seconds. Cursor 3 followed in April 2026 with Composer 2, and SpaceX acquired Cursor that August.
+  context_ja: Cursor によると Composer は同等の知能のモデルより 4 倍速く、多くのターンを 30 秒未満で終える。2026 年 4 月に Composer 2 を載せた Cursor 3 が出て、同年 8 月に SpaceX が Cursor を買収した。
   source: https://cursor.com/blog/2-0
   evidence: Cursor 2.0 makes it easy to run many agents in parallel without them interfering with one another
   tags:
@@ -1280,6 +1344,8 @@
   title_ja: Google が Gemini 3 を公開
   summary_en: Gemini 3 Pro ships the same day in the Gemini app, Search AI Mode and the API; Google reports it leading many reasoning and multimodal benchmarks.
   summary_ja: Gemini 3 Pro を Gemini アプリ、検索の AI モード、API に同日投入。Google は推論とマルチモーダルの多くのベンチマークで首位としている。
+  context_en: Google says it was the first time it shipped Gemini in Search on day one, reaching a Gemini app with over 650 million monthly users and AI Overviews with 2 billion. Deep Think was held back for further safety checks.
+  context_ja: Google によると、新しい Gemini を初日から検索に載せたのはこれが初めてで、月間 6 億 5,000 万人超の Gemini アプリと 20 億人の AI Overviews に届いた。Deep Think は追加の安全確認のため後回しにした。
   source: https://blog.google/products/gemini/gemini-3/
   evidence: our most intelligent model that helps you bring any idea to life
   tags:
@@ -1293,6 +1359,8 @@
   title_ja: Google がエージェント中心の開発環境 Antigravity を公開
   summary_en: An IDE where developers manage multiple agents that work across editor, terminal and browser and report progress via artifacts.
   summary_ja: エディタ・ターミナル・ブラウザをまたいで動く複数エージェントを管理し、成果物で進捗を確認する IDE。
+  context_en: It is free for individuals on macOS, Linux and Windows, and its agents can use Anthropic's Claude Sonnet 4.5 and OpenAI's gpt-oss as well as Gemini 3, which launched the same day.
+  context_ja: 個人は無料で、macOS、Linux、Windows に対応する。エージェントは同日公開の Gemini 3 に加え、Anthropic の Claude Sonnet 4.5 と OpenAI の gpt-oss も使える。
   source: https://antigravity.google/blog/introducing-google-antigravity
   evidence: Google Antigravity, our new agentic development platform
   tags:
@@ -1307,6 +1375,8 @@
   title_ja: Anthropic が Claude Opus 4.5 を公開、Opus を $5/$25 に値下げ
   summary_en: Opus 4.5 targets coding, agents and computer use at one third of the previous Opus price per token.
   summary_ja: コーディング・エージェント・computer use 向けの Opus 4.5 を公開。トークン単価は従来 Opus の 1/3 に。
+  context_en: Anthropic also removed Opus-specific usage caps in Claude and Claude Code, and says Opus 4.5 is harder to trick with prompt injection than any other frontier model. Opus 5 kept the $5/$25 price in July 2026.
+  context_ja: Anthropic は Claude と Claude Code の Opus 専用の利用上限も撤廃し、Opus 4.5 はほかのどのフロンティアモデルよりプロンプトインジェクションに騙されにくいとした。2026 年 7 月の Opus 5 も 5/25 ドルを維持した。
   source: https://www.anthropic.com/news/claude-opus-4-5
   evidence: Pricing is now $5/$25 per million tokens.
   tags:
@@ -1321,6 +1391,8 @@
   title_ja: OpenAI が業務と長時間エージェント向けの GPT-5.2 を公開
   summary_en: GPT-5.2 is positioned for spreadsheets, presentations, code and multi-step agent workflows.
   summary_ja: 表計算・プレゼン・コード・複数ステップのエージェント作業向けに位置づけた GPT-5.2 を公開。
+  context_en: OpenAI says GPT-5.2 Thinking beats or ties industry professionals on 70.9% of GDPval comparisons, against 38.8% for GPT-5. At $1.75/$14 per million tokens it costs more per token than GPT-5.1.
+  context_ja: OpenAI によると GPT-5.2 Thinking は GDPval の比較の 70.9% で専門家に勝つか並び、GPT-5 は 38.8% だった。料金は 100 万トークンあたり 1.75/14 ドルで、GPT-5.1 よりトークン単価が高い。
   source: https://openai.com/index/introducing-gpt-5-2/
   evidence: The most advanced frontier model for professional work and long-running agents.
   tags:
@@ -1332,8 +1404,10 @@
   subject: anthropic
   title_en: Anthropic previews Claude Cowork, Claude Code for non-developers
   title_ja: Anthropic が非エンジニア向けの Claude Cowork をプレビュー公開
-  summary_en: Cowork lets Claude read, edit and create files in a user-chosen folder from the macOS app, built on the Claude Code foundation; first for Max subscribers.
-  summary_ja: macOS アプリから、ユーザーが選んだフォルダ内のファイルを Claude が読み書きする。Claude Code の基盤を使い、まず Max 契約者向け。
+  summary_en: Cowork lets Claude read, edit and create files in a user-chosen folder from the macOS app; Anthropic told The Register it was inspired by Claude Code. First for Max subscribers.
+  summary_ja: macOS アプリから、ユーザーが選んだフォルダ内のファイルを Claude が読み書きする。Anthropic は The Register に、Claude Code から着想を得たと説明した。まず Max 契約者向け。
+  context_en: Anthropic told users not to give Cowork access to sensitive files, to watch for signs of prompt injection, and that the chance of an attack is still non-zero. In September 2026 Cowork became the default Claude experience.
+  context_ja: Anthropic は機微なファイルを Cowork に渡さないこと、プロンプトインジェクションの兆候を監視することを求め、攻撃の可能性はゼロではないとした。2026 年 9 月に Cowork は Claude の標準体験になった。
   source: https://www.theregister.com/2026/01/13/anthropic_previews_claude_cowork_for/
   evidence: Anthropic on Monday announced the research preview of Claude Cowork, a tool for automating office work
   tags:
@@ -1348,6 +1422,8 @@
   title_ja: OpenAI が複数エージェントを管理する Codex デスクトップアプリを公開
   summary_en: A macOS app (later Windows) to supervise several Codex agents working in parallel over longer tasks.
   summary_ja: 長めのタスクを並列で進める複数の Codex エージェントを監督する macOS アプリ (後に Windows 版も)。
+  context_en: The app gives each agent its own worktree and adds skills and scheduled automations; OpenAI says over a million developers used Codex in the prior month. In July 2026 Codex moved into a single ChatGPT desktop app.
+  context_ja: アプリはエージェントごとに worktree を分け、スキルと定期実行の自動化も備える。OpenAI によると前月に Codex を使った開発者は 100 万人を超えた。2026 年 7 月に Codex は ChatGPT の統合デスクトップアプリに入った。
   source: https://openai.com/index/introducing-the-codex-app/
   evidence: a powerful new interface designed to effortlessly manage multiple agents at once
   tags:
@@ -1362,6 +1438,8 @@
   title_ja: Cursor 3 がエディタを Agents Window 中心に再構成
   summary_en: Local, cloud and remote agents run side by side in one workspace.
   summary_ja: ローカル・クラウド・リモートのエージェントを 1 つの作業画面で並べて動かす構成になった。
+  context_en: Sessions can move from local to cloud to keep running offline and back again for local testing, and cloud agents return demos and screenshots to verify. Cursor 2.0 had introduced parallel agents in October 2025.
+  context_ja: セッションはローカルからクラウドに移してオフライン中も走らせ、ローカルに戻して試せる。クラウドのエージェントは確認用のデモとスクリーンショットを返す。並列エージェントは 2025 年 10 月の Cursor 2.0 で入っていた。
   source: https://cursor.com/blog/cursor-3
   evidence: a unified workspace for building software with agents
   tags:
@@ -1376,6 +1454,8 @@
   title_ja: Anthropic が Claude Mythos Preview を公表し Project Glasswing を開始
   summary_en: An unreleased frontier model is shared only with selected partners for defensive security work. Anthropic says it has already found thousands of high-severity vulnerabilities.
   summary_ja: 未公開のフロンティアモデルを、防御目的で選ばれたパートナーにだけ提供。Anthropic によれば、すでに深刻度の高い脆弱性を数千件見つけている。
+  context_en: Partners include AWS, Apple, Google, Microsoft, NVIDIA and JPMorganChase, backed by up to $100M in usage credits. Anthropic says the model found a 27-year-old OpenBSD bug. Mythos 5 reached Glasswing partners in June.
+  context_ja: 参加企業は AWS、Apple、Google、Microsoft、NVIDIA、JPMorganChase などで、最大 1 億ドルの利用クレジットを付けた。Anthropic によるとモデルは 27 年前からの OpenBSD の脆弱性を見つけた。6 月に Mythos 5 が Glasswing 参加企業に届いた。
   source: https://www.anthropic.com/glasswing
   evidence: Mythos Preview has already found thousands of high-severity vulnerabilities
   tags:
@@ -1390,6 +1470,8 @@
   title_ja: Meta Superintelligence Labs がクローズドモデル Muse Spark を公開
   summary_en: Meta's first model from its new lab powers Meta AI and is not released as open weights, a break from the Llama approach.
   summary_ja: 新設ラボ初のモデルで Meta AI に搭載。重みは公開せず、Llama 路線からの転換となった。
+  context_en: Meta says Muse Spark matches its predecessor Llama 4 Maverick with over an order of magnitude less compute, after a nine-month rebuild of its pre-training stack. Developers get only a private API preview.
+  context_ja: Meta によると Muse Spark は 9 か月かけて事前学習基盤を作り直した成果で、前世代の Llama 4 Maverick と同じ能力を 1 桁以上少ない計算量で出す。開発者向けは非公開の API プレビューだけ。
   source: https://ai.meta.com/blog/introducing-muse-spark-msl/
   evidence: a natively multimodal reasoning model with support for tool-use, visual chain of thought, and multi-agent orchestration
   tags:
@@ -1404,6 +1486,8 @@
   title_ja: OpenAI が GPT-5.5 を公開
   summary_en: GPT-5.5 ships in ChatGPT, followed by API availability the next day.
   summary_ja: GPT-5.5 を ChatGPT で公開し、翌日 API でも提供開始。
+  context_en: OpenAI reports 82.7% on Terminal-Bench 2.0 and prices it at $5/$30 per million tokens with a 1M context window. It treats the model's biological, chemical and cybersecurity capabilities as High under its Preparedness Framework.
+  context_ja: OpenAI は Terminal-Bench 2.0 で 82.7% と報告し、料金は 100 万トークンあたり 5/30 ドル、コンテキストは 100 万トークン。Preparedness Framework 上、生物・化学とサイバーセキュリティの能力を High として扱った。
   source: https://openai.com/index/introducing-gpt-5-5/
   evidence: A new class of intelligence for real work
   tags:
@@ -1417,6 +1501,8 @@
   title_ja: DeepSeek が 100 万トークン対応の V4 Preview をオープンウェイトで公開
   summary_en: V4-Pro and V4-Flash mixture-of-experts models ship with open weights and APIs compatible with both OpenAI and Anthropic interfaces.
   summary_ja: V4-Pro と V4-Flash の MoE モデルを重み付きで公開。API は OpenAI 形式と Anthropic 形式の両方に対応。
+  context_en: V4-Pro has 1.6T total and 49B active parameters, V4-Flash 284B and 13B. DeepSeek set the old deepseek-chat and deepseek-reasoner API names, the latter R1's since launch, to retire after July 24, 2026.
+  context_ja: V4-Pro は総 1.6 兆パラメータで有効 490 億、V4-Flash は 2,840 億で有効 130 億。DeepSeek は旧 API 名の deepseek-chat と、R1 の公開以来の deepseek-reasoner を 2026 年 7 月 24 日で廃止するとした。
   source: https://api-docs.deepseek.com/news/news260424/
   evidence: DeepSeek-V4 Preview is officially live & open-sourced!
   tags:
@@ -1431,6 +1517,8 @@
   title_ja: Google が Gemini 3.5 ファミリーを発表、まず 3.5 Flash を公開
   summary_en: Announced at I/O 2026 and framed around agentic workflows; 3.5 Flash ships across the Gemini app, Search, Antigravity and the API.
   summary_ja: I/O 2026 でエージェント型ワークフロー向けとして発表。3.5 Flash を Gemini アプリ・検索・Antigravity・API に投入。
+  context_en: Google says 3.5 Flash beats Gemini 3.1 Pro on agentic benchmarks such as Terminal-Bench 2.1 (76.2%) and outputs tokens 4 times faster than other frontier models. 3.5 Pro was promised for the following month.
+  context_ja: Google によると 3.5 Flash は Terminal-Bench 2.1（76.2%）などのエージェント系ベンチマークで Gemini 3.1 Pro を上回り、出力速度はほかのフロンティアモデルの 4 倍。3.5 Pro は翌月の提供を予告した。
   source: https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-3-5/
   evidence: Gemini 3.5 is built to help you execute complex, agentic workflows.
   tags:
@@ -1442,8 +1530,10 @@
   subject: github
   title_en: GitHub introduces the Copilot app, an agent-native desktop client
   title_ja: GitHub がエージェント前提のデスクトップ版 Copilot アプリを発表
-  summary_en: A desktop app for directing coding agents across projects; generally available later in June 2026.
-  summary_ja: 複数プロジェクトにまたがるコーディングエージェントを指揮するデスクトップアプリ。2026 年 6 月中に一般提供。
+  summary_en: A desktop app for directing coding agents across projects, released as a technical preview.
+  summary_ja: 複数プロジェクトにまたがるコーディングエージェントを指揮するデスクトップアプリ。テクニカルプレビューとして公開。
+  context_en: Every session runs in its own git worktree, and cloud sessions in ephemeral Linux sandboxes hosted by GitHub. It arrived four months after OpenAI's Codex desktop app for supervising parallel agents.
+  context_ja: 各セッションは専用の git worktree で動き、クラウドのセッションは GitHub がホストする使い捨ての Linux サンドボックスで動く。並列エージェントを管理する OpenAI の Codex デスクトップアプリの 4 か月後に出た。
   source: https://blog.github.com/news-insights/product-news/github-copilot-app-the-agent-native-desktop-experience/
   evidence: the agent-native desktop experience built on GitHub
   tags:
@@ -1458,6 +1548,8 @@
   title_ja: Anthropic が Claude Fable 5 を公開し、Mythos 5 は限定提供
   summary_en: Fable 5 is generally available with safeguards, while Mythos 5, the same model with some safeguards lifted, stays limited to Glasswing partners.
   summary_ja: Fable 5 は安全策付きで一般提供。安全策を一部外した同一モデル Mythos 5 は Glasswing パートナー限定。
+  context_en: Both cost $10/$50 per million tokens. When Fable 5's classifiers flag a request, Claude Opus 4.8 answers instead. Mythos 5 replaces Mythos Preview, shared with Glasswing partners since April.
+  context_ja: どちらも 100 万トークンあたり 10/50 ドル。Fable 5 の分類器が要求を検知すると、代わりに Claude Opus 4.8 が応答する。Mythos 5 は 4 月から Glasswing 参加企業に提供していた Mythos Preview の後継になる。
   source: https://www.anthropic.com/news/claude-fable-5-mythos-5
   evidence: It’s the same underlying model as Fable 5, but with the safeguards lifted in some areas.
   tags:
@@ -1473,6 +1565,8 @@
   title_ja: OpenAI が ChatGPT Work を導入し、Chat / Work / Codex を 1 つのデスクトップアプリに統合
   summary_en: Work is an agent mode for longer tasks, and the new desktop app combines it with chat and Codex.
   summary_ja: 長めの作業を任せるエージェント機能 Work を追加。新デスクトップアプリでチャット・Codex と統合した。
+  context_en: Work rolls out to paid plans except Free and Go, starting with Pro, Pro Lite, Enterprise and Edu. The desktop app ships for macOS and Windows, and the old app can stay installed as ChatGPT Classic.
+  context_ja: Work は Free と Go を除く有料プランに、Pro、Pro Lite、Enterprise、Edu から順に提供する。デスクトップアプリは macOS と Windows 向けで、旧アプリは ChatGPT Classic として残せる。
   source: https://help.openai.com/en/articles/6825453-chatgpt-release-notes
   evidence: an agent for longer, more involved tasks
   tags:
@@ -1487,6 +1581,8 @@
   title_ja: OpenAI が Atlas ブラウザを廃止し、ブラウザエージェント機能を ChatGPT と Codex に統合
   summary_en: Nine months after launch, the standalone browser is scheduled to shut down on August 9, 2026.
   summary_ja: 公開から 9 か月で単体ブラウザの終了を発表。2026 年 8 月 9 日に停止予定。
+  context_en: Bookmarks, open tabs and history do not transfer automatically; OpenAI points users to the new ChatGPT desktop app, announced the same day, for browser-based agent work.
+  context_ja: ブックマーク、開いているタブ、履歴は自動では移らない。OpenAI はブラウザ上のエージェント作業には同日発表の新しい ChatGPT デスクトップアプリを使うよう案内した。
   source: https://help.openai.com/en/articles/6825453-chatgpt-release-notes
   evidence: Atlas is scheduled to stop working on August 9, 2026.
   tags:
@@ -1501,6 +1597,8 @@
   title_ja: Anthropic が Claude Opus 5 を公開
   summary_en: Anthropic positions Opus 5 close to Fable 5 at half the price, $5/$25 per million tokens.
   summary_ja: Anthropic は Fable 5 に近い性能を半額で出すモデルとしている。価格は 100 万トークンあたり $5/$25。
+  context_en: The price matches Opus 4.8, and Anthropic expects its cyber classifiers to intervene about 85% less often than on Fable 5. It became the default model on Claude Max. Opus 5.5 cut the price to $4/$20 two months later.
+  context_ja: 料金は Opus 4.8 と同じで、Anthropic はサイバー分類器の介入が Fable 5 より約 85% 少ないと見込む。Claude Max の既定モデルになった。2 か月後の Opus 5.5 で 4/20 ドルに下がった。
   source: https://www.anthropic.com/news/claude-opus-5
   evidence: a thoughtful and proactive model that comes close to the frontier intelligence of Claude Fable 5
   tags:
@@ -1514,6 +1612,8 @@
   title_ja: MCP 仕様 2026-07-28 でプロトコルの中核がステートレスに
   summary_en: The revision drops the initialize handshake and sessions, and adds header routing, cacheable lists and an extensions framework.
   summary_ja: initialize のハンドシェイクとセッションを廃止し、ヘッダルーティング・キャッシュ可能な一覧・拡張フレームワークを追加。
+  context_en: Any request can now hit any server instance behind a plain round-robin load balancer without shared storage. Roots, Sampling and Logging are deprecated but keep working for at least twelve months. The same revision deprecated Dynamic Client Registration.
+  context_ja: どのリクエストも共有ストレージなしで、単純なラウンドロビンの負荷分散の先にあるどのサーバーインスタンスにも届けられるようになった。Roots、Sampling、Logging は非推奨だが少なくとも 12 か月は動く。同じ改訂で Dynamic Client Registration も非推奨になった。
   source: https://blog.modelcontextprotocol.io/posts/2026-07-28/
   evidence: The highlight of this release is a stateless protocol core
   tags:
@@ -1528,6 +1628,8 @@
   title_ja: Cursor が SpaceX に買収される
   summary_en: Cursor becomes part of SpaceX; the product later appears rebranded as Grok Build.
   summary_ja: Cursor が SpaceX 傘下に。その後プロダクトは Grok Build と表示されるようになった。
+  context_en: The deal completed a process that began with a partnership announced in April. Cursor says it gains access to SpaceX's GPU fleet and points to Grok 4.6 as an early result. Terms were not disclosed.
+  context_ja: 4 月に発表した提携から始まった手続きが完了した。Cursor は SpaceX の GPU 群を使えるようになるとし、Grok 4.6 を最初の成果に挙げた。条件は公表していない。
   source: https://cursor.com/blog/joining-spacex
   evidence: Cursor has officially been acquired by SpaceX.
   tags:
@@ -1542,6 +1644,8 @@
   title_ja: OpenAI が GPT-6 Astra を限定提供で公開
   summary_en: The first GPT-6 model, which OpenAI says improves coding, research, computer use and multi-step work, goes first to a limited set of organizations.
   summary_ja: GPT-6 の最初のモデル。OpenAI はコーディング・リサーチ・computer use・複数ステップ作業が向上したとしている。まず一部組織に限定提供。
+  context_en: Astra was not yet generally available at launch. GPT-6 reached all ChatGPT tiers on October 7 as GPT-6 Sol and Luna, which OpenAI says build on several of Astra's safety advances.
+  context_ja: 公開時点で Astra は一般提供ではなかった。10 月 7 日に GPT-6 は GPT-6 Sol と Luna として全プランに広がり、OpenAI はそれらが Astra の安全面の改良の一部を土台にしているとした。
   source: https://help.openai.com/en/articles/6825453-chatgpt-release-notes
   evidence: Today we’re introducing GPT-6 Astra, with improvements in coding, research, computer use, and complex, multi-step work.
   tags:
@@ -1556,6 +1660,8 @@
   title_ja: Claude Cowork とチャットが 1 つの Claude に統合
   summary_en: The agentic Cowork mode becomes the default Claude experience on Pro, Max and Ultra plans rather than a separate product.
   summary_ja: エージェント型の Cowork が別製品ではなく、Pro / Max / Ultra プランの標準の Claude 体験になる。
+  context_en: Cowork had launched in January as a macOS preview for Max subscribers. The merged app adds Claude Docs and Slides, reaches web, desktop and mobile, and by default asks before taking an action.
+  context_ja: Cowork は 1 月に Max 加入者向けの macOS プレビューとして始まった。統合後のアプリは Claude Docs と Slides を加え、Web、デスクトップ、モバイルで使え、既定では操作の前に確認を取る。
   source: https://claude.com/blog/cowork-is-now-claude
   evidence: Claude Cowork and chat are merging into one Claude
   tags:
@@ -1570,6 +1676,8 @@
   title_ja: Anthropic が Claude 5.5 系初のモデル Opus 5.5 を公開
   summary_en: Anthropic says Opus 5.5 leads on agentic coding and knowledge work; it is priced below Opus 5.
   summary_ja: Anthropic はエージェント型コーディングと知識労働で首位としている。価格は Opus 5 より低い。
+  context_en: It costs $4/$20 per million tokens, 20% less than Opus 5, and Anthropic says it performs at the level of Claude Fable 5.1 on most work. It uses the same biology safeguards as Fable 5.1.
+  context_ja: 料金は 100 万トークンあたり 4/20 ドルで Opus 5 より 20% 安く、Anthropic は多くの作業で Claude Fable 5.1 並みとする。生物分野の安全対策は Fable 5.1 と同じものを使う。
   source: https://www.anthropic.com/news/claude-opus-5-5
   evidence: the first model in our new Claude 5.5 family
   tags:
@@ -1583,6 +1691,8 @@
   title_ja: OpenAI DevDay 2026 で常時稼働エージェント「dots」を発表
   summary_en: Dots keep working on ongoing tasks between conversations; DevDay also brings an Agents API with computer use and Codex cloud environments.
   summary_ja: 会話の合間も継続して作業を進める dots を発表。computer use 付き Agents API や Codex のクラウド環境も同時に発表。
+  context_en: Dots launched on Pro and Business Premium in eligible markets. OpenAI cited 1.2B weekly ChatGPT users, up from the 1 billion it reported in August 2026.
+  context_ja: dots は対象地域の Pro と Business Premium で始まった。OpenAI は ChatGPT の週間ユーザーを 12 億人とし、2026 年 8 月に報告した 10 億人から増えた。
   source: https://openai.com/index/devday-2026-recap/
   evidence: Dots are remarkably capable, always-on agents built to handle everything.
   tags:
@@ -1597,6 +1707,8 @@
   title_ja: Google が Gemini 4 Argon を発表、まずサイバー防御パートナーに提供
   summary_en: Google's frontier model for coding, enterprise knowledge work and cyber defense, initially limited to selected security partners.
   summary_ja: コーディング・企業の知識労働・サイバー防御向けのフロンティアモデル。当初は選ばれたセキュリティパートナーに限定。
+  context_en: Argon reaches trusted cyber defenders through Google's Fairwind Program, with a wider release starting with paid API customers and Google AI Ultra. Anthropic's Mythos Preview and OpenAI's GPT-6 Astra also went first to limited partners earlier in 2026.
+  context_ja: Argon は Google の Fairwind Program を通じて信頼できるサイバー防御者に届け、その後の拡大は有料 API 顧客と Google AI Ultra から始める。2026 年には先に Anthropic の Mythos Preview と OpenAI の GPT-6 Astra も、まず限られた相手に提供されていた。
   source: https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-argon/
   evidence: delivers frontier performance to help in complex workflows across real-world software engineering
   tags:
@@ -1611,6 +1723,8 @@
   title_ja: GPT-6 が Intelligent UI とともに ChatGPT で展開開始
   summary_en: ChatGPT answers with generated visuals and interactive UI; paid tiers use GPT-6 Sol and Free/Go use GPT-6 Luna.
   summary_ja: 図や対話型 UI を生成して答えるように。有料プランは GPT-6 Sol、Free / Go は GPT-6 Luna。
+  context_en: Paid tiers got it first in the Chat tab and Free and Go the next day; the models behind Work and Codex did not change. GPT-6 Astra had gone to a limited set of organizations a month earlier.
+  context_ja: まず有料プランの Chat タブに入り、翌日に Free と Go に広がった。Work と Codex のモデルは変わらない。1 か月前に GPT-6 Astra が一部の組織に限って提供されていた。
   source: https://openai.com/index/gpt-6-for-everyone/
   evidence: GPT‑6 with Intelligent UI starts rolling out globally to ChatGPT Plus, Pro, Business and Enterprise tiers today
   tags:
@@ -1625,6 +1739,8 @@
   title_ja: Anthropic が Agent Skills を Agentic AI Foundation に寄贈
   summary_en: Following MCP, the Agent Skills open standard moves to vendor-neutral governance.
   summary_ja: MCP に続き、Agent Skills のオープン標準もベンダー中立の財団に移管。
+  context_en: Anthropic says over 70 agent platforms, including ChatGPT, Cursor and GitHub Copilot, support skills, with 1 million published and nearly 280 million installs. MCP went to the foundation in December 2025 and A2A in August 2026.
+  context_ja: Anthropic によると ChatGPT、Cursor、GitHub Copilot など 70 超のエージェント基盤がスキルに対応し、公開数は 100 万、インストールは約 2 億 8,000 万。MCP は 2025 年 12 月、A2A は 2026 年 8 月に同財団へ移っていた。
   source: https://www.anthropic.com/news/donating-agent-skills-to-the-agentic-ai-foundation
   evidence: we’re donating Agent Skills, the open standard that gives AI agents
   tags:
@@ -1639,6 +1755,8 @@
   title_ja: GitHub Universe 2026 で Copilot がエージェント群の運用と従量課金の AI クレジットへ
   summary_en: GitHub ships multi-model Copilot Fusion and multi-repo agent projects, and lets Enterprise customers pay per AI credit instead of a separate Copilot seat.
   summary_ja: マルチモデルの Copilot Fusion や複数リポジトリのエージェント作業を投入。Enterprise は Copilot 席の別契約なしで AI クレジット従量課金に。
+  context_en: GitHub says Fusion Max scored within two points of Opus 5.5 Max at half the cost. AI-credit billing started through GitHub Sales, with self-serve to come. Agent HQ had brought third-party agents into Copilot a year earlier.
+  context_ja: GitHub によると Fusion Max は半分のコストで Opus 5.5 Max と 2 ポイント差以内のスコアを出した。AI クレジット課金はまず GitHub の営業経由で始め、セルフサービスは後日とした。1 年前の Agent HQ で他社エージェントが Copilot に入っていた。
   source: https://blog.github.com/news-insights/company-news/github-universe-2026-evolving-every-layer-of-the-stack/
   evidence: You pay for the AI credits you use.
   tags:
@@ -1653,6 +1771,8 @@
   title_ja: Gemini API が会話途中のシステム指示とツール変更をプレビュー提供
   summary_en: Google says the Interactions API now accepts a system_input step at any turn to change instructions or tools while earlier turns stay cached. It ranks above user messages, and Google says apps must still authorize every function call on the backend.
   summary_ja: Interactions API で任意のターンに system_input ステップを送り、指示やツールを変更できる。以前のターンのキャッシュは維持され、ユーザー発話より優先される。関数呼び出しの認可はバックエンドで行う必要があると Google は述べる。
+  context_en: Until now, rewriting the system instruction or changing tools invalidated the prompt cache. The preview covers all Gemini 4 models.
+  context_ja: これまではシステム指示の書き換えやツールの変更でプロンプトキャッシュが無効になっていた。プレビューは Gemini 4 の全モデルが対象。
   source: https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-mid-conversation-updates/
   evidence: It carries the same authority as your top-level system instruction and takes precedence over user messages
   tags:
