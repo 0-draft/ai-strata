@@ -34,6 +34,7 @@ For each entry you keep:
   script checks it; an entry whose phrase is not in the text is dropped.
 - `date` is the publication or release date the page states (YYYY-MM-DD). If
   the page gives only a month, use day 01 and set `date_precision` to `month`.
+  A working-group adoption is dated by the posting of the WG draft's -00.
 - `title_en` is one plain line saying what changed. No adjectives such as
   "major", "groundbreaking", "game-changing". No colon-subtitle constructions
   unless it is a version label.

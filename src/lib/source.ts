@@ -109,13 +109,17 @@ export const SOURCE_KINDS: readonly SourceKind[] = ["company", "standard", "advi
 
 export function sourceKind(url: string): SourceKind {
   const h = host(url);
+  // CISA alerts and advisories are vulnerability records, not guidance.
+  if (h === "cisa.gov" && /\/(news-events\/(alerts|cybersecurity-advisories|ics-advisories)|known-exploited-vulnerabilities)/.test(url)) return "advisory";
   if (BY_HOST.has(h)) return BY_HOST.get(h)!;
   // github.com/advisories and GHSA pages are advisories; other GitHub pages are the company's own.
   if (h === "github.com" && /\/(advisories|security\/advisories)\//.test(url)) return "advisory";
   // The protocol projects' own repositories are the project, not a company.
   if (h === "github.com" && /^https?:\/\/github\.com\/(a2aproject|modelcontextprotocol)\//.test(url)) return "standard";
-  for (const [k, v] of BY_HOST) if (h.endsWith(`.${k}`)) return v;
-  return "company";
+  // Longest matching parent wins, so services.nvd.nist.gov is an advisory, not nist.gov.
+  let best: [string, SourceKind] | undefined;
+  for (const [k, v] of BY_HOST) if (h.endsWith(`.${k}`) && (!best || k.length > best[0].length)) best = [k, v];
+  return best?.[1] ?? "company";
 }
 
 export const SOURCE_KIND_LABEL: Record<SourceKind, Record<Lang, string>> = {
