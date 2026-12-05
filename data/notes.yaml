@@ -23,8 +23,8 @@
   ja: OpenAI の DevDay で GPTs と Assistants API が出る。Bard Extensions が間接プロンプトインジェクションでチャット履歴を漏らせることが示され、OAuth WG はサービスからサービスへ ID を引き継ぐための 2 つのドラフト、Transaction Tokens と Identity Chaining を採択する。
 
 - quarter: 2024-Q1
-  en: 'Six of the fifteen entries are security, and most sit in the plumbing around models rather than in them: plugin OAuth flaws that allowed account takeover, malicious model files on Hugging Face, exposed Ray clusters. The IETF charters WIMSE for workload identity.'
-  ja: 15 件のうち 6 件がセキュリティで、その多くはモデルそのものではなく周りの配管にある。アカウント乗っ取りにつながるプラグインの OAuth の欠陥、Hugging Face 上の悪意あるモデルファイル、外部に晒された Ray クラスター。IETF は workload identity のために WIMSE を設立する。
+  en: 'Six of the fifteen entries are security, and three of them sit in the plumbing around models rather than in them: plugin OAuth flaws that allowed account takeover, malicious model files on Hugging Face, exposed Ray clusters. The IETF charters WIMSE for workload identity.'
+  ja: 15 件のうち 6 件がセキュリティで、うち 3 件はモデルそのものではなく周りの配管にある。アカウント乗っ取りにつながるプラグインの OAuth の欠陥、Hugging Face 上の悪意あるモデルファイル、外部に晒された Ray クラスター。IETF は workload identity のために WIMSE を設立する。
 
 - quarter: 2024-Q2
   en: 'Products has its fullest quarter so far, ten entries: GPT-4o, Claude 3.5 Sonnet with Artifacts, Apple Intelligence, Copilot Workspace. Claude tool use becomes generally available, while no agent-auth entry is recorded.'

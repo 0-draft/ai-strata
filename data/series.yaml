@@ -335,8 +335,8 @@
   title_ja: 生成 AI サービスを使ったことがある日本の個人の割合
   unit: "%"
   source_name: MIC Information and Communications White Paper (総務省 情報通信白書)
-  note_en: Survey fiscal year. The FY2025 survey added 15–19 year-olds (58.8% overall); the value plotted is the 20-and-over figure, matching earlier years.
-  note_ja: 調査年度ごとの値。2025 年度調査から 15〜19 歳が加わった (全体では 58.8%)。前年までと揃えるため 20 歳以上の値を使った。
+  note_en: Survey fiscal year. The FY2025 value is the 20-and-over figure (58.8% with the newly added 15–19 year-olds). The FY2023 and FY2024 values come from the 2025 white paper, which does not state their age base; FY2023 asked about "generative AI" rather than "any generative AI service".
+  note_ja: 調査年度ごとの値。2025 年度は 20 歳以上の値 (新たに加わった 15〜19 歳を含めると 58.8%)。2023・2024 年度の値は令和 7 年版によるもので、対象年齢は書かれていない。2023 年度の設問は「何らかの生成AIサービス」ではなく「生成AI」。
   points:
     - date: 2023-01-01
       date_precision: year

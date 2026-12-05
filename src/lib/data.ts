@@ -178,7 +178,8 @@ function loadEvents(p: Problems, today: string): StrataEvent[] {
       if (e.source_kind !== undefined && !SOURCE_KINDS.includes(e.source_kind)) p.add(at, `source_kind must be one of ${SOURCE_KINDS.join(", ")}`);
       if ((e.context_en === undefined) !== (e.context_ja === undefined)) p.add(at, "context_en and context_ja go together");
       if (e.context_en !== undefined && (!str(e.context_en) || !str(e.context_ja))) p.add(at, "context must be text");
-      if (str(e.context_en) && e.context_en.split(/\s+/).length > 60) p.add(at, "context_en is over 60 words");
+      if (str(e.context_en) && e.context_en.split(/\s+/).length > 50) p.add(at, "context_en is over 50 words");
+      if (str(e.context_ja) && [...e.context_ja].length > 200) p.add(at, "context_ja is over 200 characters");
 
       const key = `${e.track}|${e.source}|${e.title_en}`;
       if (seenKey.has(key)) p.add(at, "duplicate entry");

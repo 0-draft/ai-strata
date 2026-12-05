@@ -16,9 +16,9 @@ export function atom(lang: Lang, site: URL): Response {
       const link = abs(href(lang, `entries/${e.id}/`));
       const body = `<p>${esc(e.summary[lang])}</p>${e.evidence ? `<blockquote>${esc(e.evidence)}</blockquote>` : ""}<p><a href="${esc(e.source)}">${esc(e.source)}</a></p>`;
       return `  <entry>
-    <id>${link}</id>
+    <id>${esc(link)}</id>
     <title>${esc(e.title[lang])}</title>
-    <link href="${link}"/>
+    <link href="${esc(link)}"/>
     <updated>${e.date}T00:00:00Z</updated>
     <category term="${e.track}" label="${esc(TRACK_LABEL[e.track][lang])}"/>
     <content type="html">${esc(body)}</content>
@@ -27,11 +27,11 @@ export function atom(lang: Lang, site: URL): Response {
     .join("\n");
   const xml = `<?xml version="1.0" encoding="utf-8"?>
 <feed xmlns="http://www.w3.org/2005/Atom" xml:lang="${lang}">
-  <id>${abs(href(lang))}</id>
+  <id>${esc(abs(href(lang)))}</id>
   <title>${esc(t.siteName)}</title>
   <subtitle>${esc(t.tagline)}</subtitle>
-  <link href="${abs(href(lang))}"/>
-  <link rel="self" href="${abs(href(lang, "feed.xml"))}"/>
+  <link href="${esc(abs(href(lang)))}"/>
+  <link rel="self" href="${esc(abs(href(lang, "feed.xml")))}"/>
   <updated>${updated}</updated>
   <author><name>${esc(t.siteName)}</name></author>
 ${items}

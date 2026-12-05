@@ -5,7 +5,7 @@ import { strata } from "../../lib/data.ts";
 const cell = (v: unknown) => {
   let s = Array.isArray(v) ? v.join(" ") : String(v ?? "");
   // A leading = + - @ makes a spreadsheet read the cell as a formula.
-  if (/^[=+\-@]/.test(s)) s = `'${s}`;
+  if (/^[=+\-@\t\r]/.test(s)) s = `'${s}`;
   return /[",\r\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
 };
 

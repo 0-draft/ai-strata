@@ -1006,11 +1006,11 @@
 - date: 2026-09-15
   track: agent-auth
   kind: draft
-  subject: ietf
+  subject: ietf-wimse
   title_en: WIMSE WG adopts AI Identity Management System (draft-ietf-wimse-aims-00)
   title_ja: WIMSE WG が AI Identity Management System (draft-ietf-wimse-aims-00) を採択
-  summary_en: The klrc draft on AI agent authentication and authorization was adopted as a WIMSE working-group document.
-  summary_ja: AI エージェントの認証・認可を扱う klrc のドラフトが、WIMSE の WG 文書として採択された。
+  summary_en: A WIMSE working-group draft by Kasselman, Lombardo, Rosomakho, Campbell, Steele and Parecki proposes best practices for authenticating and authorizing AI agent interactions. The datatracker lists it as the successor of draft-klrc-aiagent-auth.
+  summary_ja: Kasselman、Lombardo、Rosomakho、Campbell、Steele、Parecki による WIMSE の WG ドラフト。AI エージェントのやり取りの認証・認可のベストプラクティスを提案する。datatracker は draft-klrc-aiagent-auth の後継として扱っている。
   context_en: The klrc draft was first submitted in March 2026 by authors from Defakto, AWS, Zscaler, Ping and OpenAI. Adoption puts agent auth inside a WG chartered in 2024 for workload identity.
   context_ja: klrc ドラフトは 2026 年 3 月に Defakto、AWS、Zscaler、Ping、OpenAI の著者が初めて提出した。採択により、エージェント認証は 2024 年にワークロード ID 向けに設立された WG で扱われることになった。
   source: https://datatracker.ietf.org/doc/html/draft-ietf-wimse-aims-00
@@ -1035,6 +1035,21 @@
     - ietf
     - agentproto
     - governance
+- date: 2026-11-20
+  track: agent-auth
+  kind: draft
+  subject: ietf
+  title_en: agentproto WG adopts the Agentic AI Use Cases and Requirements draft (-00)
+  title_ja: agentproto WG が Agentic AI Use Cases and Requirements を WG 文書 (-00) として採択
+  summary_en: The draft lists agentic AI use cases and derives protocol requirements, including agent identity, authentication and delegated tasks with authorization checkpoints. It is informational and meant to guide the working group's protocol work.
+  summary_ja: エージェント間・エージェントとツール間通信のユースケースからプロトコル要件を導く Informational ドラフト。エージェントの ID、認証、認可チェックポイント付き委任を含む。
+  source: https://datatracker.ietf.org/doc/draft-ietf-agentproto-usecases-requirements/
+  evidence: This document describes use cases for agentic AI communication
+  tags:
+    - ietf
+    - agentproto
+    - agent-identity
+    - delegation
 - date: 2026-11-24
   track: agent-auth
   kind: governance
@@ -1052,21 +1067,6 @@
     - aauth
     - delegation
     - agent-identity
-- date: 2026-11-20
-  track: agent-auth
-  kind: draft
-  subject: ietf
-  title_en: agentproto WG adopts the Agentic AI Use Cases and Requirements draft (-00)
-  title_ja: agentproto WG が Agentic AI Use Cases and Requirements を WG 文書 (-00) として採択
-  summary_en: The draft lists agentic AI use cases and derives protocol requirements, including agent identity, authentication and delegated tasks with authorization checkpoints. It is informational and meant to guide the working group's protocol work.
-  summary_ja: エージェント間・エージェントとツール間通信のユースケースからプロトコル要件を導く Informational ドラフト。エージェントの ID、認証、認可チェックポイント付き委任を含む。
-  source: https://datatracker.ietf.org/doc/draft-ietf-agentproto-usecases-requirements/
-  evidence: This document describes use cases for agentic AI communication
-  tags:
-    - ietf
-    - agentproto
-    - agent-identity
-    - delegation
 - date: 2026-12-03
   track: agent-auth
   kind: product
