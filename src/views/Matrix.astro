@@ -1,0 +1,376 @@
+---
+import { strata } from "../lib/data.ts";
+import { UI, fmtDate, type Lang } from "../lib/i18n.ts";
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = UI[lang];
+const { matrix } = strata();
+const { capabilities, clients, cells } = matrix;
+
+const cellOf = new Map(cells.map((c) => [`${c.client}|${c.capability}`, c]));
+const today = new Date().toISOString().slice(0, 10);
+
+// One slider stop per month, from the month MCP shipped (or the earliest cell) to now.
+const startMonth = [...cells.map((c) => c.since.slice(0, 7)), "2024-11"].sort()[0];
+const months: string[] = [];
+for (let [y, m] = startMonth.split("-").map(Number); `${y}-${String(m).padStart(2, "0")}` <= today.slice(0, 7); m === 12 ? (y++, (m = 1)) : m++) {
+  months.push(`${y}-${String(m).padStart(2, "0")}`);
+}
+const endOf = (ym: string) => {
+  const [y, m] = ym.split("-").map(Number);
+  return new Date(Date.UTC(y, m, 0)).toISOString().slice(0, 10);
+};
+const counts = months.map((ym) => cells.filter((c) => c.since <= endOf(ym)).length);
+const max = Math.max(1, cells.length);
+
+// Step chart geometry (viewBox units).
+const W = 800;
+const H = 120;
+const x = (i: number) => (months.length > 1 ? (i / (months.length - 1)) * W : 0);
+const y = (v: number) => H - (v / max) * (H - 8) - 2;
+let d = `M ${x(0)} ${y(counts[0] ?? 0)}`;
+counts.forEach((v, i) => {
+  if (i > 0) d += ` H ${x(i)} V ${y(v)}`;
+});
+const area = `${d} V ${H} H 0 Z`;
+const years = months.map((m, i) => [m, i] as const).filter(([m]) => m.endsWith("-01"));
+
+const monthLabel = (ym: string) => fmtDate(`${ym}-01`, lang, "month");
+---
+
+<section class="wrap intro">
+  <h1>{t.nav.matrix}</h1>
+  <p class="lead">{t.matrixLead}</p>
+</section>
+
+<section class="wrap scrub" aria-label={lang === "ja" ? "日付" : "Date"}>
+  <div class="when">
+    <output id="when" for="month">{monthLabel(months.at(-1)!)}</output>
+    <span class="count"><output id="count">{counts.at(-1)}</output> / {cells.length}</span>
+  </div>
+  <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" class="steps" role="img" aria-label={t.cellsFilled}>
+    <path d={area} class="area" />
+    <path d={d} class="line" vector-effect="non-scaling-stroke" />
+    {years.map(([, i]) => <line x1={x(i)} x2={x(i)} y1="0" y2={H} class="tick" vector-effect="non-scaling-stroke" />)}
+    <line id="cursor" x1={W} x2={W} y1="0" y2={H} class="cursor" vector-effect="non-scaling-stroke" />
+  </svg>
+  <div class="years" aria-hidden="true">
+    {years.map(([m, i]) => <span style={`left:${(x(i) / W) * 100}%`}>{m.slice(0, 4)}</span>)}
+  </div>
+  <input
+    type="range"
+    id="month"
+    min="0"
+    max={months.length - 1}
+    value={months.length - 1}
+    step="1"
+    aria-label={lang === "ja" ? "表示する月" : "Month shown"}
+    data-months={JSON.stringify(months.map((m) => [endOf(m), monthLabel(m)]))}
+  />
+  <p class="caption">{t.cellsFilled}</p>
+</section>
+
+<section class="wrap">
+  <div class="scroll">
+    <table class="grid">
+      <thead>
+        <tr>
+          <th scope="col"><span class="visually-hidden">{lang === "ja" ? "クライアント" : "Client"}</span></th>
+          {
+            capabilities.map((c) => (
+              <th scope="col">
+                <span class="cap">{c.label[lang]}</span>
+                <span class="capnote">{c.note[lang]}</span>
+              </th>
+            ))
+          }
+        </tr>
+      </thead>
+      <tbody>
+        {
+          clients.map((cl) => (
+            <tr>
+              <th scope="row">
+                <span class="client">{cl.name}</span>
+                <span class="vendor">{cl.vendor}</span>
+              </th>
+              {capabilities.map((cap) => {
+                const c = cellOf.get(`${cl.id}|${cap.id}`);
+                return c ? (
+                  <td class={`on ${c.precision === "observed" ? "observed" : ""}`} data-since={c.since}>
+                    <a href={c.source} rel="noopener" target="_blank" title={`${c.precision === "day" ? fmtDate(c.since, lang) : ""} “${c.evidence}”`.trim()}>
+                      <span class="visually-hidden">{`${cl.name}, ${cap.label[lang]}: `}</span>
+                      {c.precision === "observed"
+                        ? lang === "ja"
+                          ? `${fmtDate(c.since, lang, "month")}時点`
+                          : `by ${fmtDate(c.since, lang, "month")}`
+                        : fmtDate(c.since, lang, "month")}
+                    </a>
+                  </td>
+                ) : (
+                  <td class="unknown">
+                    <span class="visually-hidden">{lang === "ja" ? "出典なし" : "no source"}</span>
+                  </td>
+                );
+              })}
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </div>
+  <p class="legend">
+    <span class="key on"></span>{lang === "ja" ? "対応（出典あり）" : "Supported, with source"}
+    <span class="key observed"></span>{lang === "ja" ? "その時点で対応を確認（初出日は不明）" : "Confirmed by that date; first release unknown"}
+    <span class="key off"></span>{lang === "ja" ? "選んだ月にはまだ対応していない" : "Not yet supported in the chosen month"}
+    <span class="key unknown"></span>{lang === "ja" ? "出典が見つかっていない" : "No source found"}
+  </p>
+</section>
+
+<script>
+  const range = document.getElementById("month") as HTMLInputElement | null;
+  if (range) {
+    const months: [string, string][] = JSON.parse(range.dataset.months || "[]");
+    const tds = Array.from(document.querySelectorAll<HTMLElement>("td[data-since]"));
+    const when = document.getElementById("when")!;
+    const count = document.getElementById("count")!;
+    const cursor = document.getElementById("cursor")!;
+    const update = () => {
+      const i = Number(range.value);
+      const [end, label] = months[i];
+      let n = 0;
+      for (const td of tds) {
+        const on = (td.dataset.since ?? "") <= end;
+        td.classList.toggle("on", on);
+        td.classList.toggle("off", !on);
+        if (on) n++;
+      }
+      when.textContent = label;
+      count.textContent = String(n);
+      const xpos = months.length > 1 ? (i / (months.length - 1)) * 800 : 0;
+      cursor.setAttribute("x1", String(xpos));
+      cursor.setAttribute("x2", String(xpos));
+    };
+    range.addEventListener("input", update);
+    update();
+  }
+</script>
+
+<style>
+  .intro {
+    padding-block: clamp(2.5rem, 6vw, 4rem) 1.5rem;
+    display: grid;
+    gap: 1rem;
+  }
+
+  h1 {
+    font-size: clamp(2rem, 5vw, 3.75rem);
+    font-stretch: 112%;
+    font-weight: 800;
+    letter-spacing: -0.015em;
+  }
+
+  .scrub {
+    display: grid;
+    gap: 0.4rem;
+    margin-block: 1rem 2rem;
+  }
+
+  .scrub > * {
+    max-width: 60rem;
+  }
+
+  .when {
+    display: flex;
+    align-items: baseline;
+    gap: 1rem;
+  }
+
+  #when {
+    font-size: clamp(1.75rem, 4vw, 2.75rem);
+    font-weight: 800;
+    font-stretch: 115%;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .count {
+    font-size: 1.125rem;
+    color: var(--ink-soft);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .steps {
+    width: 100%;
+    height: 7rem;
+    display: block;
+    background: color-mix(in oklab, var(--paper-deep) 50%, var(--paper));
+  }
+
+  .area {
+    fill: color-mix(in oklab, var(--auth) 26%, transparent);
+  }
+
+  .line {
+    fill: none;
+    stroke: var(--auth);
+    stroke-width: 2;
+  }
+
+  .tick {
+    stroke: var(--rule);
+    stroke-width: 1;
+  }
+
+  .cursor {
+    stroke: var(--ink);
+    stroke-width: 2;
+  }
+
+  .years {
+    position: relative;
+    height: 1.1rem;
+    font-size: 0.75rem;
+    color: var(--ink-soft);
+  }
+
+  .years span {
+    position: absolute;
+    transform: translateX(3px);
+  }
+
+  input[type="range"] {
+    width: 100%;
+    accent-color: var(--ink);
+    margin: 0.2rem 0;
+  }
+
+  .caption {
+    font-size: 0.8125rem;
+    color: var(--ink-soft);
+  }
+
+  .scroll {
+    overflow-x: auto;
+  }
+
+  .grid {
+    border-collapse: collapse;
+    min-width: 44rem;
+    width: 100%;
+  }
+
+  .grid th,
+  .grid td {
+    border-bottom: 1px solid var(--rule);
+    padding: 0.5rem 0.5rem;
+    text-align: left;
+    vertical-align: top;
+  }
+
+  thead th {
+    border-bottom: 2px solid var(--ink);
+    vertical-align: bottom;
+    width: 12%;
+  }
+
+  .cap {
+    display: block;
+    font-weight: 700;
+    font-stretch: 88%;
+    line-height: 1.2;
+  }
+
+  .capnote {
+    display: block;
+    font-weight: 400;
+    font-size: 0.75rem;
+    color: var(--ink-soft);
+    line-height: 1.35;
+    margin-top: 0.2rem;
+  }
+
+  tbody th {
+    white-space: nowrap;
+  }
+
+  .client {
+    display: block;
+    font-weight: 700;
+  }
+
+  .vendor {
+    display: block;
+    font-weight: 400;
+    font-size: 0.8125rem;
+    color: var(--ink-soft);
+  }
+
+  td {
+    font-size: 0.8125rem;
+    font-stretch: 85%;
+    transition: background-color 160ms;
+  }
+
+  td.on {
+    background: color-mix(in oklab, var(--auth) 30%, var(--paper));
+  }
+
+  td.on a {
+    text-decoration: none;
+    display: block;
+  }
+
+  td.on.observed {
+    background: color-mix(in oklab, var(--auth) 14%, var(--paper));
+    box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--auth) 45%, transparent);
+  }
+
+  td.off {
+    background: repeating-linear-gradient(135deg, transparent 0 5px, color-mix(in oklab, var(--rule) 45%, transparent) 5px 6px);
+  }
+
+  td.off a {
+    visibility: hidden;
+  }
+
+  td.unknown {
+    background: transparent;
+  }
+
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4rem 0.5rem;
+    margin-top: 1rem;
+    font-size: 0.8125rem;
+    color: var(--ink-soft);
+  }
+
+  .key {
+    width: 1rem;
+    height: 0.8rem;
+    border: 1px solid var(--rule);
+    margin-left: 0.8rem;
+  }
+
+  .key:first-child {
+    margin-left: 0;
+  }
+
+  .key.on {
+    background: color-mix(in oklab, var(--auth) 30%, var(--paper));
+  }
+
+  .key.observed {
+    background: color-mix(in oklab, var(--auth) 14%, var(--paper));
+    border-color: color-mix(in oklab, var(--auth) 45%, transparent);
+  }
+
+  .key.off {
+    background: repeating-linear-gradient(135deg, transparent 0 3px, var(--rule) 3px 4px);
+  }
+</style>

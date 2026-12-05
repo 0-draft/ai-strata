@@ -1,0 +1,129 @@
+---
+import { TRACKS, weekRange } from "../lib/data.ts";
+import { weeks } from "../lib/weeks.ts";
+import { UI, TRACK_LABEL, href, fmtWeek, fmtDate, type Lang } from "../lib/i18n.ts";
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = UI[lang];
+const all = weeks();
+const years = [...new Set(all.map((w) => w.week.slice(0, 4)))];
+---
+
+<section class="wrap intro">
+  <h1>{t.nav.weeks}</h1>
+  <p class="lead">{t.weeksLead}</p>
+</section>
+
+<section class="wrap">
+  {
+    years.map((y) => (
+      <section class="year">
+        <h2>{y}</h2>
+        <ol>
+          {all
+            .filter((w) => w.week.startsWith(y))
+            .map((w) => {
+              const [mon] = weekRange(w.week);
+              return (
+                <li>
+                  <a href={href(lang, `weeks/${w.week}/`)}>
+                    <span class="wk">{fmtWeek(w.week, lang)}</span>
+                    <span class="from">{fmtDate(mon, lang)}</span>
+                    <span class="beds" aria-label={TRACKS.map((tr) => `${TRACK_LABEL[tr][lang]} ${w.events.filter((e) => e.track === tr).length}`).join(", ")}>
+                      {w.events.map((e) => (
+                        <i data-track={e.track} />
+                      ))}
+                      {w.cells.length > 0 && <i class="cell" />}
+                    </span>
+                    <span class="first">{w.events[0]?.title[lang] ?? ""}</span>
+                  </a>
+                </li>
+              );
+            })}
+        </ol>
+      </section>
+    ))
+  }
+</section>
+
+<style>
+  .intro {
+    padding-block: clamp(2.5rem, 6vw, 4rem) 2rem;
+    display: grid;
+    gap: 1rem;
+  }
+  h1 {
+    font-size: clamp(2rem, 5vw, 3.75rem);
+    font-stretch: 112%;
+    font-weight: 800;
+    letter-spacing: -0.015em;
+  }
+  .year {
+    margin-bottom: 2.5rem;
+  }
+  h2 {
+    font-size: 1.75rem;
+    font-weight: 800;
+    border-bottom: 2px solid var(--ink);
+    padding-bottom: 0.3rem;
+  }
+  ol {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  li a {
+    display: grid;
+    grid-template-columns: 9rem 8rem 7rem 1fr;
+    gap: 0.25rem 1rem;
+    align-items: center;
+    padding: 0.45rem 0;
+    border-bottom: 1px solid var(--rule);
+    text-decoration: none;
+  }
+  li a:hover .first {
+    text-decoration: underline;
+  }
+  .wk {
+    font-weight: 650;
+    font-stretch: 88%;
+  }
+  .from {
+    color: var(--ink-soft);
+    font-size: 0.875rem;
+  }
+  .beds {
+    display: flex;
+    gap: 2px;
+    flex-wrap: wrap;
+  }
+  .beds i {
+    width: 6px;
+    height: 1rem;
+    background: var(--c);
+  }
+  .beds i.cell {
+    background: none;
+    border: 2px solid var(--auth);
+  }
+  .first {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  @media (max-width: 44rem) {
+    li a {
+      grid-template-columns: 1fr auto;
+    }
+    .from {
+      display: none;
+    }
+    .first {
+      grid-column: 1 / -1;
+      white-space: normal;
+    }
+  }
+</style>

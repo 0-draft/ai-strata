@@ -1,0 +1,134 @@
+@import "@fontsource-variable/archivo/standard.css";
+@import "@fontsource/zen-kaku-gothic-new/400.css";
+@import "@fontsource/zen-kaku-gothic-new/700.css";
+
+/*
+  Palette: the colours of a geological survey map, not a product UI.
+  Paper is cool shale grey, ink is slate. Each track is a rock:
+  cobalt shale, ochre sandstone, moss siltstone, plum slate. Checked with
+  the dataviz palette validator (CVD worst pair 12.2, ochre needs labels).
+*/
+:root {
+  --paper: #e4e8e2;
+  --paper-deep: #d6dcd4;
+  --ink: #1d2b2e;
+  --ink-soft: #4d5d5f;
+  --rule: #a9b5b0;
+
+  --auth: #1f5d94;
+  --products: #d09a2a;
+  --usage: #336b2e;
+  --security: #b04a86;
+
+  --font: "Archivo Variable", "Zen Kaku Gothic New", system-ui, sans-serif;
+  --gutter: clamp(1rem, 4vw, 3rem);
+  --measure: 68ch;
+
+  color-scheme: light;
+}
+
+:root:lang(ja) {
+  --font: "Archivo Variable", "Zen Kaku Gothic New", system-ui, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: 100%;
+  line-height: 1.55;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+}
+
+:lang(ja) body {
+  line-height: 1.8;
+}
+
+a {
+  color: inherit;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+
+a:hover {
+  text-decoration-thickness: 2px;
+}
+
+:focus-visible {
+  outline: 3px solid var(--auth);
+  outline-offset: 2px;
+}
+
+h1,
+h2,
+h3 {
+  font-weight: 760;
+  line-height: 1.1;
+  margin: 0;
+}
+
+p {
+  margin: 0;
+}
+
+.wrap {
+  padding-inline: var(--gutter);
+  max-width: 88rem;
+  margin-inline: auto;
+}
+
+.prose {
+  max-width: var(--measure);
+}
+
+.prose p + p {
+  margin-top: 0.9em;
+}
+
+.lead {
+  font-size: 1.125rem;
+  color: var(--ink-soft);
+  max-width: var(--measure);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+[data-track="agent-auth"] {
+  --c: var(--auth);
+}
+[data-track="products"] {
+  --c: var(--products);
+}
+[data-track="usage"] {
+  --c: var(--usage);
+}
+[data-track="security"] {
+  --c: var(--security);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

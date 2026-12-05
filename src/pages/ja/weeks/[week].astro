@@ -1,0 +1,17 @@
+---
+import Base from "../../../layouts/Base.astro";
+import View from "../../../views/Week.astro";
+import { weeks } from "../../../lib/weeks.ts";
+import { fmtWeek } from "../../../lib/i18n.ts";
+
+export function getStaticPaths() {
+  return weeks().map((week) => ({ params: { week: week.week }, props: { week } }));
+}
+
+const lang = "ja";
+const { week } = Astro.props;
+---
+
+<Base lang={lang} path={`weeks/${week.week}/`} current="weeks" title={fmtWeek(week.week, lang)}>
+  <View lang={lang} week={week} />
+</Base>

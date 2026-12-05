@@ -1,0 +1,10 @@
+---
+import Base from "../../layouts/Base.astro";
+import View from "../../views/About.astro";
+import { UI } from "../../lib/i18n.ts";
+const lang = "ja";
+---
+
+<Base lang={lang} path="about/" current="about" title={UI[lang].nav.about}>
+  <View lang={lang} />
+</Base>

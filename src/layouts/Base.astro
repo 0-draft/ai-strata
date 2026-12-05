@@ -1,0 +1,180 @@
+---
+import "../styles/global.css";
+import { UI, href, type Lang } from "../lib/i18n.ts";
+
+interface Props {
+  lang: Lang;
+  title?: string;
+  description?: string;
+  /** Path of this page without the language prefix, e.g. "matrix/". */
+  path: string;
+  current?: "column" | "matrix" | "numbers" | "weeks" | "about";
+}
+
+const { lang, title, description, path, current } = Astro.props;
+const t = UI[lang];
+const other: Lang = lang === "en" ? "ja" : "en";
+const fullTitle = title ? `${title} | ${t.siteName}` : t.siteName;
+const nav = [
+  ["column", ""],
+  ["matrix", "matrix/"],
+  ["numbers", "numbers/"],
+  ["weeks", "weeks/"],
+  ["about", "about/"],
+] as const;
+const canonical = new URL(href(lang, path), Astro.site ?? "https://0-draft.github.io");
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description ?? t.tagline} />
+    <link rel="canonical" href={canonical.href} />
+    <link rel="alternate" hreflang="en" href={new URL(href("en", path), canonical).href} />
+    <link rel="alternate" hreflang="ja" href={new URL(href("ja", path), canonical).href} />
+    <link rel="icon" href={`${import.meta.env.BASE_URL.replace(/\/$/, "")}/favicon.svg`} type="image/svg+xml" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description ?? t.tagline} />
+    <meta name="theme-color" content="#e4e8e2" />
+  </head>
+  <body>
+    <header class="masthead wrap">
+      <a class="mark" href={href(lang)}>
+        <span class="word">AI strata</span>
+        <span class="beds" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      </a>
+      <nav aria-label={lang === "ja" ? "サイト内" : "Site"}>
+        <ul>
+          {
+            nav.map(([key, p]) => (
+              <li>
+                <a href={href(lang, p)} aria-current={current === key ? "page" : undefined}>
+                  {t.nav[key]}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+        <a class="lang" href={href(other, path)} hreflang={other} lang={other}>{t.otherLang}</a>
+      </nav>
+    </header>
+    <main>
+      <slot />
+    </main>
+    <footer class="wrap foot">
+      <p>
+        {
+          lang === "ja"
+            ? "すべての項目に出典と、出典からの引用が付いています。引用は毎週、元のページにまだあるかを確認しています。"
+            : "Every entry carries its source and a phrase quoted from it. The quotes are re-checked against their pages every week."
+        }
+      </p>
+      <p>
+        <a href="https://github.com/0-draft/ai-strata">GitHub</a>{" "}
+        <span aria-hidden="true">/</span>{" "}
+        <a href={href(lang, "about/")}>{t.nav.about}</a>
+      </p>
+    </footer>
+  </body>
+</html>
+
+<style>
+  .masthead {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    justify-content: space-between;
+    gap: 0.75rem 2rem;
+    padding-block: 1.25rem 1rem;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .mark {
+    text-decoration: none;
+    display: inline-grid;
+    gap: 3px;
+  }
+
+  .word {
+    font-size: 1.5rem;
+    font-weight: 820;
+    font-stretch: 125%;
+    letter-spacing: -0.01em;
+    line-height: 1;
+  }
+
+  .beds {
+    display: grid;
+    gap: 2px;
+  }
+
+  .beds i {
+    display: block;
+    height: 3px;
+  }
+  .beds i:nth-child(1) {
+    background: var(--auth);
+    width: 100%;
+  }
+  .beds i:nth-child(2) {
+    background: var(--products);
+    width: 86%;
+  }
+  .beds i:nth-child(3) {
+    background: var(--usage);
+    width: 94%;
+  }
+  .beds i:nth-child(4) {
+    background: var(--security);
+    width: 72%;
+  }
+
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.5rem 1.5rem;
+  }
+
+  nav ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.25rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  nav a {
+    text-decoration: none;
+    font-stretch: 88%;
+    font-weight: 520;
+  }
+
+  nav a[aria-current="page"] {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.3em;
+  }
+
+  .lang {
+    color: var(--ink-soft);
+  }
+
+  .foot {
+    margin-top: 5rem;
+    padding-block: 1.5rem 3rem;
+    border-top: 1px solid var(--rule);
+    color: var(--ink-soft);
+    font-size: 0.875rem;
+    display: grid;
+    gap: 0.5rem;
+  }
+
+  .foot p:first-child {
+    max-width: var(--measure);
+  }
+</style>

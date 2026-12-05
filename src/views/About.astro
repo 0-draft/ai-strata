@@ -1,0 +1,175 @@
+---
+import { TRACKS, KINDS, strata } from "../lib/data.ts";
+import { TRACK_LABEL, TRACK_BLURB, type Lang } from "../lib/i18n.ts";
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const { events } = strata();
+const repo = "https://github.com/0-draft/ai-strata";
+const ja = lang === "ja";
+---
+
+<section class="wrap intro">
+  <h1>{ja ? "記録のしかた" : "How this is recorded"}</h1>
+</section>
+
+<div class="wrap body">
+  <div class="prose">
+    {
+      ja ? (
+        <>
+          <p>
+            ここに載っているのは、起きた日付と出典が付いた「出来事」だけです。要約や見出しは後から直せますが、出来事は消さずに積み上げます。
+            柱状図、週ごとのページ、対応表はすべてこの記録から作られます。
+          </p>
+          <p>
+            どの項目にも、出典のページから一字一句そのまま写した短い引用が付いています。毎週日曜にスクリプトが元のページを取りにいき、引用がまだ載っているかを確かめます。
+            消えていたら issue が立ちます。ページが取得を拒んだ場合は「確認できなかった」として別に挙げ、主張が間違っている扱いにはしません。
+          </p>
+        </>
+      ) : (
+        <>
+          <p>
+            Everything here is an event with a date and a source. Titles and summaries can be rewritten later; events are not removed, only added.
+            The column, the weekly pages and the support table are all built from that one record.
+          </p>
+          <p>
+            Each entry carries a short phrase copied word for word from its source. Every Sunday a script fetches the pages again and checks the phrases are still there.
+            If one is gone, an issue opens. A page that refuses the script is listed as unchecked, which is not the same as wrong.
+          </p>
+        </>
+      )
+    }
+  </div>
+
+  <h2>{ja ? "四つの層" : "Four tracks"}</h2>
+  <dl class="tracks">
+    {
+      TRACKS.map((tr) => (
+        <div id={tr} data-track={tr}>
+          <dt>
+            {TRACK_LABEL[tr][lang]}
+            <span class="count">{events.filter((e) => e.track === tr).length}</span>
+          </dt>
+          <dd>
+            <p>{TRACK_BLURB[tr][lang]}</p>
+            <p class="kinds">{KINDS[tr].join(", ")}</p>
+          </dd>
+        </div>
+      ))
+    }
+  </dl>
+
+  <h2>{ja ? "毎週の流れ" : "Each week"}</h2>
+  <ol class="steps">
+    {
+      ja ? (
+        <>
+          <li><strong>月曜</strong>: 決めておいたフィード（MCP と A2A のリリース、IETF の draft、各社のブログ、NVD など）から、まだ記録していない項目を集める。</li>
+          <li>Claude が候補を読み、残すものを選んで、日英の見出しと要約、ページ本文からの引用を付ける。Claude が使えるのは読み取りだけ。</li>
+          <li>スクリプトが、引用が本当にそのページにあるかを確かめる。なければその項目を捨てる。</li>
+          <li>残ったものが draft のプルリクエストになる。人が出典を開いて読み、確認してからマージする。</li>
+          <li><strong>日曜</strong>: 過去の分も含めて、すべての引用を確認し直す。</li>
+        </>
+      ) : (
+        <>
+          <li><strong>Monday</strong>: collect items not yet recorded from a fixed list of feeds (MCP and A2A releases, IETF drafts, vendor blogs, NVD and others).</li>
+          <li>Claude reads the candidates, keeps the ones worth keeping, and writes titles and summaries in English and Japanese with a phrase quoted from the page. It can only read.</li>
+          <li>A script checks that each phrase really is on its page and drops entries where it is not.</li>
+          <li>What is left opens as a draft pull request. A person reads each source before merging.</li>
+          <li><strong>Sunday</strong>: every quote, old ones included, is checked again.</li>
+        </>
+      )
+    }
+  </ol>
+
+  <h2>{ja ? "載せないもの" : "What is left out"}</h2>
+  <div class="prose">
+    <p>
+      {
+        ja
+          ? "ランキング、ベンチマークの点数、SNS で話題になっただけの話、出典が二次情報しかない話は載せません。数字は発表元が出したものだけを、出した日付で載せます。"
+          : "Rankings, benchmark scores, things that were only loud on social media, and claims with only second-hand sources. Figures appear only as their publisher stated them, dated when they did."
+      }
+    </p>
+  </div>
+
+  <h2>{ja ? "足りない・間違っているとき" : "Something missing or wrong"}</h2>
+  <div class="prose">
+    <p>
+
+      <a href={`${repo}/issues/new`}>{ja ? "issue を立てる" : "Open an issue"}</a>
+      {ja ? "か、" : " or edit "}
+      <code>data/events/&lt;track&gt;.yaml</code>
+      {
+        ja
+          ? " を直してプルリクエストを送ってください。項目には出典の URL と、そのページから写した 5〜20 語の引用が必要です。"
+          : " and send a pull request. An entry needs its source URL and a 5 to 20 word phrase copied from that page."
+      }
+    </p>
+  </div>
+</div>
+
+<style>
+  .intro {
+    padding-block: clamp(2.5rem, 6vw, 4rem) 1.5rem;
+  }
+  h1 {
+    font-size: clamp(2rem, 5vw, 3.75rem);
+    font-stretch: 112%;
+    font-weight: 800;
+    letter-spacing: -0.015em;
+  }
+  .body {
+    display: grid;
+    gap: 1.25rem;
+  }
+  h2 {
+    font-size: 1.375rem;
+    font-stretch: 95%;
+    margin-top: 2rem;
+  }
+  .tracks {
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
+    gap: 1.5rem 2rem;
+  }
+  .tracks > div {
+    border-top: 6px solid var(--c);
+    padding-top: 0.6rem;
+    scroll-margin-top: 1rem;
+  }
+  dt {
+    font-weight: 700;
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+  .count {
+    font-weight: 400;
+    color: var(--ink-soft);
+  }
+  dd {
+    margin: 0.4rem 0 0;
+    display: grid;
+    gap: 0.4rem;
+  }
+  .kinds {
+    font-size: 0.8125rem;
+    color: var(--ink-soft);
+  }
+  .steps {
+    max-width: var(--measure);
+    padding-left: 1.4rem;
+    display: grid;
+    gap: 0.6rem;
+  }
+  code {
+    font-size: 0.9em;
+    background: var(--paper-deep);
+    padding: 0.05em 0.3em;
+  }
+</style>

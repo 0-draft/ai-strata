@@ -1,0 +1,173 @@
+---
+import { strata, weekRange, TRACKS } from "../lib/data.ts";
+import { weeks, type Week } from "../lib/weeks.ts";
+import { UI, TRACK_LABEL, href, fmtWeek, fmtDate, type Lang } from "../lib/i18n.ts";
+
+interface Props {
+  lang: Lang;
+  week: Week;
+}
+const { lang, week } = Astro.props;
+const t = UI[lang];
+const { matrix, series } = strata();
+const all = weeks();
+const i = all.findIndex((w) => w.week === week.week);
+const later = all[i - 1];
+const earlier = all[i + 1];
+const [mon, sun] = weekRange(week.week);
+const capLabel = new Map(matrix.capabilities.map((c) => [c.id, c.label[lang]]));
+const clientName = new Map(matrix.clients.map((c) => [c.id, c.name]));
+const seriesTitle = new Map(series.map((s) => [s.id, s]));
+---
+
+<section class="wrap intro">
+  <p class="range">{fmtDate(mon, lang)} – {fmtDate(sun, lang)}</p>
+  <h1>{fmtWeek(week.week, lang)}</h1>
+  <nav class="pager" aria-label={lang === "ja" ? "週の移動" : "Weeks"}>
+    {earlier ? <a href={href(lang, `weeks/${earlier.week}/`)}>{t.prevWeek}: {fmtWeek(earlier.week, lang)}</a> : <span />}
+    {later && <a href={href(lang, `weeks/${later.week}/`)}>{t.nextWeek}: {fmtWeek(later.week, lang)}</a>}
+  </nav>
+</section>
+
+<section class="wrap entries">
+  {
+    TRACKS.filter((tr) => week.events.some((e) => e.track === tr)).map((tr) => (
+      <section class="track" data-track={tr}>
+        <h2>{TRACK_LABEL[tr][lang]}</h2>
+        {week.events
+          .filter((e) => e.track === tr)
+          .map((e) => (
+            <article id={e.id} class="entry">
+              <p class="date">
+                <time datetime={e.date}>{fmtDate(e.date, lang, e.precision)}</time>
+                {e.cve && <span class="cve">{e.cve}</span>}
+              </p>
+              <h3>{e.title[lang]}</h3>
+              <p class="summary">{e.summary[lang]}</p>
+              <blockquote class={e.evidence ? "" : "missing"}>{e.evidence ?? t.unverified}</blockquote>
+              <p class="src">
+                {t.source}: <a href={e.source} rel="noopener" target="_blank">{e.source.replace(/^https?:\/\/(www\.)?/, "").slice(0, 80)}</a>
+              </p>
+            </article>
+          ))}
+      </section>
+    ))
+  }
+
+  {
+    week.cells.length > 0 && (
+      <section class="track" data-track="agent-auth">
+        <h2>{t.nav.matrix}</h2>
+        <ul class="plain">
+          {week.cells.map((c) => (
+            <li>
+              <a href={c.source} rel="noopener" target="_blank">
+                {clientName.get(c.client)}: {capLabel.get(c.capability)}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )
+  }
+
+  {
+    week.points.length > 0 && (
+      <section class="track" data-track="usage">
+        <h2>{t.nav.numbers}</h2>
+        <ul class="plain">
+          {week.points.map(({ series: id, point }) => {
+            const s = seriesTitle.get(id)!;
+            return (
+              <li>
+                <a href={href(lang, `numbers/#${id}`)}>{s.title[lang]}</a>: {point.value}
+                {s.unit === "%" ? "%" : ` ${s.unit}`}
+              </li>
+            );
+          })}
+        </ul>
+      </section>
+    )
+  }
+</section>
+
+<style>
+  .intro {
+    padding-block: clamp(2.5rem, 6vw, 4rem) 2rem;
+    display: grid;
+    gap: 0.6rem;
+  }
+  .range {
+    color: var(--ink-soft);
+  }
+  h1 {
+    font-size: clamp(2rem, 5vw, 3.75rem);
+    font-stretch: 112%;
+    font-weight: 800;
+    letter-spacing: -0.015em;
+  }
+  .pager {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.5rem 2rem;
+    margin-top: 0.8rem;
+    font-size: 0.9375rem;
+  }
+  .entries {
+    display: grid;
+    gap: 2.5rem;
+  }
+  .track h2 {
+    font-size: 1.25rem;
+    font-stretch: 92%;
+    padding-top: 0.5rem;
+    border-top: 6px solid var(--c);
+    margin-bottom: 1rem;
+  }
+  .entry {
+    max-width: var(--measure);
+    padding: 0 0 1.5rem 1rem;
+    border-left: 2px solid var(--c);
+    margin-bottom: 1.5rem;
+    scroll-margin-top: 1.5rem;
+    display: grid;
+    gap: 0.5rem;
+  }
+  .entry:target {
+    background: color-mix(in oklab, var(--c) 14%, var(--paper));
+  }
+  .date {
+    color: var(--ink-soft);
+    font-size: 0.875rem;
+    display: flex;
+    gap: 0.8rem;
+  }
+  .cve {
+    font-weight: 700;
+    color: var(--ink);
+  }
+  h3 {
+    font-size: 1.25rem;
+    font-stretch: 95%;
+    line-height: 1.25;
+  }
+  blockquote {
+    margin: 0;
+    font-style: italic;
+    color: var(--ink-soft);
+  }
+  blockquote.missing {
+    font-style: normal;
+    color: var(--security);
+  }
+  .src {
+    font-size: 0.8125rem;
+    color: var(--ink-soft);
+    overflow-wrap: anywhere;
+  }
+  .plain {
+    margin: 0;
+    padding-left: 1.1rem;
+  }
+</style>

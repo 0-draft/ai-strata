@@ -1,0 +1,225 @@
+---
+import { strata, type Series } from "../lib/data.ts";
+import { UI, fmtDate, type Lang } from "../lib/i18n.ts";
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = UI[lang];
+const { series } = strata();
+
+const W = 360;
+const H = 160;
+const PAD = { l: 8, r: 8, t: 22, b: 22 };
+
+function geometry(s: Series) {
+  const ts = s.points.map((p) => Date.parse(`${p.date}T00:00:00Z`));
+  const t0 = Math.min(...ts);
+  const t1 = Math.max(...ts);
+  const vmax = Math.max(...s.points.map((p) => p.value));
+  const top = s.unit === "%" ? Math.max(100, vmax) : vmax * 1.12;
+  const x = (tt: number) => PAD.l + (t1 > t0 ? ((tt - t0) / (t1 - t0)) * (W - PAD.l - PAD.r) : (W - PAD.l - PAD.r) / 2);
+  const y = (v: number) => H - PAD.b - (v / top) * (H - PAD.t - PAD.b);
+  const pts = s.points.map((p, i) => ({ ...p, cx: x(ts[i]), cy: y(p.value) }));
+  const d = pts.map((p, i) => `${i ? "L" : "M"} ${p.cx.toFixed(1)} ${p.cy.toFixed(1)}`).join(" ");
+  return { pts, d, base: H - PAD.b, firstYear: s.points[0].date.slice(0, 4), lastYear: s.points.at(-1)!.date.slice(0, 4) };
+}
+
+// Units are stored as "%" or "M <noun>" (millions). Big counts read better as 1.2B / 12億.
+function fmtValue(v: number, unit: string): string {
+  if (unit === "%") return `${v}%`;
+  const m = unit.match(/^M (.+)$/);
+  if (!m) return `${v.toLocaleString(lang === "ja" ? "ja-JP" : "en-US")} ${unit}`;
+  if (lang === "ja") {
+    const noun = m[1].startsWith("users") ? "人" : m[1].startsWith("downloads") ? "回" : "";
+    const per = m[1].includes("/month") ? "/月" : "";
+    return v >= 100 ? `${+(v / 100).toFixed(2)}億${noun}${per}` : `${v * 100}万${noun}${per}`;
+  }
+  const noun = m[1].replace("/month", "");
+  const per = m[1].includes("/month") ? "/mo" : "";
+  return v >= 1000 ? `${+(v / 1000).toFixed(2)}B ${noun}${per}` : `${v}M ${noun}${per}`;
+}
+---
+
+<section class="wrap intro">
+  <h1>{t.nav.numbers}</h1>
+  <p class="lead">{t.numbersLead}</p>
+</section>
+
+<section class="wrap multiples">
+  {
+    series.map((s) => {
+      const g = geometry(s);
+      const last = g.pts.at(-1)!;
+      const first = g.pts[0];
+      return (
+        <figure class="chart" id={s.id}>
+          <figcaption>
+            <h2>{s.title[lang]}</h2>
+            <p class="src">{s.sourceName}</p>
+          </figcaption>
+          <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`${s.title[lang]}: ${s.points.map((p) => `${p.date} ${fmtValue(p.value, s.unit)}`).join(", ")}`}>
+            <line x1={PAD.l} x2={W - PAD.r} y1={g.base} y2={g.base} class="axis" />
+            <path d={g.d} class="line" />
+            <text x={first.cx} y={g.base + 15} class="yr" text-anchor="start">{g.firstYear}</text>
+            <text x={last.cx} y={g.base + 15} class="yr" text-anchor="end">{g.lastYear}</text>
+            <text x={first.cx + 2} y={first.cy - 9} class="val" text-anchor="start">{fmtValue(first.value, s.unit)}</text>
+            <text x={last.cx - 2} y={last.cy - 9} class="val strong" text-anchor="end">{fmtValue(last.value, s.unit)}</text>
+            {g.pts.map((p) => (
+              <a href={p.source} target="_blank" rel="noopener">
+                <title>{`${fmtDate(p.date, lang, p.precision)}: ${fmtValue(p.value, s.unit)}${p.note ? ` (${p.note})` : ""}`}</title>
+                <circle cx={p.cx} cy={p.cy} r="11" class="hit" />
+                <circle cx={p.cx} cy={p.cy} r="4.5" class="dot" />
+              </a>
+            ))}
+          </svg>
+          <p class="caveat">{s.note[lang]}</p>
+          <details>
+            <summary>{lang === "ja" ? "数字と出典" : "Figures and sources"}</summary>
+            <table>
+              <tbody>
+                {s.points.map((p) => (
+                  <tr>
+                    <th scope="row">{fmtDate(p.date, lang, p.precision)}</th>
+                    <td class="num">{fmtValue(p.value, s.unit)}</td>
+                    <td>
+                      <a href={p.source} target="_blank" rel="noopener" title={p.evidence}>
+                        {new URL(p.source).hostname.replace(/^www\./, "")}
+                      </a>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </details>
+        </figure>
+      );
+    })
+  }
+</section>
+
+<style>
+  .intro {
+    padding-block: clamp(2.5rem, 6vw, 4rem) 2rem;
+    display: grid;
+    gap: 1rem;
+  }
+
+  h1 {
+    font-size: clamp(2rem, 5vw, 3.75rem);
+    font-stretch: 112%;
+    font-weight: 800;
+    letter-spacing: -0.015em;
+  }
+
+  .multiples {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 21rem), 1fr));
+    gap: 2.5rem 2rem;
+  }
+
+  .chart {
+    margin: 0;
+    display: grid;
+    gap: 0.5rem;
+    align-content: start;
+    border-top: 2px solid var(--ink);
+    padding-top: 0.6rem;
+  }
+
+  h2 {
+    font-size: 1.0625rem;
+    font-stretch: 92%;
+    line-height: 1.3;
+  }
+
+  .src {
+    font-size: 0.8125rem;
+    color: var(--ink-soft);
+  }
+
+  svg {
+    width: 100%;
+    height: auto;
+    overflow: visible;
+  }
+
+  .axis {
+    stroke: var(--rule);
+    stroke-width: 1;
+  }
+
+  .line {
+    fill: none;
+    stroke: var(--usage);
+    stroke-width: 2;
+    stroke-linejoin: round;
+  }
+
+  .dot {
+    fill: var(--usage);
+    stroke: var(--paper);
+    stroke-width: 2;
+  }
+
+  .hit {
+    fill: transparent;
+  }
+
+  a:hover .dot,
+  a:focus-visible .dot {
+    fill: var(--ink);
+  }
+
+  .yr {
+    font-size: 11px;
+    fill: var(--ink-soft);
+  }
+
+  .val {
+    font-size: 12px;
+    fill: var(--ink-soft);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .val.strong {
+    fill: var(--ink);
+    font-weight: 700;
+    font-size: 14px;
+  }
+
+  .caveat {
+    font-size: 0.8125rem;
+    color: var(--ink-soft);
+    line-height: 1.5;
+  }
+
+  details {
+    font-size: 0.875rem;
+  }
+
+  summary {
+    cursor: pointer;
+    color: var(--ink-soft);
+  }
+
+  table {
+    border-collapse: collapse;
+    margin-top: 0.4rem;
+    width: 100%;
+  }
+
+  th,
+  td {
+    text-align: left;
+    padding: 0.2rem 0.4rem 0.2rem 0;
+    border-bottom: 1px solid var(--rule);
+    font-weight: 400;
+  }
+
+  .num {
+    font-variant-numeric: tabular-nums;
+    font-weight: 600;
+  }
+</style>

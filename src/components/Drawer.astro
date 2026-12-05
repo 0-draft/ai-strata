@@ -1,0 +1,200 @@
+---
+import { UI, type Lang } from "../lib/i18n.ts";
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = UI[lang];
+---
+
+<aside class="drawer" id="drawer" hidden aria-labelledby="drawer-title" data-unverified={t.unverified}>
+  <button type="button" class="close" data-close>{t.close}</button>
+  <p class="meta"><span class="swatch"></span><span data-f="meta"></span></p>
+  <h2 id="drawer-title" data-f="title"></h2>
+  <p class="summary" data-f="summary"></p>
+  <figure class="quote">
+    <blockquote data-f="evidence"></blockquote>
+    <figcaption>{t.quoted}: <a data-f="source" rel="noopener" target="_blank"></a></figcaption>
+  </figure>
+  <p class="cve" data-f="cve"></p>
+  <ul class="tags" data-f="tags"></ul>
+  <a class="week" data-f="week">{t.inWeek}</a>
+</aside>
+
+<script>
+  const drawer = document.getElementById("drawer") as HTMLElement | null;
+  const dataEl = document.getElementById("strata-events");
+  const events: Record<string, any> = dataEl ? JSON.parse(dataEl.textContent || "{}") : {};
+  let opener: HTMLElement | null = null;
+
+  function field(name: string) {
+    return drawer!.querySelector<HTMLElement>(`[data-f="${name}"]`)!;
+  }
+
+  function open(id: string, from: HTMLElement) {
+    const e = events[id];
+    if (!drawer || !e) return false;
+    drawer.dataset.track = e.track;
+    field("meta").textContent = `${e.trackLabel}, ${e.date}`;
+    field("title").textContent = e.title;
+    field("summary").textContent = e.summary;
+    const ev = field("evidence");
+    ev.textContent = e.evidence ?? drawer.dataset.unverified ?? "";
+    ev.classList.toggle("missing", !e.evidence);
+    const src = field("source") as HTMLAnchorElement;
+    src.href = e.source;
+    src.textContent = new URL(e.source).hostname.replace(/^www\./, "");
+    field("cve").textContent = e.cve ?? "";
+    const tags = field("tags");
+    tags.replaceChildren(
+      ...e.tags.map((tag: string) => {
+        const li = document.createElement("li");
+        li.textContent = tag;
+        return li;
+      }),
+    );
+    (field("week") as HTMLAnchorElement).href = e.week;
+    opener?.removeAttribute("aria-expanded");
+    opener = from;
+    from.setAttribute("aria-expanded", "true");
+    drawer.hidden = false;
+    drawer.querySelector<HTMLElement>("[data-close]")!.focus({ preventScroll: true });
+    return true;
+  }
+
+  function close() {
+    if (!drawer || drawer.hidden) return;
+    drawer.hidden = true;
+    opener?.removeAttribute("aria-expanded");
+    opener?.focus({ preventScroll: true });
+    opener = null;
+  }
+
+  document.addEventListener("click", (ev) => {
+    const target = ev.target as HTMLElement;
+    const bed = target.closest<HTMLElement>("[data-id]");
+    if (bed && !ev.metaKey && !ev.ctrlKey && !ev.shiftKey) {
+      if (open(bed.dataset.id!, bed)) ev.preventDefault();
+      return;
+    }
+    if (target.closest("[data-close]")) close();
+  });
+  document.addEventListener("keydown", (ev) => {
+    if (ev.key === "Escape") close();
+  });
+</script>
+
+<style>
+  .drawer {
+    position: fixed;
+    z-index: 10;
+    inset: 0 0 0 auto;
+    width: min(30rem, 100vw);
+    overflow-y: auto;
+    background: #f1f4ef;
+    border-left: 6px solid var(--c, var(--ink));
+    box-shadow: -18px 0 40px -24px rgb(29 43 46 / 0.45);
+    padding: 1.25rem 1.5rem 2rem;
+    display: grid;
+    align-content: start;
+    gap: 0.9rem;
+  }
+
+  .drawer[hidden] {
+    display: none;
+  }
+
+  .close {
+    justify-self: end;
+    font: inherit;
+    font-size: 0.875rem;
+    background: none;
+    border: 1px solid var(--ink-soft);
+    border-radius: 2px;
+    padding: 0.25rem 0.7rem;
+    color: var(--ink);
+    cursor: pointer;
+  }
+
+  .meta {
+    color: var(--ink-soft);
+    font-size: 0.875rem;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+
+  .swatch {
+    width: 0.8rem;
+    height: 0.8rem;
+    background: var(--c);
+  }
+
+  h2 {
+    font-size: 1.5rem;
+    font-stretch: 95%;
+  }
+
+  .summary {
+    max-width: 60ch;
+  }
+
+  .quote {
+    margin: 0;
+    padding: 0.8rem 0 0.2rem 1rem;
+    border-left: 2px solid var(--c);
+  }
+
+  blockquote {
+    margin: 0;
+    font-style: italic;
+  }
+
+  :lang(ja) blockquote {
+    font-style: normal;
+  }
+
+  blockquote.missing {
+    font-style: normal;
+    color: var(--security);
+  }
+
+  figcaption {
+    margin-top: 0.5rem;
+    font-size: 0.875rem;
+    color: var(--ink-soft);
+  }
+
+  .cve:empty {
+    display: none;
+  }
+
+  .cve {
+    font-weight: 700;
+  }
+
+  .tags {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+  }
+
+  .tags:empty {
+    display: none;
+  }
+
+  .tags :global(li) {
+    font-size: 0.8125rem;
+    padding: 0.05rem 0.45rem;
+    border: 1px solid var(--rule);
+    border-radius: 2px;
+  }
+
+  .week {
+    font-size: 0.9375rem;
+  }
+</style>

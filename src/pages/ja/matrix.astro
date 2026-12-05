@@ -1,0 +1,10 @@
+---
+import Base from "../../layouts/Base.astro";
+import View from "../../views/Matrix.astro";
+import { UI } from "../../lib/i18n.ts";
+const lang = "ja";
+---
+
+<Base lang={lang} path="matrix/" current="matrix" title={UI[lang].nav.matrix}>
+  <View lang={lang} />
+</Base>

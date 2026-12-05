@@ -1,0 +1,10 @@
+---
+import Base from "../../../layouts/Base.astro";
+import View from "../../../views/WeekIndex.astro";
+import { UI } from "../../../lib/i18n.ts";
+const lang = "ja";
+---
+
+<Base lang={lang} path="weeks/" current="weeks" title={UI[lang].nav.weeks}>
+  <View lang={lang} />
+</Base>
