@@ -1,0 +1,51 @@
+# Margin notes on the column, one per quarter at most. Each says what the
+# entries in that band have in common, and only that: a note must be
+# checkable against the entries beside it.
+
+- quarter: 2022-Q4
+  en: ChatGPT ships as a free preview. Three months earlier the attack that will follow every later layer already had a name.
+  ja: ChatGPT が無料のプレビューとして公開される。その 3 か月前には、この後どの層にも出てくる攻撃にもう名前が付いていた。
+
+- quarter: 2023-Q1
+  en: Every large vendor answers within weeks. Plugins give ChatGPT its first way to act outside the chat, and indirect prompt injection is described the same month.
+  ja: 大手各社が数週間のうちに追随する。プラグインで ChatGPT が初めてチャットの外に手を出せるようになり、同じ月に間接プロンプトインジェクションの論文が出る。
+
+- quarter: 2023-Q2
+  en: Function calling lets a model ask the caller to run code. Most later agent tooling is built on this.
+  ja: function calling で、モデルが呼び出し側にコードの実行を頼めるようになる。後のエージェントの仕組みはほとんどこの上にできている。
+
+- quarter: 2024-Q4
+  en: MCP is published with no authorization layer at all. Computer use and agentic IDEs arrive in the same quarter.
+  ja: MCP が認可の仕組みをまったく持たない状態で公開される。同じ四半期に computer use とエージェント型の IDE も出てくる。
+
+- quarter: 2025-Q1
+  en: MCP adopts OAuth 2.1, with each server acting as its own authorization server. Coding and browsing agents leave the demo stage.
+  ja: MCP が OAuth 2.1 を採用する。この時点では MCP サーバーが自分で認可サーバーも兼ねる設計だった。コーディングやブラウザ操作のエージェントがデモの段階を抜ける。
+
+- quarter: 2025-Q2
+  en: The thickest band so far. MCP servers become plain OAuth resource servers, agent identity products appear at Microsoft, Okta and Auth0, and the first MCP-specific attacks are published.
+  ja: ここまでで一番厚い層。MCP サーバーは普通の OAuth リソースサーバーになり、Microsoft、Okta、Auth0 からエージェント向けの ID 製品が出て、MCP を狙った攻撃も初めて公開される。
+
+- quarter: 2025-Q3
+  en: Security has more entries than any other track. Most are agents that could rewrite their own configuration or held a token broader than the task.
+  ja: セキュリティの項目がほかのどのトラックよりも多い。ほとんどは、エージェントが自分の設定を書き換えられたか、作業に必要な範囲より広いトークンを持っていたケース。
+
+- quarter: 2025-Q4
+  en: Client registration moves from DCR toward Client ID Metadata Documents, and Anthropic hands MCP to a new foundation under the Linux Foundation.
+  ja: クライアント登録が DCR から Client ID Metadata Document へ移り始める。MCP は Anthropic を離れ、Linux Foundation 傘下の財団に移る。
+
+- quarter: 2026-Q1
+  en: Agent skill marketplaces and CI bots become the way in. In two of them a leaked release token was the starting point.
+  ja: エージェントのスキル配布所や CI のボットが侵入口になる。そのうち 2 件は、漏れたリリース用トークンが起点だった。
+
+- quarter: 2026-Q2
+  en: Every major cloud now has an agent identity product, and IETF drafts on delegation chains multiply. The enterprise IdP route (XAA / ID-JAG) is declared stable in MCP.
+  ja: 主要なクラウドがすべてエージェント向けの ID 製品を持つようになり、委任チェーンを扱う IETF の draft が増える。企業 IdP 経由の方式（XAA / ID-JAG）が MCP で stable になる。
+
+- quarter: 2026-Q3
+  en: MCP deprecates Dynamic Client Registration. A2A joins MCP under the same foundation.
+  ja: MCP が Dynamic Client Registration を非推奨にする。A2A も MCP と同じ財団に入る。
+
+- quarter: 2026-Q4
+  en: Attacks carried out by AI agents are now reported by the companies they targeted, not only by model vendors.
+  ja: AI エージェントが実行した攻撃を、モデルの開発元だけでなく、狙われた企業の側も報告するようになる。

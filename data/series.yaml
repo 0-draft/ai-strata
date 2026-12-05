@@ -1,0 +1,229 @@
+# Numeric series for /numbers/. One metric from one consistent source per series;
+# a point needs the page it came from and a phrase on that page containing the number.
+# date_precision: year means the survey year, not a publication date.
+
+- id: chatgpt-weekly-active-users
+  title_en: ChatGPT weekly active users (OpenAI-stated milestones)
+  title_ja: ChatGPT 週間アクティブユーザー数 (OpenAI 公表値)
+  unit: M users
+  source_name: OpenAI statements (direct posts or press reports of OpenAI executives)
+  note_en: 'Each value is a "more than" milestone as OpenAI stated it. A later figure of 1.2B weekly users was left out: OpenAI gave it for all its products together.'
+  note_ja: OpenAI が「〜を超えた」と発表した節目の値。その後の「週 12 億人」は OpenAI の製品全体の数字として出されたため入れていない。
+  points:
+    - date: 2023-11-06
+      value: 100
+      source: https://techcrunch.com/2023/11/06/openais-chatgpt-now-has-100-million-weekly-active-users/
+      evidence: ChatGPT now has 100 million weekly active users
+    - date: 2024-08-29
+      value: 200
+      source: https://www.thurrott.com/a-i/307773/openai-crosses-200-million-weekly-active-users
+      evidence: ChatGPT has crossed 200 million weekly active users, OpenAI told Axios today.
+    - date: 2025-02-20
+      value: 400
+      source: https://www.engadget.com/ai/chatgpt-reaches-400m-weekly-active-users-203635884.html
+      evidence: ChatGPT has surpassed 400 million weekly active users.
+    - date: 2025-03-31
+      date_precision: month
+      value: 500
+      source: https://techcrunch.com/2025/10/06/sam-altman-says-chatgpt-has-hit-800m-weekly-active-users/
+      evidence: already an increase from 500 million weekly active users at the end of March
+    - date: 2025-09-15
+      value: 700
+      source: https://openai.com/index/how-people-are-using-chatgpt/
+      evidence: 700 million weekly active users
+    - date: 2025-10-06
+      value: 800
+      source: https://techcrunch.com/2025/10/06/sam-altman-says-chatgpt-has-hit-800m-weekly-active-users/
+      evidence: More than 800 million people use ChatGPT every week
+    - date: 2026-02-27
+      value: 900
+      source: https://openai.com/index/scaling-ai-for-everyone/
+      evidence: ChatGPT is where people start with AI, with more than 900M weekly active users
+    - date: 2026-08-06
+      value: 1000
+      source: https://openai.com/index/improving-gpt-5-6-sol-in-chatgpt
+      evidence: Every week, 1 billion people turn to ChatGPT for everything from quick questions and web searches
+- id: so-devsurvey-ai-use-or-plan
+  title_en: Developers using or planning to use AI tools in their development process
+  title_ja: 開発プロセスで AI ツールを使用中または使用予定の開発者の割合
+  unit: "%"
+  source_name: Stack Overflow Developer Survey
+  note_en: Survey year. The 2026 survey dropped the "use or plan to use" question.
+  note_ja: 調査年ごとの値。2026 年の調査では「使っている、または使う予定」という設問がなくなった。
+  points:
+    - date: 2023-01-01
+      date_precision: year
+      value: 70
+      source: https://survey.stackoverflow.co/2023/#ai
+      evidence: 70% of all respondents are using or are planning to use AI tools in their development process this year.
+    - date: 2024-01-01
+      date_precision: year
+      value: 76
+      source: https://survey.stackoverflow.co/2024/ai
+      evidence: 76% of all respondents are using or are planning to use AI tools in their development process this year
+    - date: 2025-01-01
+      date_precision: year
+      value: 84
+      source: https://survey.stackoverflow.co/2025/ai
+      evidence: 84% of respondents are using or planning to use AI tools in their development process, an increase over last year (76%).
+- id: so-devsurvey-ai-currently-using
+  title_en: Developers currently using AI tools
+  title_ja: AI ツールを現在使っている開発者の割合
+  unit: "%"
+  source_name: Stack Overflow Developer Survey
+  note_en: 'Survey year. 2026 is left out: the question was reworded to "use at least one AI tool" and the sample shrank to about 31k.'
+  note_ja: 調査年ごとの値。2026 年は設問が「AI ツールを 1 つ以上使っている」に変わり、回答者も約 3.1 万人に減ったため外した。
+  points:
+    - date: 2023-01-01
+      date_precision: year
+      value: 44
+      source: https://survey.stackoverflow.co/2024/ai
+      evidence: Many more developers are currently using AI tools this year, too (62% vs. 44%).
+    - date: 2024-01-01
+      date_precision: year
+      value: 62
+      source: https://survey.stackoverflow.co/2024/ai
+      evidence: Many more developers are currently using AI tools this year, too (62% vs. 44%).
+    - date: 2025-01-01
+      date_precision: year
+      value: 79
+      source: https://stackoverflow.blog/2026/09/30/getting-ready-for-2026-results-a-look-back-on-developer-survey-findings/
+      evidence: 79% in 2025, with almost half of all respondents indicating they used AI tools daily
+- id: pew-us-adults-used-chatgpt
+  title_en: U.S. adults who say they use / have ever used ChatGPT
+  title_ja: ChatGPT を使ったことがある米国成人の割合
+  unit: "%"
+  source_name: Pew Research Center
+  note_en: Survey year (fielded in February or March). 2026 is left out because Pew changed the question.
+  note_ja: 調査年ごとの値（2〜3 月に実施）。2026 年は Pew が設問を変えたため外した。
+  points:
+    - date: 2023-01-01
+      date_precision: year
+      value: 18
+      source: https://www.pewresearch.org/chart/the-share-of-americans-who-say-they-use-chatgpt-has-more-than-doubled-since-2023/
+      evidence: "% of U.S. adults who say they ever use ChatGPT Year Percent 2023 18% 2024 23% 2025 34% 2026 44%"
+    - date: 2024-01-01
+      date_precision: year
+      value: 23
+      source: https://www.pewresearch.org/chart/the-share-of-americans-who-say-they-use-chatgpt-has-more-than-doubled-since-2023/
+      evidence: "% of U.S. adults who say they ever use ChatGPT Year Percent 2023 18% 2024 23% 2025 34% 2026 44%"
+    - date: 2025-01-01
+      date_precision: year
+      value: 34
+      source: https://www.pewresearch.org/short-reads/2025/06/25/34-of-us-adults-have-used-chatgpt-about-double-the-share-in-2023/
+      evidence: Today, 34% of U.S. adults say they have ever used ChatGPT
+- id: mckinsey-org-uses-ai-any-function
+  title_en: Organizations using AI in at least one business function
+  title_ja: 少なくとも 1 つの業務機能で AI を使う組織の割合
+  unit: "%"
+  source_name: McKinsey State of AI survey (as charted by Stanford AI Index)
+  note_en: McKinsey blocks automated fetching, so the figures are taken from the Stanford AI Index, which cites McKinsey's later-in-year survey.
+  note_ja: McKinsey のページは自動取得できないため、McKinsey の年後半の調査を引用している Stanford AI Index から取った。
+  points:
+    - date: 2023-01-01
+      date_precision: year
+      value: 55
+      source: https://hai.stanford.edu/ai-index/2025-ai-index-report/economy
+      evidence: In 2024, the proportion of survey respondents reporting AI use by their organizations jumped to 78% from 55% in 2023.
+    - date: 2024-01-01
+      date_precision: year
+      value: 78
+      source: https://hai.stanford.edu/ai-index/2025-ai-index-report/economy
+      evidence: In 2024, the proportion of survey respondents reporting AI use by their organizations jumped to 78% from 55% in 2023.
+    - date: 2025-01-01
+      date_precision: year
+      value: 88
+      source: https://hai.stanford.edu/assets/files/ai_index_report_2026_chapter_4_economy.pdf
+      evidence: uses AI in at least one business function, up to 88% in 2025 from 78% in 2024
+- id: mckinsey-org-uses-genai-any-function
+  title_en: Organizations regularly using generative AI in at least one business function
+  title_ja: 少なくとも 1 つの業務機能で生成 AI を定常利用する組織の割合
+  unit: "%"
+  source_name: McKinsey State of AI survey (as charted by Stanford AI Index)
+  note_en: From the Stanford AI Index. For 2025 its highlights page says 70% while the chapter text and figure say 79%; the figure value is used.
+  note_ja: Stanford AI Index から。2025 年はハイライトのページでは 70%、本文と図では 79% になっている。図の値を使った。
+  points:
+    - date: 2023-01-01
+      date_precision: year
+      value: 33
+      source: https://hai.stanford.edu/ai-index/2025-ai-index-report/economy
+      evidence: using generative AI in at least one business function more than doubled—from 33% in 2023 to 71% last year.
+    - date: 2024-01-01
+      date_precision: year
+      value: 71
+      source: https://hai.stanford.edu/ai-index/2025-ai-index-report/economy
+      evidence: using generative AI in at least one business function more than doubled—from 33% in 2023 to 71% last year.
+    - date: 2025-01-01
+      date_precision: year
+      value: 79
+      source: https://hai.stanford.edu/assets/files/ai_index_report_2026_chapter_4_economy.pdf
+      evidence: 79% of respondents reporting that their organizations regularly use generative AI in at least one business function, compared to 71% in 2024
+- id: anthropic-aei-claude-ai-automation-share
+  title_en: Share of Claude.ai conversations classified as automation (vs augmentation)
+  title_ja: Claude.ai 会話のうち「自動化」に分類された割合 (対「拡張」)
+  unit: "%"
+  source_name: Anthropic Economic Index
+  note_en: Share of Claude.ai conversations classed as automation rather than augmentation, dated by report. The September 2025 value comes from a methodology footnote.
+  note_ja: Claude.ai の会話のうち、拡張ではなく自動化に分類されたものの割合。日付はレポートの公開日。2025 年 9 月の値は手法の脚注から取った。
+  points:
+    - date: 2025-02-10
+      value: 43
+      source: https://www.anthropic.com/news/the-anthropic-economic-index
+      evidence: compared to automation (43%), where AI directly performs tasks
+    - date: 2025-09-15
+      value: 49
+      source: https://www.anthropic.com/research/anthropic-economic-index-september-2025-report
+      evidence: though to a lower absolute level of 45% automation versus 49% with Sonnet 4
+    - date: 2026-01-15
+      value: 45
+      source: https://www.anthropic.com/research/anthropic-economic-index-january-2026-report
+      evidence: jumped 5pp to 52% and the share deemed automated fell 4pp to 45%.
+- id: anthropic-aei-claude-ai-coding-share
+  title_en: Coding / computer & mathematical share of Claude.ai conversations
+  title_ja: Claude.ai 会話に占めるコーディング (コンピュータ・数学系) タスクの割合
+  unit: "%"
+  source_name: Anthropic Economic Index
+  note_en: Dated by report; the data behind each report is from earlier months, and the category definition shifts slightly between reports.
+  note_ja: 日付はレポートの公開日。元のデータはそれより前の月のもので、カテゴリの定義もレポートごとに少し違う。
+  points:
+    - date: 2025-02-10
+      value: 37.2
+      source: https://www.anthropic.com/news/the-anthropic-economic-index
+      evidence: 37.2% of queries sent to Claude were in this category
+    - date: 2025-09-15
+      value: 36
+      source: https://www.anthropic.com/research/anthropic-economic-index-september-2025-report
+      evidence: the use of Claude for coding continues to dominate our total sample at 36%
+    - date: 2026-01-15
+      value: 34
+      source: https://www.anthropic.com/research/anthropic-economic-index-january-2026-report
+      evidence: coding-related tasks is down from a peak of 40% in March 2025 to 34% in November 2025
+    - date: 2026-03-24
+      value: 35
+      source: https://www.anthropic.com/research/economic-index-march-2026-report
+      evidence: tasks associated with Computer and Mathematical occupations accounting for 35% of conversations on Claude.ai
+- id: mcp-monthly-sdk-downloads
+  title_en: MCP SDK monthly downloads (official project statements)
+  title_ja: MCP SDK の月間ダウンロード数 (公式発表)
+  unit: M downloads/month
+  source_name: Model Context Protocol project blog
+  note_en: Monthly downloads of the official SDKs. The July 2026 figure was stated as "close to half a billion" and is plotted at 500M.
+  note_ja: 公式 SDK の月間ダウンロード数。2026 年 7 月は「5 億近く」と書かれているので 500M としてプロットした。
+  points:
+    - date: 2025-11-30
+      date_precision: month
+      value: 90
+      source: https://blog.modelcontextprotocol.io/posts/mcp-turns-two/
+      evidence: to more than 90 million in November 2025, the month of the first birthday
+    - date: 2025-12-09
+      value: 97
+      source: https://blog.modelcontextprotocol.io/posts/2025-12-09-mcp-joins-agentic-ai-foundation/
+      evidence: Over 97 million monthly SDK downloads, 10,000 active servers
+    - date: 2026-07-28
+      value: 500
+      source: https://blog.modelcontextprotocol.io/posts/2026-07-28/
+      evidence: Across our Tier 1 SDKs, we're seeing close to half-a-billion downloads a month
+    - date: 2026-11-23
+      value: 700
+      source: https://blog.modelcontextprotocol.io/posts/mcp-turns-two/
+      evidence: more than 700 million in the last 30 days, as of November 23, 2026

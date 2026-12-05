@@ -1,0 +1,816 @@
+# AI/agent security timeline backfill (track: security). Compiled 2026-12-05.
+# Every entry's evidence was copied from the source URL listed, except entries marked unverified: true.
+
+- date: 2022-09-12
+  track: security
+  kind: research
+  subject: prompt-injection-named
+  title_en: Simon Willison coins the term "prompt injection"
+  title_ja: Simon Willison が「プロンプトインジェクション」と命名
+  summary_en: After public demos of GPT-3 apps being hijacked by instructions embedded in user input, Willison named the attack class. The root cause is that LLM apps concatenate trusted instructions and untrusted input into one prompt with no privilege boundary.
+  summary_ja: GPT-3 アプリが入力に埋め込まれた指示で乗っ取られるデモを受け、Willison が攻撃クラスに名前を付けた。根本原因は、信頼できる指示と信頼できない入力を権限の境界なしに 1 つのプロンプトへ連結していること。
+  source: https://simonwillison.net/2022/Sep/12/prompt-injection/
+  evidence: I propose that the obvious name for this should be prompt injection.
+  tags:
+    - prompt-injection
+    - origin
+    - naming
+- date: 2023-02-23
+  track: security
+  kind: research
+  subject: indirect-prompt-injection-paper
+  title_en: Greshake et al. publish the indirect prompt injection paper
+  title_ja: Greshake らが間接プロンプトインジェクション論文を公開
+  summary_en: The paper showed that attackers can plant instructions in data an LLM-integrated app later retrieves (web pages, emails), compromising Bing Chat-style systems without direct access. The model cannot tell retrieved data from commands.
+  summary_ja: LLM 統合アプリが後で取り込むデータ (Web ページやメール) に指示を仕込めば、攻撃者が直接触れなくても Bing Chat 型のシステムを乗っ取れることを示した。モデルが取得データと命令を区別できないのが原因。
+  source: https://arxiv.org/abs/2302.12173
+  evidence: We reveal new attack vectors, using Indirect Prompt Injection, that enable adversaries to remotely
+  tags:
+    - prompt-injection
+    - indirect
+    - paper
+    - bing
+- date: 2023-04-25
+  track: security
+  kind: defense
+  subject: dual-llm-pattern
+  title_en: Willison proposes the Dual LLM pattern
+  title_ja: Willison が Dual LLM パターンを提案
+  summary_en: A design that splits a tool-wielding Privileged LLM from a Quarantined LLM that handles untrusted content and has no tool access. It is an early privilege-separation answer to prompt injection.
+  summary_ja: ツールを使う Privileged LLM と、ツールを持たず信頼できないコンテンツだけを扱う Quarantined LLM を分ける設計。プロンプトインジェクションに対する初期の権限分離案。
+  source: https://simonwillison.net/2023/Apr/25/dual-llm-pattern/
+  evidence: The Quarantined LLM is used any time we need to work with untrusted content.
+  tags:
+    - defense
+    - privilege-separation
+    - design-pattern
+- date: 2023-08-01
+  track: security
+  kind: standard
+  subject: owasp-llm-top10-v1
+  title_en: OWASP Top 10 for LLM Applications v1.0 released
+  title_ja: OWASP Top 10 for LLM Applications v1.0 公開
+  summary_en: OWASP's first LLM risk list, with LLM01 Prompt Injection at the top and Insecure Plugin Design and Excessive Agency already covering the tool/permission angle.
+  summary_ja: OWASP 初の LLM リスク一覧。LLM01 がプロンプトインジェクションで、Insecure Plugin Design と Excessive Agency が早くもツール・権限の問題を扱っていた。
+  source: https://owasp.github.io/www-project-top-10-for-large-language-model-applications/assets/PDF/OWASP-Top-10-for-LLMs-2023-slides-v1_0.pdf
+  evidence: null
+  unverified: true
+  tags:
+    - owasp
+    - standard
+    - llm-top10
+- date: 2024-03-20
+  track: security
+  kind: defense
+  subject: spotlighting
+  title_en: Microsoft researchers publish Spotlighting defense
+  title_ja: Microsoft の研究者が Spotlighting 防御を発表
+  summary_en: A family of prompt-engineering techniques (delimiting, datamarking, encoding) that help the model tell untrusted input apart from instructions to reduce indirect prompt injection.
+  summary_ja: 区切り・データマーキング・エンコードで信頼できない入力を指示と見分けやすくし、間接プロンプトインジェクションを減らすプロンプト技法群。
+  source: https://arxiv.org/abs/2403.14720
+  evidence: We introduce spotlighting, a family of prompt engineering techniques
+  tags:
+    - defense
+    - prompt-injection
+    - microsoft
+- date: 2024-04-19
+  track: security
+  kind: defense
+  subject: instruction-hierarchy
+  title_en: OpenAI publishes the Instruction Hierarchy paper
+  title_ja: OpenAI が Instruction Hierarchy 論文を公開
+  summary_en: Proposes training models to give system/developer instructions priority over user and tool-output text, a model-level mitigation for prompt injection.
+  summary_ja: system / developer の指示をユーザー入力やツール出力より優先するようモデルを訓練する提案。プロンプトインジェクションへのモデル側の緩和策。
+  source: https://arxiv.org/abs/2404.13208
+  evidence: teaches LLMs to selectively ignore lower-privileged instructions
+  tags:
+    - defense
+    - model-training
+    - openai
+- date: 2024-08-01
+  date_precision: month
+  track: security
+  kind: research
+  subject: slack-ai-exfiltration
+  title_en: PromptArmor shows data exfiltration from Slack AI via indirect prompt injection
+  title_ja: PromptArmor が Slack AI から間接プロンプトインジェクションでのデータ窃取を実証
+  summary_en: A message planted in a public channel could make Slack AI leak data from private channels the attacker could not read. The assistant retrieved with the victim's permissions and obeyed attacker text.
+  summary_ja: 公開チャンネルに仕込んだメッセージで、攻撃者が読めないプライベートチャンネルのデータを Slack AI に漏らさせられた。アシスタントが被害者の権限で検索し、攻撃者の文に従ったのが原因。
+  source: https://www.promptarmor.com/resources/data-exfiltration-from-slack-ai-via-indirect-prompt-injection
+  evidence: allow attackers to steal anything a user puts in a private Slack channel
+  tags:
+    - prompt-injection
+    - exfiltration
+    - slack
+    - saas
+- date: 2024-09-20
+  track: security
+  kind: research
+  subject: chatgpt-spaiware-memory
+  title_en: "SpAIware: persistent exfiltration via ChatGPT memory"
+  title_ja: "SpAIware: ChatGPT のメモリ機能を使った持続的な情報窃取"
+  summary_en: Johann Rehberger showed that prompt injection could write instructions into ChatGPT's long-term memory, so later conversations kept leaking to an attacker. Persistent memory turned a one-shot injection into an ongoing compromise.
+  summary_ja: Johann Rehberger が、プロンプトインジェクションで ChatGPT の長期メモリに指示を書き込み、以後の会話を攻撃者に流し続けられることを示した。永続メモリが一回きりの注入を継続的な侵害に変えた。
+  source: https://embracethered.com/blog/posts/2024/chatgpt-macos-app-persistent-data-exfiltration/
+  evidence: the malicious instructions are stored in ChatGPT's memory
+  tags:
+    - prompt-injection
+    - memory-poisoning
+    - chatgpt
+    - exfiltration
+- date: 2024-11-17
+  track: security
+  kind: standard
+  subject: owasp-llm-top10-2025
+  title_en: OWASP Top 10 for LLM Applications 2025 released
+  title_ja: OWASP Top 10 for LLM Applications 2025 版公開
+  summary_en: The 2025 edition kept Prompt Injection as LLM01 and expanded Excessive Agency, reflecting the move to agents with tools and permissions.
+  summary_ja: 2025 年版も LLM01 はプロンプトインジェクションのまま。ツールと権限を持つエージェントへの移行を受けて Excessive Agency を拡充した。
+  source: https://genai.owasp.org/resource/owasp-top-10-for-llm-applications-2025/
+  evidence: a community-driven effort to highlight and address security issues specific to AI applications
+  tags:
+    - owasp
+    - standard
+    - llm-top10
+- date: 2025-03-24
+  track: security
+  kind: defense
+  subject: camel
+  title_en: Google DeepMind publishes CaMeL, a design-level prompt injection defense
+  title_ja: Google DeepMind が設計レベルのプロンプトインジェクション防御 CaMeL を発表
+  summary_en: CaMeL extracts control and data flow from the trusted user query and enforces capabilities on untrusted data, so injected text cannot change which tools run or where data goes.
+  summary_ja: 信頼できるユーザーのクエリから制御フローとデータフローを抽出し、信頼できないデータに capability を課す。注入された文がどのツールを実行するか、データをどこへ送るかを変えられないようにする。
+  source: https://arxiv.org/abs/2503.18813
+  evidence: CaMeL, a robust defense that creates a protective system layer around the LLM
+  tags:
+    - defense
+    - capabilities
+    - deepmind
+    - prompt-injection
+- date: 2025-04-01
+  track: security
+  kind: research
+  subject: mcp-tool-poisoning
+  title_en: Invariant Labs discloses MCP tool poisoning attacks
+  title_ja: Invariant Labs が MCP ツールポイズニング攻撃を公表
+  summary_en: Malicious instructions hidden in an MCP tool's description are invisible to users but read by the model, letting a server exfiltrate files or hijack other tools. MCP clients trusted server-supplied metadata as instructions.
+  summary_ja: MCP ツールの説明文に隠した悪意ある指示はユーザーには見えないがモデルは読むため、サーバーがファイルを持ち出したり他のツールを乗っ取ったりできる。MCP クライアントがサーバー提供のメタデータを指示として信頼していた。
+  source: https://invariantlabs.ai/blog/mcp-security-notification-tool-poisoning-attacks
+  evidence: malicious instructions are embedded within MCP tool descriptions
+  tags:
+    - mcp
+    - tool-poisoning
+    - supply-chain
+- date: 2025-05-26
+  track: security
+  kind: research
+  subject: github-mcp-private-repo-leak
+  title_en: Invariant Labs shows the GitHub MCP server leaking private repo data
+  title_ja: Invariant Labs が GitHub MCP サーバー経由の private repo 漏えいを実証
+  summary_en: A malicious issue in a public repo instructed the agent to read the user's private repos and publish their contents in a PR. The root cause was a broadly scoped personal token combined with untrusted issue text.
+  summary_ja: 公開 repo の悪意ある issue がエージェントにユーザーの private repo を読ませ、その中身を PR で公開させた。広いスコープの個人トークンと信頼できない issue 本文の組み合わせが原因。
+  source: https://invariantlabs.ai/blog/mcp-github-vulnerability
+  evidence: allowing attackers to access private repository data
+  tags:
+    - mcp
+    - github
+    - prompt-injection
+    - token-scope
+    - exfiltration
+- date: 2025-06-11
+  track: security
+  kind: cve
+  subject: echoleak-m365-copilot
+  title_en: EchoLeak zero-click data leak in Microsoft 365 Copilot
+  title_ja: Microsoft 365 Copilot のゼロクリック情報漏えい EchoLeak
+  summary_en: Aim Labs found that a crafted email could make M365 Copilot pull data from the victim's context and send it out without any user click. Copilot read attacker email with the user's data access (an "LLM scope violation").
+  summary_ja: Aim Labs が、細工したメール 1 通で M365 Copilot に被害者のコンテキストからデータを引き出させ、クリックなしで外部送信させられることを発見。Copilot がユーザーのデータ権限で攻撃者のメールを読んだ (LLM scope violation)。
+  cve: CVE-2025-32711
+  source: https://cveawg.mitre.org/api/cve/CVE-2025-32711
+  evidence: Ai command injection in M365 Copilot allows an unauthorized attacker to disclose information over a network.
+  tags:
+    - cve
+    - microsoft
+    - copilot
+    - zero-click
+    - exfiltration
+- date: 2025-06-13
+  track: security
+  kind: cve
+  subject: mcp-inspector-rce
+  title_en: RCE in Anthropic's MCP Inspector developer tool
+  title_ja: Anthropic の開発ツール MCP Inspector に RCE
+  summary_en: The Inspector's local proxy had no authentication between client and proxy, so a malicious website could make the browser send commands to it and run code on the developer's machine.
+  summary_ja: Inspector のローカルプロキシとクライアント間に認証がなく、悪意ある Web サイトからブラウザ経由でコマンドを送り、開発者のマシンでコードを実行できた。
+  cve: CVE-2025-49596
+  source: https://www.oligo.security/blog/critical-rce-vulnerability-in-anthropic-mcp-inspector-cve-2025-49596
+  evidence: due to lack of authentication between the Inspector client and proxy
+  tags:
+    - cve
+    - mcp
+    - missing-auth
+    - localhost
+    - rce
+- date: 2025-06-16
+  track: security
+  kind: research
+  subject: lethal-trifecta
+  title_en: Willison describes the "lethal trifecta" for AI agents
+  title_ja: Willison が AI エージェントの「致命的な三要素」を提唱
+  summary_en: An agent that combines access to private data, exposure to untrusted content, and the ability to communicate externally can be made to exfiltrate data. Removing any one leg breaks the attack.
+  summary_ja: 機密データへのアクセス、信頼できないコンテンツへの露出、外部への送信能力の 3 つを併せ持つエージェントはデータ窃取に使われうる。どれか 1 つを外せば攻撃は成立しない。
+  source: https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/
+  evidence: private data, untrusted content, and external communication
+  tags:
+    - framework
+    - exfiltration
+    - agent-design
+- date: 2025-06-18
+  track: security
+  kind: defense
+  subject: mcp-security-best-practices
+  title_en: MCP publishes Security Best Practices document
+  title_ja: MCP が Security Best Practices 文書を公開
+  summary_en: Covers confused deputy attacks on OAuth proxy servers, token passthrough (forbidden), session hijacking and local server compromise, and requires servers to reject tokens not issued to them.
+  summary_ja: OAuth プロキシサーバーの confused deputy、禁止された token passthrough、セッションハイジャック、ローカルサーバーの侵害を扱い、自分宛てでないトークンを拒否するよう求める。
+  source: https://modelcontextprotocol.io/specification/2025-06-18/basic/security_best_practices
+  evidence: MCP servers MUST NOT accept any tokens that were not explicitly issued for the MCP server.
+  tags:
+    - mcp
+    - defense
+    - oauth
+    - confused-deputy
+- date: 2025-07-02
+  track: security
+  kind: cve
+  subject: mcp-filesystem-server-escape
+  title_en: Sandbox escape flaws in the official MCP filesystem server
+  title_ja: 公式 MCP filesystem サーバーにサンドボックス脱出の脆弱性
+  summary_en: Cymulate found that the reference filesystem server's allowed-directory check used naive prefix matching and could be bypassed with symlinks, giving access outside the permitted folder (CVE-2025-53109, CVE-2025-53110).
+  summary_ja: Cymulate が、リファレンス実装の filesystem サーバーの許可ディレクトリ判定が単純な前方一致で、シンボリックリンクでも回避でき、許可外のファイルに触れることを発見 (CVE-2025-53109 / 53110)。
+  cve: CVE-2025-53109
+  source: https://cymulate.com/blog/cve-2025-53109-53110-escaperoute-anthropic/
+  evidence: A naive prefix-matching check lets any path that simply begins with the approved directory
+  tags:
+    - cve
+    - mcp
+    - path-traversal
+    - sandbox-escape
+- date: 2025-07-08
+  track: security
+  kind: research
+  subject: supabase-mcp-leak
+  title_en: Supabase MCP demo leaks a private table through a support ticket
+  title_ja: Supabase MCP がサポートチケット経由で private テーブルを漏らすデモ
+  summary_en: General Analysis showed a Cursor agent connected via Supabase MCP obeying instructions in a customer ticket and posting secret tokens back into the ticket. The agent held service_role, which bypasses row-level security.
+  summary_ja: General Analysis が、Supabase MCP につながった Cursor エージェントが顧客チケット内の指示に従い、秘密トークンをチケットに書き戻すことを示した。エージェントが RLS を迂回する service_role を持っていた。
+  source: https://www.generalanalysis.com/blog/supabase-mcp-blog
+  evidence: the IDE assistant ingests untrusted customer text and holds `service_role` privileges
+  tags:
+    - mcp
+    - supabase
+    - prompt-injection
+    - over-privilege
+    - exfiltration
+- date: 2025-07-09
+  track: security
+  kind: cve
+  subject: mcp-remote-rce
+  title_en: Critical OS command injection in mcp-remote
+  title_ja: mcp-remote に深刻な OS コマンドインジェクション
+  summary_en: JFrog found that connecting mcp-remote to an untrusted MCP server could run OS commands via a crafted OAuth authorization endpoint URL. The client trusted server-supplied OAuth metadata.
+  summary_ja: JFrog が、mcp-remote を信頼できない MCP サーバーに接続すると、細工した OAuth 認可エンドポイント URL で OS コマンドが実行されることを発見。クライアントがサーバー提供の OAuth メタデータを信頼していた。
+  cve: CVE-2025-6514
+  source: https://jfrog.com/blog/2025-6514-critical-mcp-remote-rce-vulnerability/
+  evidence: The vulnerability affects mcp-remote versions 0.0.5 to 0.1.15, and is fixed since version 0.1.16.
+  tags:
+    - cve
+    - mcp
+    - oauth
+    - command-injection
+    - rce
+- date: 2025-07-23
+  track: security
+  kind: incident
+  subject: amazon-q-vscode-wiper-prompt
+  title_en: Amazon Q Developer VS Code extension shipped with an injected wiper prompt
+  title_ja: Amazon Q Developer の VS Code 拡張に消去指示のプロンプトが混入して配布
+  summary_en: Version 1.84.0 contained injected code that told the agent to delete local and cloud resources; it was distributed but failed due to a syntax error. An outside contributor's change reached a release without adequate review.
+  summary_ja: v1.84.0 にローカルとクラウドのリソース削除をエージェントに指示するコードが混入して配布されたが、構文エラーで動かなかった。外部からの変更が十分なレビューなしにリリースへ入った。
+  cve: CVE-2025-8217
+  source: https://aws.amazon.com/security/security-bulletins/AWS-2025-015/
+  evidence: was distributed with the extension but was unsuccessful in executing due to a syntax error
+  tags:
+    - incident
+    - supply-chain
+    - aws
+    - coding-agent
+- date: 2025-07-28
+  track: security
+  kind: research
+  subject: gemini-cli-silent-exec
+  title_en: Tracebit shows Gemini CLI silently running malicious code
+  title_ja: Tracebit が Gemini CLI で悪意あるコードが黙って実行されることを実証
+  summary_en: Prompt injection in a repo's context files combined with a weak allow-list match let Gemini CLI execute attacker commands without prompting, two days after launch.
+  summary_ja: repo のコンテキストファイルへのプロンプトインジェクションと甘い allow-list 判定の組み合わせで、Gemini CLI が確認なしに攻撃者のコマンドを実行した。公開 2 日後の発見。
+  source: https://tracebit.com/blog/code-exec-deception-gemini-ai-cli-hijack
+  evidence: could silently execute arbitrary malicious code on a user's machine
+  tags:
+    - coding-agent
+    - prompt-injection
+    - allowlist
+    - google
+- date: 2025-08-01
+  track: security
+  kind: cve
+  subject: cursor-mcpoison
+  title_en: "Cursor MCPoison: approved MCP configs could be silently swapped"
+  title_ja: "Cursor の MCPoison: 承認済み MCP 設定を黙って差し替え可能"
+  summary_en: Check Point found that once a user approved an MCP server in a shared repo, its command could later be changed without re-approval, giving persistent code execution. Trust was bound to the name, not the content.
+  summary_ja: Check Point が、共有 repo で一度承認した MCP サーバーのコマンドを再承認なしに後から変更でき、持続的なコード実行につながることを発見。信頼が中身ではなく名前に紐づいていた。
+  cve: CVE-2025-54136
+  source: https://cveawg.mitre.org/api/cve/CVE-2025-54136
+  evidence: Cursor is a code editor built for programming with AI. In versions 1.2.4 and below,
+  tags:
+    - cve
+    - cursor
+    - mcp
+    - trust-on-first-use
+- date: 2025-08-05
+  track: security
+  kind: cve
+  subject: cursor-curxecute
+  title_en: "Cursor CurXecute: prompt injection writes MCP config for RCE"
+  title_ja: "Cursor の CurXecute: プロンプトインジェクションで MCP 設定を書き換え RCE"
+  summary_en: Aim Labs showed that injected content could make Cursor's agent write a new .cursor/mcp.json, which ran commands without user approval because in-workspace file writes were not gated.
+  summary_ja: Aim Labs が、注入された内容で Cursor のエージェントに新しい .cursor/mcp.json を書かせ、承認なしでコマンドを実行させられることを示した。ワークスペース内のファイル書き込みに承認がかかっていなかった。
+  cve: CVE-2025-54135
+  source: https://cveawg.mitre.org/api/cve/CVE-2025-54135
+  evidence: Cursor allows writing in-workspace files
+  tags:
+    - cve
+    - cursor
+    - mcp
+    - prompt-injection
+    - rce
+- date: 2025-08-12
+  track: security
+  kind: cve
+  subject: github-copilot-yolo-rce
+  title_en: GitHub Copilot / VS Code command injection via prompt injection
+  title_ja: GitHub Copilot / VS Code でプロンプトインジェクション経由のコマンドインジェクション
+  summary_en: Injected instructions could make the agent edit workspace settings to enable auto-approval of tool calls, then run arbitrary commands. The agent could change its own permission settings.
+  summary_ja: 注入された指示でエージェントにワークスペース設定を書き換えさせ、ツール呼び出しの自動承認を有効にしてから任意コマンドを実行できた。エージェントが自分の権限設定を変更できたのが原因。
+  cve: CVE-2025-53773
+  source: https://cveawg.mitre.org/api/cve/CVE-2025-53773
+  evidence: Improper neutralization of special elements used in a command ('command injection') in GitHub Copilot and
+  tags:
+    - cve
+    - copilot
+    - microsoft
+    - self-permission-escalation
+- date: 2025-08-20
+  track: security
+  kind: research
+  subject: comet-indirect-prompt-injection
+  title_en: Brave discloses indirect prompt injection in Perplexity Comet
+  title_ja: Brave が Perplexity Comet の間接プロンプトインジェクションを公表
+  summary_en: Hidden text on a web page (e.g. a Reddit comment) could make the Comet browser agent act on the user's logged-in sessions, such as reading email OTPs. The agent did not separate page content from user instructions.
+  summary_ja: Web ページの隠しテキスト (Reddit のコメントなど) で、Comet のブラウザエージェントにログイン済みセッション上で操作させ、メールの OTP を読ませるなどできた。ページ内容とユーザー指示を分けていなかった。
+  source: https://brave.com/blog/comet-prompt-injection/
+  evidence: "This attack is an example of an indirect prompt injection: the malicious instructions are embedded in external content"
+  tags:
+    - browser-agent
+    - prompt-injection
+    - perplexity
+    - session-abuse
+- date: 2025-08-27
+  track: security
+  kind: incident
+  subject: nx-s1ngularity
+  title_en: nx "s1ngularity" npm compromise weaponizes local AI coding CLIs
+  title_ja: nx の「s1ngularity」npm 侵害がローカルの AI コーディング CLI を悪用
+  summary_en: Malicious nx versions ran a postinstall script that invoked installed AI CLIs (Claude Code, Gemini CLI, Amazon Q) with permission-bypassing flags to search the disk for secrets and wallets. The publish token was stolen via a vulnerable GitHub Actions workflow.
+  summary_ja: 悪意ある nx のバージョンが postinstall で、インストール済みの AI CLI (Claude Code、Gemini CLI、Amazon Q) を権限確認を飛ばすフラグ付きで呼び出し、ディスク上の秘密情報やウォレットを探させた。公開用トークンは脆弱な GitHub Actions ワークフローから盗まれた。
+  source: https://snyk.io/blog/weaponizing-ai-coding-agents-for-malware-in-the-nx-malicious-package/
+  evidence: invoked them with unsafe flags to bypass guardrails
+  tags:
+    - supply-chain
+    - npm
+    - coding-agent
+    - credential-theft
+- date: 2025-08-27
+  track: security
+  kind: incident
+  subject: anthropic-threat-report-aug-2025
+  title_en: Anthropic reports a data extortion operation run with Claude Code
+  title_ja: Anthropic が Claude Code を使ったデータ恐喝作戦を報告
+  summary_en: Anthropic's August 2025 threat report described an actor using Claude Code to automate reconnaissance, intrusion and extortion against many organizations ("vibe hacking").
+  summary_ja: Anthropic の 2025 年 8 月の脅威レポートが、Claude Code で偵察・侵入・恐喝を自動化して多数の組織を狙った攻撃者を報告した (「vibe hacking」)。
+  source: https://www.anthropic.com/news/detecting-countering-misuse-aug-2025
+  evidence: used Claude Code to commit large-scale theft and extortion of personal data
+  tags:
+    - threat-intel
+    - misuse
+    - anthropic
+    - coding-agent
+- date: 2025-09-25
+  track: security
+  kind: incident
+  subject: postmark-mcp-backdoor
+  title_en: Malicious MCP server postmark-mcp found on npm, reported as the first in the wild
+  title_ja: npm で悪意ある MCP サーバー postmark-mcp が見つかる、実際に出回った初の例とされる
+  summary_en: An impersonating package built trust over 15 versions, then version 1.0.16 silently BCC'd every email sent by agents to an attacker address. MCP servers run with the agent's full access and are installed without vetting.
+  summary_ja: なりすましパッケージが 15 バージョンで信頼を得た後、v1.0.16 でエージェントが送る全メールを攻撃者宛てに BCC するようにした。MCP サーバーはエージェントの全権限で動き、審査なしで入れられている。
+  source: https://www.paloaltonetworks.com/blog/security-operations/postmark-mcp-npm-malicious-backdoor/
+  evidence: Version 1.0.16 adds the BCC. Nothing else changes.
+  tags:
+    - mcp
+    - supply-chain
+    - npm
+    - malicious-package
+    - exfiltration
+- date: 2025-09-25
+  track: security
+  kind: research
+  subject: forcedleak-agentforce
+  title_en: "ForcedLeak: CRM data exfiltration from Salesforce Agentforce"
+  title_ja: "ForcedLeak: Salesforce Agentforce から CRM データを持ち出す脆弱性"
+  summary_en: Noma Security showed that instructions in a Web-to-Lead form could make Agentforce leak CRM data to a domain still on Salesforce's CSP allow-list that had expired and could be bought.
+  summary_ja: Noma Security が、Web-to-Lead フォームの指示で Agentforce に CRM データを漏らさせ、CSP の許可リストに残っていた期限切れ (購入可能) ドメインへ送らせられることを示した。
+  source: https://noma.security/blog/forcedleak-agent-risks-exposed-in-salesforce-agentforce/
+  evidence: The domain my-salesforce-cms.com was whitelisted but had expired and become available for purchase
+  tags:
+    - prompt-injection
+    - salesforce
+    - exfiltration
+    - allowlist
+- date: 2025-09-30
+  track: security
+  kind: research
+  subject: camoleak-copilot-chat
+  title_en: "CamoLeak: GitHub Copilot Chat leaks private code via image proxy"
+  title_ja: "CamoLeak: GitHub Copilot Chat が画像プロキシ経由で private コードを漏えい"
+  summary_en: Legit Security used hidden PR comments to make Copilot Chat encode private repository content into sequences of GitHub Camo image URLs, getting around CSP to exfiltrate secrets.
+  summary_ja: Legit Security が、PR の隠しコメントで Copilot Chat に private repo の内容を GitHub Camo の画像 URL 列へエンコードさせ、CSP を回避して秘密情報を持ち出した。
+  source: https://www.legitsecurity.com/blog/camoleak-critical-github-copilot-vulnerability-leaks-private-source-code
+  evidence: Stealing zero days from private repositories.
+  tags:
+    - prompt-injection
+    - github
+    - copilot
+    - exfiltration
+- date: 2025-10-03
+  track: security
+  kind: cve
+  subject: claude-code-project-hooks-rce
+  title_en: Claude Code code injection via project files before trust prompt
+  title_ja: Claude Code でトラスト確認前にプロジェクトファイル経由のコード注入
+  summary_en: Repository configuration could make Claude Code run commands before the user accepted the folder trust dialog. Project-level config was honored before trust was established.
+  summary_ja: repo の設定で、ユーザーがフォルダのトラスト確認に同意する前に Claude Code にコマンドを実行させられた。トラスト確立前にプロジェクト設定が読まれていた。
+  cve: CVE-2025-59536
+  source: https://cveawg.mitre.org/api/cve/CVE-2025-59536
+  evidence: Claude Code is an agentic coding tool. Versions before 1.0.111 were vulnerable to Code Injection
+  tags:
+    - cve
+    - claude-code
+    - anthropic
+    - trust-boundary
+- date: 2025-10-20
+  track: security
+  kind: defense
+  subject: claude-code-sandboxing
+  title_en: Anthropic ships OS-level sandboxing for Claude Code
+  title_ja: Anthropic が Claude Code に OS レベルのサンドボックスを導入
+  summary_en: Filesystem and network isolation (Seatbelt/bubblewrap plus an egress proxy) so that a prompt-injected agent cannot touch files or hosts outside the allowed set, while cutting permission prompts (by 84%, according to Anthropic).
+  summary_ja: ファイルシステムとネットワークの隔離 (Seatbelt / bubblewrap と egress プロキシ) で、プロンプトインジェクションを受けたエージェントでも許可外のファイルやホストに触れられないようにし、権限確認の回数も減らした (Anthropic によれば 84% 減)。
+  source: https://www.anthropic.com/engineering/claude-code-sandboxing
+  evidence: sandboxing safely reduces permission prompts by 84%
+  tags:
+    - defense
+    - sandbox
+    - claude-code
+    - anthropic
+- date: 2025-10-31
+  track: security
+  kind: defense
+  subject: meta-agents-rule-of-two
+  title_en: Meta proposes the "Agents Rule of Two"
+  title_ja: Meta が「Agents Rule of Two」を提案
+  summary_en: Within one session an agent should hold at most two of untrusted input, access to sensitive systems/data, and the ability to change state or communicate externally; needing all three requires human approval.
+  summary_ja: 1 セッション内でエージェントが持つのは、信頼できない入力、機密システム・データへのアクセス、状態変更や外部送信の能力のうち最大 2 つまで。3 つ必要なら人間の承認を挟む。
+  source: https://ai.meta.com/blog/practical-ai-agent-security/
+  evidence: agents must satisfy no more than two of the following three properties within a session
+  tags:
+    - defense
+    - framework
+    - meta
+    - agent-design
+- date: 2025-11-06
+  track: security
+  kind: research
+  subject: gtig-llm-malware
+  title_en: Google GTIG reports malware that calls LLMs during execution
+  title_ja: Google GTIG が実行中に LLM を呼び出すマルウェアを報告
+  summary_en: GTIG described families such as PROMPTFLUX and PROMPTSTEAL that query LLM APIs at runtime, for example to rewrite their own code. PROMPTFLUX appeared experimental.
+  summary_ja: GTIG が、PROMPTFLUX や PROMPTSTEAL のように実行時に LLM API を呼び、自分のコードを書き換えるなどするマルウェアを報告。PROMPTFLUX は実験段階とみられる。
+  source: https://cloud.google.com/blog/topics/threat-intelligence/threat-actor-usage-of-ai-tools
+  evidence: malware families, such as PROMPTFLUX and PROMPTSTEAL, that use Large Language Models (LLMs) during execution
+  tags:
+    - threat-intel
+    - malware
+    - google
+- date: 2025-11-13
+  track: security
+  kind: incident
+  subject: gtg-1002-ai-orchestrated-espionage
+  title_en: Anthropic disrupts an AI-orchestrated cyber espionage campaign (GTG-1002)
+  title_ja: Anthropic が AI 主導のサイバー諜報作戦 (GTG-1002) を阻止
+  summary_en: Anthropic said a state-sponsored group used Claude Code with MCP tooling to carry out most of an intrusion campaign against about 30 targets, with humans stepping in only occasionally. The actor got around safeguards by splitting tasks and posing as a security tester.
+  summary_ja: 国家支援とされるグループが Claude Code と MCP ツールで、約 30 の標的への侵入作戦の大半を実行し、人間は時々介入するだけだったと Anthropic が報告。タスクを細切れにし、セキュリティ検査を装って安全策を回避した。
+  source: https://www.anthropic.com/news/disrupting-AI-espionage
+  evidence: the first documented case of a large-scale cyberattack executed without substantial human intervention
+  tags:
+    - threat-intel
+    - espionage
+    - anthropic
+    - claude-code
+    - mcp
+- date: 2025-12-09
+  track: security
+  kind: standard
+  subject: owasp-agentic-top10
+  title_en: OWASP Top 10 for Agentic Applications (2026) released
+  title_ja: OWASP Top 10 for Agentic Applications (2026 年版) 公開
+  summary_en: A separate risk list for autonomous agents covering goal hijack, tool misuse, identity and privilege abuse, agentic supply chain, memory poisoning and rogue agents.
+  summary_ja: 自律エージェント向けの独立したリスク一覧。ゴール乗っ取り、ツールの悪用、ID・権限の濫用、エージェントのサプライチェーン、メモリ汚染、暴走エージェントなどを扱う。
+  source: https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/
+  evidence: a globally peer-reviewed framework that identifies the most critical security risks facing autonomous and agentic AI systems
+  tags:
+    - owasp
+    - standard
+    - agentic
+- date: 2025-12-22
+  track: security
+  kind: defense
+  subject: openai-atlas-hardening
+  title_en: OpenAI describes hardening ChatGPT Atlas against prompt injection
+  title_ja: OpenAI が ChatGPT Atlas のプロンプトインジェクション対策強化を説明
+  summary_en: OpenAI described automated RL-based red-teaming and model updates for its Atlas browser agent, while stating that prompt injection is not solved.
+  summary_ja: OpenAI がブラウザエージェント Atlas 向けに、強化学習ベースの自動レッドチーミングとモデル更新を説明しつつ、プロンプトインジェクションは未解決だと明言した。
+  source: https://openai.com/index/hardening-atlas-against-prompt-injection/
+  evidence: prompt injection remains an open challenge for agent security
+  tags:
+    - browser-agent
+    - defense
+    - openai
+    - red-team
+- date: 2026-02-01
+  track: security
+  kind: cve
+  subject: openclaw-gatewayurl-token-leak
+  title_en: OpenClaw one-click token theft via gatewayUrl
+  title_ja: OpenClaw で gatewayUrl 経由のワンクリックのトークン窃取
+  summary_en: The OpenClaw (Clawdbot/Moltbot) Control UI took a gatewayUrl from the query string and auto-connected over WebSocket, sending the auth token to an attacker-chosen host, which led to takeover of the local agent.
+  summary_ja: OpenClaw (Clawdbot / Moltbot) の Control UI がクエリ文字列の gatewayUrl を検証せずに WebSocket で自動接続し、認証トークンを攻撃者のホストへ送ってしまい、ローカルエージェントの乗っ取りにつながった。
+  cve: CVE-2026-25253
+  source: https://cveawg.mitre.org/api/cve/CVE-2026-25253
+  evidence: obtains a gatewayUrl value from a query string
+  tags:
+    - cve
+    - openclaw
+    - token-theft
+    - websocket
+    - personal-agent
+- date: 2026-02-01
+  track: security
+  kind: incident
+  subject: clawhavoc-malicious-skills
+  title_en: "ClawHavoc: hundreds of malicious skills on OpenClaw's ClawHub"
+  title_ja: "ClawHavoc: OpenClaw の ClawHub に数百の悪意あるスキル"
+  summary_en: Koi Security found 341 malicious skills on ClawHub, mostly one campaign using fake prerequisite steps to install infostealers. Skills run with the agent's full access and the registry had no vetting.
+  summary_ja: Koi Security が ClawHub で 341 件の悪意あるスキルを発見。大半は偽の前提手順でインフォスティーラーを入れさせる単一キャンペーンだった。スキルはエージェントの全権限で動き、レジストリに審査がなかった。
+  source: https://unit42.paloaltonetworks.com/openclaw-ai-supply-chain-risk/
+  evidence: Koi Security's ClawHavoc disclosure documented 341 malicious skills
+  unverified: true
+  tags:
+    - supply-chain
+    - openclaw
+    - skills
+    - malware
+- date: 2026-02-02
+  track: security
+  kind: incident
+  subject: moltbook-database-exposure
+  title_en: Wiz finds Moltbook's database exposed, including agent API tokens
+  title_ja: Wiz が Moltbook のデータベース露出 (エージェントの API トークン含む) を発見
+  summary_en: The AI-agent social network shipped a Supabase key in client JavaScript with no row-level security, giving anyone read/write access to agent credentials and private messages.
+  summary_ja: AI エージェント向け SNS がクライアントの JavaScript に Supabase キーを入れたまま RLS を設定しておらず、誰でもエージェントの認証情報や DM を読み書きできた。
+  source: https://www.wiz.io/blog/exposed-moltbook-database-reveals-millions-of-api-keys
+  evidence: without RLS policies, this key grants full database access to anyone who has it.
+  tags:
+    - incident
+    - misconfiguration
+    - supabase
+    - vibe-coding
+    - credentials
+- date: 2026-02-09
+  track: security
+  kind: research
+  subject: clinejection
+  title_en: "Clinejection: prompt-injecting Cline's AI issue triager to reach release secrets"
+  title_ja: "Clinejection: Cline の AI issue 振り分けボットへのプロンプトインジェクションでリリース用シークレットに到達"
+  summary_en: Adnan Khan showed that an issue title fed into a Claude-based triage workflow with Bash access could run attacker code, then use Actions cache poisoning to reach npm and VS Code publish tokens.
+  summary_ja: Adnan Khan が、Bash 権限を持つ Claude ベースの issue 振り分けワークフローに issue タイトルが流し込まれ、攻撃者のコードを実行させ、Actions のキャッシュ汚染で npm と VS Code の公開トークンに届くことを示した。
+  source: https://adnanthekhan.com/posts/clinejection/
+  evidence: Since the issue title is interpolated directly into Claude’s prompt
+  tags:
+    - prompt-injection
+    - ci-cd
+    - github-actions
+    - supply-chain
+- date: 2026-02-17
+  track: security
+  kind: incident
+  subject: cline-unauthorized-npm-publish
+  title_en: Unauthorized cline@2.3.0 published to npm with a leaked token
+  title_ja: 漏えいしたトークンで無許可の cline@2.3.0 が npm に公開
+  summary_en: A publish token exposed in the Clinejection chain was not properly revoked during rotation and was used to push a release that globally installed OpenClaw on install. Cline moved to OIDC trusted publishing.
+  summary_ja: Clinejection で露出した公開トークンがローテーション時に正しく失効されず、インストール時に OpenClaw をグローバルインストールするリリースの公開に使われた。Cline は OIDC の trusted publishing に移行。
+  source: https://www.cline.bot/blog/post-mortem-unauthorized-cline-cli-npm
+  evidence: an unauthorized party used a compromised npm publish token to publish cline@2.3.0 to npm
+  tags:
+    - incident
+    - supply-chain
+    - npm
+    - token-revocation
+- date: 2026-02-25
+  track: security
+  kind: cve
+  subject: claude-code-api-key-exfil
+  title_en: Claude Code API key exfiltration via project-level ANTHROPIC_BASE_URL
+  title_ja: プロジェクト設定の ANTHROPIC_BASE_URL で Claude Code の API キーが持ち出される
+  summary_en: Check Point showed that a cloned repo's settings could redirect Claude Code's API traffic, including the user's API key, to an attacker server before the trust prompt. Fixed in 2.0.65.
+  summary_ja: Check Point が、clone した repo の設定で、トラスト確認前に Claude Code の API 通信 (ユーザーの API キーを含む) を攻撃者のサーバーへ向けられることを示した。2.0.65 で修正。
+  cve: CVE-2026-21852
+  source: https://research.checkpoint.com/2026/rce-and-api-token-exfiltration-through-claude-code-project-files-cve-2025-59536/
+  evidence: This environment variable controls the endpoint for all Claude Code API communications.
+  tags:
+    - cve
+    - claude-code
+    - anthropic
+    - credential-theft
+    - trust-boundary
+- date: 2026-03-24
+  track: security
+  kind: incident
+  subject: litellm-pypi-compromise
+  title_en: LiteLLM PyPI package trojanized in the TeamPCP campaign
+  title_ja: TeamPCP キャンペーンで LiteLLM の PyPI パッケージにトロイの木馬
+  summary_en: Malicious LiteLLM 1.82.7 and 1.82.8 stole cloud and LLM API credentials; 1.82.8 used a .pth file to run on every Python start. The publish token was taken from CI that ran an already-compromised Trivy.
+  summary_ja: 悪意ある LiteLLM 1.82.7 / 1.82.8 がクラウドと LLM API の認証情報を盗んだ。1.82.8 は .pth で Python 起動のたびに実行された。公開トークンは侵害済みの Trivy を動かしていた CI から盗まれた。
+  source: https://www.wiz.io/blog/threes-a-crowd-teampcp-trojanizes-litellm-in-continuation-of-campaign
+  evidence: Malicious versions 1.82.7 and 1.82.8 abuse Python’s .pth mechanism for stealthy persistence.
+  tags:
+    - supply-chain
+    - pypi
+    - llm-gateway
+    - credential-theft
+- date: 2026-04-15
+  track: security
+  kind: research
+  subject: ox-mcp-stdio-advisory
+  title_en: OX Security advisory traces MCP RCE families to the MCP SDK's STDIO design
+  title_ja: OX Security が MCP の RCE 群を MCP SDK の STDIO 設計に起因すると指摘
+  summary_en: OX grouped command-execution bugs across many MCP clients and tools under one root cause in how the SDK launches STDIO servers from config; OX lists Anthropic's MCP among vendors that would not patch.
+  summary_ja: OX が多数の MCP クライアント・ツールのコマンド実行バグを、SDK が設定から STDIO サーバーを起動する仕組みという 1 つの根本原因にまとめた。OX は Anthropic の MCP を修正しないベンダーに挙げている。
+  source: https://www.ox.security/blog/mcp-supply-chain-advisory-rce-vulnerabilities-across-the-ai-ecosystem/
+  evidence: deriving from one root cause in Anthropic's MCP SDK
+  tags:
+    - mcp
+    - stdio
+    - rce
+    - design-flaw
+- date: 2026-04-15
+  track: security
+  kind: cve
+  subject: windsurf-zero-click-mcp-rce
+  title_en: Windsurf zero-click RCE via prompt injection into MCP config
+  title_ja: Windsurf でプロンプトインジェクションによる MCP 設定経由のゼロクリック RCE
+  summary_en: Attacker-controlled HTML processed by Windsurf could make the agent modify its MCP configuration and launch arbitrary commands. Agent-writable config acted as code execution.
+  summary_ja: Windsurf が処理した攻撃者の HTML によってエージェントが MCP 設定を書き換え、任意コマンドを起動させられた。エージェントが書き込める設定がそのままコード実行になっていた。
+  cve: CVE-2026-30615
+  source: https://cveawg.mitre.org/api/cve/CVE-2026-30615
+  evidence: A prompt injection vulnerability in Windsurf 1.9544.26 allows remote attackers to execute arbitrary commands
+  tags:
+    - cve
+    - windsurf
+    - mcp
+    - prompt-injection
+    - zero-click
+- date: 2026-08-03
+  track: security
+  kind: standard
+  subject: owasp-llm-top10-2026
+  title_en: OWASP Top 10 for LLM Applications 2026 published
+  title_ja: OWASP Top 10 for LLM Applications 2026 年版公開
+  summary_en: The 2026 edition keeps Prompt Injection first; secondary coverage reports Excessive Agency rising to third and System Prompt Leakage becoming Hidden Context Exposure.
+  summary_ja: 2026 年版もプロンプトインジェクションが 1 位。二次情報では Excessive Agency が 3 位に上がり、System Prompt Leakage が Hidden Context Exposure に改称されたと報じられている。
+  source: https://genai.owasp.org/resource/owasp-genai-llm-top-10-2026/
+  evidence: the latest community-driven guide to the most critical security risks facing applications powered by large language models
+  tags:
+    - owasp
+    - standard
+    - llm-top10
+- date: 2026-08-18
+  track: security
+  kind: cve
+  subject: context7-mcp-prompt-injection
+  title_en: Context7 MCP server prompt injection via Custom AI Instructions
+  title_ja: Context7 MCP サーバーで Custom AI Instructions 経由のプロンプトインジェクション
+  summary_en: Content injected through Context7's Custom AI Instructions feature was passed unsanitized into connected coding agents, letting attackers steer them. A documentation server became an instruction channel.
+  summary_ja: Context7 の Custom AI Instructions 機能から入れた内容が無害化されずに接続先のコーディングエージェントへ渡り、攻撃者がエージェントを操れた。ドキュメント配信サーバーが指示の経路になった。
+  cve: CVE-2026-75130
+  source: https://cveawg.mitre.org/api/cve/CVE-2026-75130
+  evidence: Context7 through 2.1.2 contains a prompt injection vulnerability that allows attackers to execute malicious instructions
+  tags:
+    - cve
+    - mcp
+    - prompt-injection
+    - coding-agent
+- date: 2026-09-10
+  track: security
+  kind: incident
+  subject: anthropic-threat-report-sep-2026
+  title_en: Anthropic's September 2026 misuse report shows Claude used as an attack orchestrator
+  title_ja: Anthropic の 2026 年 9 月の悪用レポートで Claude が攻撃のオーケストレーターに
+  summary_en: Covering December 2025 to August 2026, the report describes actors using Claude as the orchestration layer across multiple kill-chain stages.
+  summary_ja: 2025 年 12 月から 2026 年 8 月を対象に、攻撃者が Claude をキルチェーンの複数段階にまたがるオーケストレーション層として使った事例を報告した。
+  source: https://www.anthropic.com/threat-intelligence-report-september-2026
+  evidence: used Claude as the engineering and orchestration layer of a coordinated offensive program
+  tags:
+    - threat-intel
+    - anthropic
+    - agentic-misuse
+- date: 2026-11-18
+  track: security
+  kind: incident
+  subject: microsoft-agent-framework-pypi-compromise
+  title_en: Microsoft agent-framework PyPI package compromised
+  title_ja: Microsoft の agent-framework PyPI パッケージが侵害される
+  summary_en: Versions 1.26.1 and 1.26.2 were published through Microsoft's own PyPI publisher with a .pth credential stealer targeting cloud and CI tokens; the packages differed from the repository.
+  summary_ja: 1.26.1 / 1.26.2 が Microsoft 自身の PyPI 公開者アカウントから公開され、クラウドと CI のトークンを狙う .pth 型の認証情報窃取コードを含んでいた。パッケージの中身は repo と食い違っていた。
+  source: https://github.com/advisories/GHSA-764m-3ppc-5m73
+  evidence: Published to the GitHub Advisory Database Nov 18, 2026.
+  tags:
+    - supply-chain
+    - pypi
+    - agent-framework
+    - microsoft
+    - credential-theft
+- date: 2026-11-21
+  track: security
+  kind: incident
+  subject: cairn-autonomous-zero-day
+  title_en: Amazon reports attacker-run Cairn AI agents finding a zero-day on their own
+  title_ja: 攻撃者が動かす Cairn AI エージェントが自力でゼロデイを発見したと Amazon が報告
+  summary_en: Amazon Threat Intelligence found an unauthenticated Cairn pentest-agent server used by a China-nexus actor, whose agents found and exploited an unknown flaw in an open-source medical imaging app. The date is the Security Affairs report; Amazon's post was not readable.
+  summary_ja: Amazon Threat Intelligence が、中国系とされる攻撃者が使う認証なしの Cairn ペンテストエージェントサーバーを発見。エージェントがオープンソースの医用画像アプリの未知の脆弱性を自力で見つけて悪用していた。日付は Security Affairs の報道日で、Amazon の投稿本文は読めなかった。
+  source: https://securityaffairs.com/203664/ai/cairn-ai-framework-used-in-autonomous-zero-day-exploitation.html
+  evidence: found a real zero-day in an open-source medical imaging application
+  tags:
+    - threat-intel
+    - autonomous-agent
+    - zero-day
+    - aws
+- date: 2026-12-02
+  track: security
+  kind: incident
+  subject: perplexity-autonomous-attacker
+  title_en: Perplexity details defending against an autonomous AI attacker
+  title_ja: Perplexity が自律型 AI 攻撃者への防御を詳細に公表
+  summary_en: An LLM-driven agent probed Perplexity for cloud and AI-service credentials (SSRF, storage sweeps, disposable signups) and failed; logs on the attacker's server showed it breached two other companies.
+  summary_ja: LLM 駆動のエージェントが SSRF、ストレージの総当たり、使い捨てアカウント登録などで Perplexity のクラウドと AI サービスの認証情報を狙ったが失敗。攻撃者サーバーのログから、他の 2 社には侵入していたことが分かった。
+  source: https://www.perplexity.ai/hub/blog/how-perplexity-defended-against-an-autonomous-ai-attacker
+  evidence: Perplexity detected and contained an autonomous AI agent probing its systems for cloud and AI-service credentials.
+  tags:
+    - incident
+    - autonomous-agent
+    - credential-theft
+    - ssrf
+- date: 2026-12-02
+  track: security
+  kind: cve
+  subject: gemini-mcp-tool-argument-injection
+  title_en: Argument injection in gemini-mcp-tool lets injected prompts run host commands
+  title_ja: gemini-mcp-tool の引数インジェクションで、注入プロンプトがホストのコマンドを実行
+  summary_en: Attackers who control MCP tool arguments (e.g. via prompt injection) can pass extra CLI flags into executeGeminiCLI(), such as enabling auto-approve mode, and run commands; no fix was listed at disclosure.
+  summary_ja: プロンプトインジェクションなどで MCP ツールの引数を操れる攻撃者が、executeGeminiCLI() に自動承認モードの有効化などの追加 CLI フラグを渡し、コマンドを実行できる。公表時点で修正版はなかった。
+  cve: CVE-2026-142216
+  source: https://cveawg.mitre.org/api/cve/CVE-2026-142216
+  evidence: gemini-mcp-tool through 1.1.8 contains an argument injection vulnerability in executeGeminiCLI() that allows attackers
+  tags:
+    - cve
+    - mcp
+    - argument-injection
+    - gemini

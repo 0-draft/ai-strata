@@ -1,0 +1,288 @@
+- date: 2023-11-06
+  track: usage
+  kind: milestone
+  subject: chatgpt-weekly-active-users
+  title_en: ChatGPT reaches 100M weekly active users
+  title_ja: ChatGPT が週間アクティブ 1 億人に到達
+  summary_en: Sam Altman announces 100M weekly active users at OpenAI's first DevDay.
+  summary_ja: OpenAI 初の DevDay で Altman が週間アクティブ 1 億人を発表。
+  source: https://techcrunch.com/2023/11/06/openais-chatgpt-now-has-100-million-weekly-active-users/
+  evidence: ChatGPT now has 100 million weekly active users
+  tags:
+    - openai
+    - chatgpt
+    - wau
+- date: 2024-08-29
+  track: usage
+  kind: milestone
+  subject: chatgpt-weekly-active-users
+  title_en: ChatGPT crosses 200M weekly active users
+  title_ja: ChatGPT が週間アクティブ 2 億人を突破
+  summary_en: OpenAI tells Axios ChatGPT has doubled to 200M weekly users in about nine months.
+  summary_ja: OpenAI が Axios に週間 2 億人を公表。約 9 か月で倍増。
+  source: https://www.thurrott.com/a-i/307773/openai-crosses-200-million-weekly-active-users
+  evidence: ChatGPT has crossed 200 million weekly active users, OpenAI told Axios today.
+  tags:
+    - openai
+    - chatgpt
+    - wau
+- date: 2025-02-10
+  track: usage
+  kind: report
+  subject: anthropic-economic-index
+  title_en: Anthropic launches the Economic Index
+  title_ja: Anthropic Economic Index 創刊
+  summary_en: First report finds Claude use leans to augmentation (57%) over automation (43%); computer & math tasks are 37.2% of queries.
+  summary_ja: 初回レポート。Claude 利用は拡張 57% / 自動化 43%、コンピュータ・数学系が 37.2%。
+  source: https://www.anthropic.com/news/the-anthropic-economic-index
+  evidence: AI use leans more toward augmentation (57%)
+  tags:
+    - anthropic
+    - economic-index
+    - augmentation
+    - coding
+- date: 2025-02-20
+  track: usage
+  kind: milestone
+  subject: chatgpt-weekly-active-users
+  title_en: ChatGPT surpasses 400M weekly active users
+  title_ja: ChatGPT が週間アクティブ 4 億人を突破
+  summary_en: OpenAI COO Brad Lightcap says ChatGPT passed 400M weekly users, double the August 2024 count.
+  summary_ja: OpenAI COO Lightcap が週間 4 億人を公表。2024 年 8 月から倍増。
+  source: https://www.engadget.com/ai/chatgpt-reaches-400m-weekly-active-users-203635884.html
+  evidence: ChatGPT has surpassed 400 million weekly active users.
+  tags:
+    - openai
+    - chatgpt
+    - wau
+- date: 2025-03-27
+  track: usage
+  kind: report
+  subject: anthropic-economic-index
+  title_en: Anthropic Economic Index second report (Claude 3.7 Sonnet)
+  title_ja: Anthropic Economic Index 第 2 弾 (Claude 3.7 Sonnet)
+  summary_en: Augmentation/automation balance essentially unchanged; learning interactions rise from ~23% to ~28%.
+  summary_ja: 拡張と自動化の比率はほぼ横ばい。学習目的の対話が約 23% から約 28% に増加。
+  source: https://www.anthropic.com/news/anthropic-economic-index-insights-from-claude-sonnet-3-7
+  evidence: the balance of augmentation and automation is essentially unchanged in our new data, with augmentation still comprising 57% of usage
+  tags:
+    - anthropic
+    - economic-index
+    - augmentation
+- date: 2025-06-25
+  track: usage
+  kind: report
+  subject: pew-chatgpt-use
+  title_en: "Pew: 34% of U.S. adults have used ChatGPT"
+  title_ja: "Pew: 米国成人の 34% が ChatGPT 利用経験あり"
+  summary_en: Share roughly doubled since 2023; 28% of employed adults use ChatGPT for work.
+  summary_ja: 2023 年からほぼ倍増。就業者の 28% が仕事で ChatGPT を使用。
+  source: https://www.pewresearch.org/short-reads/2025/06/25/34-of-us-adults-have-used-chatgpt-about-double-the-share-in-2023/
+  evidence: 34% of U.S. adults have used ChatGPT, about double the share in 2023
+  tags:
+    - pew
+    - chatgpt
+    - consumer
+    - survey
+- date: 2025-08-01
+  track: usage
+  kind: report
+  subject: so-devsurvey-2025
+  title_en: "Stack Overflow 2025 Developer Survey: trust in AI falls, 31% use agents"
+  title_ja: "Stack Overflow 2025 年調査: 信頼低下、エージェント利用 31%"
+  summary_en: 84% use or plan to use AI tools, but trust in AI falls to 32% (from 43–45%); 31% currently use AI agents.
+  summary_ja: AI ツールを使用中または使用予定が 84%。一方で AI への信頼は 43–45% から 32% に低下。エージェントを現在使っているのは 31%。
+  source: https://stackoverflow.blog/2025/08/01/diving-into-the-results-of-the-2025-developer-survey/
+  evidence: 31% of users said they are currently using them.
+  tags:
+    - stack-overflow
+    - developers
+    - agents
+    - trust
+- date: 2025-09-08
+  track: usage
+  kind: milestone
+  subject: mcp-registry
+  title_en: Official MCP Registry launches in preview
+  title_ja: MCP 公式 Registry がプレビュー公開
+  summary_en: Open catalog and API for discovering publicly available MCP servers.
+  summary_ja: 公開 MCP サーバーを探すための公式カタログと API が登場。
+  source: https://blog.modelcontextprotocol.io/posts/2025-09-08-mcp-registry-preview/
+  evidence: The MCP Registry is now available in preview.
+  tags:
+    - mcp
+    - registry
+    - agents
+- date: 2025-09-15
+  track: usage
+  kind: report
+  subject: openai-how-people-use-chatgpt
+  title_en: OpenAI publishes "How people are using ChatGPT"
+  title_ja: OpenAI が「How people are using ChatGPT」を公開
+  summary_en: OpenAI calls it the largest study of consumer ChatGPT use (700M WAU); ~70% of messages are non-work; Asking 49%, Doing 40%, Expressing 11%.
+  summary_ja: OpenAI は消費者の ChatGPT 利用について最大規模の調査としている (週 7 億人規模)。約 70% が仕事以外、Asking 49% / Doing 40% / Expressing 11%。
+  source: https://openai.com/index/how-people-are-using-chatgpt/
+  evidence: Approximately 70% is non-work
+  tags:
+    - openai
+    - chatgpt
+    - usage-categories
+- date: 2025-09-15
+  track: usage
+  kind: report
+  subject: anthropic-economic-index
+  title_en: Anthropic Economic Index finds automation overtaking augmentation for the first time
+  title_ja: Anthropic Economic Index で初めて「自動化」が「拡張」を上回る
+  summary_en: Directive conversations on Claude.ai rise from 27% to 39%; coding still 36% of usage; first report where automation exceeds augmentation.
+  summary_ja: Claude.ai の指示型対話が 27% から 39% に上昇。コーディングは 36%。自動化が拡張を初めて上回った。
+  source: https://www.anthropic.com/research/anthropic-economic-index-september-2025-report
+  evidence: This is the first report where automation usage exceeds augmentation usage.
+  tags:
+    - anthropic
+    - economic-index
+    - automation
+    - geography
+- date: 2025-10-06
+  track: usage
+  kind: milestone
+  subject: chatgpt-weekly-active-users
+  title_en: ChatGPT hits 800M weekly active users (DevDay 2025)
+  title_ja: ChatGPT が週間 8 億人 (DevDay 2025)
+  summary_en: Altman reports 800M weekly users and 4M developers at DevDay 2025.
+  summary_ja: DevDay 2025 で週間 8 億人・開発者 400 万人を発表。
+  source: https://techcrunch.com/2025/10/06/sam-altman-says-chatgpt-has-hit-800m-weekly-active-users/
+  evidence: More than 800 million people use ChatGPT every week
+  tags:
+    - openai
+    - chatgpt
+    - wau
+    - devday
+- date: 2026-01-15
+  track: usage
+  kind: report
+  subject: anthropic-economic-index
+  title_en: Anthropic Economic Index (Jan 2026) shows augmentation back in the lead
+  title_ja: Anthropic Economic Index (2026 年 1 月) で「拡張」が再び首位に
+  summary_en: On Claude.ai augmentation rises to 52% vs automation 45% (Nov 2025 data); coding share down from 40% peak to 34%.
+  summary_ja: Claude.ai で拡張 52% / 自動化 45% に反転。コーディング比率は 40% のピークから 34% へ。
+  source: https://www.anthropic.com/research/anthropic-economic-index-january-2026-report
+  evidence: The share of conversations classified as augmented jumped 5pp to 52%
+  tags:
+    - anthropic
+    - economic-index
+    - augmentation
+    - coding
+- date: 2026-02-27
+  track: usage
+  kind: milestone
+  subject: chatgpt-weekly-active-users
+  title_en: ChatGPT passes 900M weekly active users
+  title_ja: ChatGPT が週間 9 億人を突破
+  summary_en: OpenAI's funding announcement cites more than 900M weekly active users.
+  summary_ja: OpenAI の資金調達発表で週間 9 億人超を公表。
+  source: https://openai.com/index/scaling-ai-for-everyone/
+  evidence: ChatGPT is where people start with AI, with more than 900M weekly active users
+  tags:
+    - openai
+    - chatgpt
+    - wau
+- date: 2026-03-24
+  track: usage
+  kind: report
+  subject: anthropic-economic-index
+  title_en: Anthropic Economic Index "Learning Curves" (Mar 2026)
+  title_ja: Anthropic Economic Index「Learning Curves」(2026 年 3 月)
+  summary_en: Coding remains top use (computer & math tasks 35% of Claude.ai conversations); usage diversifies as top-10 task share falls.
+  summary_ja: コーディングは依然首位 (35%)。上位 10 タスクの比率が下がり用途が分散。
+  source: https://www.anthropic.com/research/economic-index-march-2026-report
+  evidence: Coding remains the most common use on our platforms
+  tags:
+    - anthropic
+    - economic-index
+    - coding
+- date: 2026-06-17
+  track: usage
+  kind: report
+  subject: pew-chatgpt-use
+  title_en: "Pew Americans and AI 2026: 44% use ChatGPT"
+  title_ja: "Pew「Americans and AI 2026」: ChatGPT 利用 44%"
+  summary_en: A little under half of U.S. adults now use ChatGPT, up from 34% a year earlier.
+  summary_ja: 米国成人の半数弱が ChatGPT を利用。前年 34% から上昇。
+  source: https://www.pewresearch.org/internet/2026/06/17/americans-and-ai-2026-chatbots-smart-devices-and-views-on-impact/
+  evidence: A little under half of U.S. adults (44%) now report using the chatbot, up from 34% last year.
+  tags:
+    - pew
+    - chatgpt
+    - consumer
+    - survey
+- date: 2026-06-26
+  track: usage
+  kind: report
+  subject: anthropic-economic-index
+  title_en: Anthropic Economic Index "Cadences" (Jun 2026)
+  title_ja: Anthropic Economic Index「Cadences」(2026 年 6 月)
+  summary_en: Links ~9,700 survey respondents to usage; 54% of Claude Code sessions served by Opus; personal use near 50% on weekends.
+  summary_ja: 約 9,700 人の調査と利用データを接続。Claude Code セッションの 54% が Opus、週末は私用が 5 割弱。
+  source: https://www.anthropic.com/research/economic-index-june-2026-report
+  evidence: "Claude Code sessions run on the most capable models far more often (54% are served by Opus"
+  tags:
+    - anthropic
+    - economic-index
+    - claude-code
+- date: 2026-08-06
+  track: usage
+  kind: milestone
+  subject: chatgpt-weekly-active-users
+  title_en: ChatGPT reaches 1 billion weekly users
+  title_ja: ChatGPT が週間 10 億人に到達
+  summary_en: OpenAI states 1 billion people use ChatGPT every week.
+  summary_ja: OpenAI が毎週 10 億人が ChatGPT を使っていると公表。
+  source: https://openai.com/index/improving-gpt-5-6-sol-in-chatgpt
+  evidence: Every week, 1 billion people turn to ChatGPT
+  tags:
+    - openai
+    - chatgpt
+    - wau
+- date: 2026-08-31
+  track: usage
+  kind: milestone
+  subject: chatgpt-ads
+  title_en: OpenAI launches ad-supported free tier for ChatGPT
+  title_ja: OpenAI が ChatGPT の広告付き無料プランを導入
+  summary_en: OpenAI frames ads as keeping ChatGPT available to its 1B+ weekly users.
+  summary_ja: 週 10 億人超への無料提供を維持する手段として広告を導入。
+  source: https://openai.com/index/expanding-access-to-ai-with-chatgpt-ads/
+  evidence: an advertising-supported free tier that helps keep ChatGPT available to more than 1 billion weekly active users.
+  tags:
+    - openai
+    - chatgpt
+    - monetization
+- date: 2026-10-06
+  track: usage
+  kind: report
+  subject: so-devsurvey-2026
+  title_en: "Stack Overflow 2026 Developer Survey: Claude Code is the top agent"
+  title_ja: "Stack Overflow 2026 年調査: 最も使われるエージェントは Claude Code"
+  summary_en: 83% use at least one AI tool; 73% of coding-assistant users use them daily; Claude Code (66%) and Copilot (59%) lead agents; favorability 62%.
+  summary_ja: 83% が AI ツールを利用、コーディング支援利用者の 73% が毎日使用。エージェントは Claude Code 66%、Copilot 59%。好意的評価は 62%。
+  source: https://stackoverflow.blog/2026/10/06/the-results-of-the-2026-developer-survey-are-here/
+  evidence: The agents of choice are Claude Code (66%) and GitHub Copilot (59%).
+  tags:
+    - stack-overflow
+    - developers
+    - agents
+    - claude-code
+- date: 2026-11-24
+  track: usage
+  kind: milestone
+  subject: mcp-turns-two
+  title_en: MCP turns two with 700M+ monthly SDK downloads and 5B total
+  title_ja: MCP が 2 周年、SDK の DL は月間 7 億超・累計 50 億
+  summary_en: MCP SDKs cross 5B total downloads, 4.5B+ in the past year; Skills over MCP and Events in beta.
+  summary_ja: SDK 累計 DL が 50 億を突破し、うち 45 億超が直近 1 年。Skills over MCP と Events がベータ。
+  source: https://blog.modelcontextprotocol.io/posts/mcp-turns-two/
+  evidence: our SDKs just crossed 5 billion total downloads, and more than 4.5 billion of those came in the past year alone.
+  tags:
+    - mcp
+    - sdk
+    - agents

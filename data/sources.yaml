@@ -1,0 +1,62 @@
+# Feeds the weekly collector reads. Each item that is new, not already cited by
+# an entry and not listed in data/seen.txt becomes a candidate for Claude to
+# sort. `match` (case-insensitive regex on title + summary) keeps busy feeds on
+# topic. Add a feed here before adding a one-off entry from the same place twice.
+#
+# kind: atom | rss | datatracker | nvd
+
+- id: mcp-spec
+  track: agent-auth
+  kind: atom
+  url: https://github.com/modelcontextprotocol/modelcontextprotocol/releases.atom
+
+- id: a2a
+  track: agent-auth
+  kind: atom
+  url: https://github.com/a2aproject/A2A/releases.atom
+
+- id: ietf-agent-drafts
+  track: agent-auth
+  kind: datatracker
+  # Working-group drafts only: dozens of individual agent drafts appear every week.
+  url: https://datatracker.ietf.org/api/v1/doc/document/?type=draft&name__startswith=draft-ietf-&title__icontains=agent&limit=100&format=json
+  match: "\\b(ai|llm|agent(s|ic)?)\\b.*\\b(auth|oauth|identity|token|delegat|credential)"
+
+- id: openid
+  track: agent-auth
+  kind: rss
+  url: https://openid.net/feed/
+  match: "\\b(ai|agent(s|ic)?|mcp)\\b"
+
+- id: openai-news
+  track: products
+  kind: rss
+  url: https://openai.com/news/rss.xml
+
+- id: google-ai
+  track: products
+  kind: rss
+  url: https://blog.google/technology/ai/rss/
+  match: "gemini|agent|model"
+
+- id: github-changelog
+  track: products
+  kind: rss
+  url: https://github.blog/changelog/feed/
+  match: "copilot|agent|mcp|model"
+
+- id: claude-code
+  track: products
+  kind: atom
+  url: https://github.com/anthropics/claude-code/releases.atom
+  match: "mcp|oauth|sandbox|permission|plugin|skill|agent"
+
+- id: willison-prompt-injection
+  track: security
+  kind: atom
+  url: https://simonwillison.net/tags/prompt-injection.atom
+
+- id: nvd-mcp
+  track: security
+  kind: nvd
+  url: https://services.nvd.nist.gov/rest/json/cves/2.0?keywordSearch=Model%20Context%20Protocol

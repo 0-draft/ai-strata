@@ -1,0 +1,502 @@
+# AI client x MCP / agent-auth capability support matrix
+# Built 2026-12-05 from primary sources (vendor changelogs, release notes, docs, GitHub releases/PRs).
+# A missing cell means "no primary source found", NOT "unsupported".
+meta:
+  generated: 2026-12-05
+  date_precision_values:
+    day: "since is the exact date shown by the source (or by date_source)"
+    month: "source only gives a month; since is YYYY-MM-01"
+    observed: "vendor doc confirms support as of `since` (fetch date or archive snapshot date); first-ship date unknown, true date is earlier or equal"
+  conventions:
+    - "date_source is given when the date comes from a different page than the evidence (npm publish time, GitHub release tag, launch post)"
+    - "for GitHub PRs, since is the merge date unless noted; first release containing it may be later"
+
+capabilities:
+  - id: mcp_stdio
+    label_en: Local MCP servers (stdio)
+    label_ja: ローカル MCP サーバー (stdio)
+    note_en: The client launches an MCP server as a local subprocess and talks to it over stdin/stdout.
+    note_ja: クライアントが MCP サーバーをローカルのサブプロセスとして起動し、stdin/stdout で通信する。
+  - id: mcp_remote
+    label_en: Remote MCP servers
+    label_ja: リモート MCP サーバー
+    note_en: The client connects to an MCP server over the network via Streamable HTTP or the older SSE transport.
+    note_ja: クライアントが Streamable HTTP (または旧 SSE) でネットワーク越しの MCP サーバーに接続する。
+  - id: oauth
+    label_en: OAuth for remote MCP
+    label_ja: リモート MCP の OAuth 認可
+    note_en: The client runs an OAuth authorization-code (PKCE) sign-in so the user can authorize a protected remote server.
+    note_ja: 保護されたリモートサーバーに対し、クライアントが OAuth 認可コードフロー (PKCE) でユーザーのサインインを行う。
+  - id: dcr
+    label_en: Dynamic Client Registration (RFC 7591)
+    label_ja: 動的クライアント登録 (RFC 7591)
+    note_en: The client registers itself with the server's authorization server at runtime instead of needing a pre-issued client ID.
+    note_ja: 事前発行の client ID なしに、クライアントが実行時に認可サーバーへ自分を登録する。
+  - id: prm
+    label_en: Protected Resource Metadata discovery (RFC 9728)
+    label_ja: 保護リソースメタデータによる探索 (RFC 9728)
+    note_en: The client reads the MCP server's /.well-known/oauth-protected-resource document to find which authorization server to use.
+    note_ja: MCP サーバーの /.well-known/oauth-protected-resource を読んで、使うべき認可サーバーを見つける。
+  - id: cimd
+    label_en: Client ID Metadata Documents
+    label_ja: Client ID メタデータドキュメント (CIMD)
+    note_en: The client's ID is an HTTPS URL pointing to a JSON document describing it, so no registration call is needed.
+    note_ja: クライアント ID 自体が自身を記述する JSON の HTTPS URL で、登録 API 呼び出しが不要になる方式。
+  - id: elicitation
+    label_en: Elicitation
+    label_ja: エリシテーション (入力要求)
+    note_en: The MCP server can pause a tool call to ask the user for structured input (form) or send them to a URL.
+    note_ja: MCP サーバーがツール実行の途中でユーザーにフォーム入力や URL での操作を求められる。
+
+clients:
+  - id: claude-desktop
+    name: Claude Desktop
+    vendor: Anthropic
+  - id: claude-ai
+    name: claude.ai (web connectors)
+    vendor: Anthropic
+  - id: claude-code
+    name: Claude Code
+    vendor: Anthropic
+  - id: chatgpt
+    name: ChatGPT (connectors / developer mode / apps)
+    vendor: OpenAI
+  - id: codex-cli
+    name: OpenAI Codex CLI
+    vendor: OpenAI
+  - id: cursor
+    name: Cursor
+    vendor: Anysphere
+    note: "cursor.com now shows the banner 'Cursor is now Grok Build' and the docs use the 'Grok Build' name (fetched 2026-12-05)"
+  - id: vscode-copilot
+    name: VS Code (GitHub Copilot)
+    vendor: Microsoft / GitHub
+  - id: windsurf
+    name: Windsurf
+    vendor: Cognition
+    note: "docs.windsurf.com MCP page now documents 'Devin Local' (fetched 2026-12-05)"
+  - id: gemini-cli
+    name: Gemini CLI
+    vendor: Google
+  - id: zed
+    name: Zed
+    vendor: Zed Industries
+  - id: goose
+    name: Goose
+    vendor: Block / AAIF (repo now aaif-goose/goose)
+
+cells:
+  # ---------------- Claude Desktop ----------------
+  - client: claude-desktop
+    capability: mcp_stdio
+    since: 2024-11-25
+    source: https://www.anthropic.com/news/model-context-protocol
+    evidence: "Local MCP server support in the Claude Desktop apps"
+  - client: claude-desktop
+    capability: mcp_remote
+    since: 2025-05-01
+    source: https://www.anthropic.com/news/integrations
+    evidence: "allowing Claude to work seamlessly with remote MCP servers across the web and desktop apps"
+    note: "Remote servers are added via Settings > Connectors and brokered by Anthropic's cloud, not via claude_desktop_config.json"
+  - client: claude-desktop
+    capability: oauth
+    since: 2025-06-03
+    date_precision: observed
+    source: https://web.archive.org/web/20250603172825/https://support.anthropic.com/en/articles/11503834-building-custom-integrations-via-remote-mcp-servers
+    evidence: "Claude supports both authless and OAuth-based remote servers"
+    note: "Earliest archived snapshot of the help article; it covers Claude.ai & Claude for Desktop. Integrations launched 2025-05-01, so OAuth likely shipped then (unverified)."
+  - client: claude-desktop
+    capability: dcr
+    since: 2025-06-03
+    date_precision: observed
+    source: https://web.archive.org/web/20250603172825/https://support.anthropic.com/en/articles/11503834-building-custom-integrations-via-remote-mcp-servers
+    evidence: "For OAuth-based servers, Claude requires Dynamic Client Registration support"
+  - client: claude-desktop
+    capability: prm
+    since: 2026-12-05
+    date_precision: observed
+    source: https://claude.com/docs/connectors/building/authentication
+    evidence: "Claude locates your authorization server through your protected resource metadata document"
+    note: "Page states the same auth infrastructure backs claude.ai, Claude Desktop, mobile, Claude Code and Cowork. The 2025-06/07 help-article snapshots said Claude supported only the 3/26 auth spec."
+  - client: claude-desktop
+    capability: cimd
+    since: 2026-12-05
+    date_precision: observed
+    source: https://claude.com/docs/connectors/building/authentication
+    evidence: "with the Client ID Metadata Document that Anthropic hosts for it, through Dynamic Client Registration"
+  - client: claude-desktop
+    capability: elicitation
+    since: 2026-11-24
+    source: https://claude.com/changelog/mcp-elicitation
+    evidence: "Elicitation is generally available in Claude and Claude Code on Pro, Max, and Ultra plans"
+    note: "GA date; 'Claude' product label (web/desktop). Earlier beta, if any, not found. Team/Enterprise rollout ongoing."
+
+  # ---------------- claude.ai ----------------
+  - client: claude-ai
+    capability: mcp_remote
+    since: 2025-05-01
+    source: https://www.anthropic.com/news/integrations
+    evidence: "allowing Claude to work seamlessly with remote MCP servers across the web and desktop apps"
+    note: "Launched for Max/Enterprise/Team first; the 2025-06-03 help snapshot lists SSE only, with Streamable HTTP 'coming soon'"
+  - client: claude-ai
+    capability: oauth
+    since: 2025-06-03
+    date_precision: observed
+    source: https://web.archive.org/web/20250603172825/https://support.anthropic.com/en/articles/11503834-building-custom-integrations-via-remote-mcp-servers
+    evidence: "Claude supports both authless and OAuth-based remote servers"
+  - client: claude-ai
+    capability: dcr
+    since: 2025-06-03
+    date_precision: observed
+    source: https://web.archive.org/web/20250603172825/https://support.anthropic.com/en/articles/11503834-building-custom-integrations-via-remote-mcp-servers
+    evidence: "For OAuth-based servers, Claude requires Dynamic Client Registration support"
+  - client: claude-ai
+    capability: prm
+    since: 2026-12-05
+    date_precision: observed
+    source: https://claude.com/docs/connectors/building/authentication
+    evidence: "Claude locates your authorization server through your protected resource metadata document"
+  - client: claude-ai
+    capability: cimd
+    since: 2026-12-05
+    date_precision: observed
+    source: https://claude.com/docs/connectors/building/authentication
+    evidence: "with the Client ID Metadata Document that Anthropic hosts for it, through Dynamic Client Registration"
+  - client: claude-ai
+    capability: elicitation
+    since: 2026-11-24
+    source: https://claude.com/changelog/mcp-elicitation
+    evidence: "Elicitation is generally available in Claude and Claude Code on Pro, Max, and Ultra plans"
+
+  # ---------------- Claude Code ----------------
+  - client: claude-code
+    capability: mcp_stdio
+    since: 2025-03-05
+    source: https://raw.githubusercontent.com/anthropics/claude-code/main/CHANGELOG.md
+    date_source: https://registry.npmjs.org/@anthropic-ai/claude-code
+    evidence: "Interactive MCP setup wizard: Run \"claude mcp add\" to add MCP servers"
+    note: "v0.2.32 (npm publish 2025-03-05) is the earliest MCP changelog entry; MCP existed at the Feb 2025 preview but changelog starts later"
+  - client: claude-code
+    capability: mcp_remote
+    since: 2025-03-25
+    source: https://raw.githubusercontent.com/anthropics/claude-code/main/CHANGELOG.md
+    date_source: https://registry.npmjs.org/@anthropic-ai/claude-code
+    evidence: "Added support for MCP SSE transport"
+    note: "v0.2.54. Streamable HTTP added in v1.0.27 (2025-06-17)."
+  - client: claude-code
+    capability: oauth
+    since: 2025-06-17
+    source: https://raw.githubusercontent.com/anthropics/claude-code/main/CHANGELOG.md
+    date_source: https://registry.npmjs.org/@anthropic-ai/claude-code
+    evidence: "Remote MCP servers (SSE and HTTP) now support OAuth"
+    note: "v1.0.27"
+  - client: claude-code
+    capability: dcr
+    since: 2026-02-03
+    source: https://raw.githubusercontent.com/anthropics/claude-code/main/CHANGELOG.md
+    date_source: https://registry.npmjs.org/@anthropic-ai/claude-code
+    evidence: "Added pre-configured OAuth client credentials for MCP servers that don't support Dynamic Client Registration"
+    note: "v2.1.30. Earliest changelog line naming DCR; it implies DCR was already the default path, so true date is likely 2025-06-17 (v1.0.27) — unverified."
+  - client: claude-code
+    capability: prm
+    since: 2026-03-26
+    source: https://raw.githubusercontent.com/anthropics/claude-code/main/CHANGELOG.md
+    date_source: https://registry.npmjs.org/@anthropic-ai/claude-code
+    evidence: "MCP OAuth now follows RFC 9728 Protected Resource Metadata discovery to find the authorization server"
+    note: "v2.1.85. v1.0.35 (2025-06-25) added 'MCP OAuth Authorization Server discovery' without naming RFC 9728."
+  - client: claude-code
+    capability: cimd
+    since: 2026-03-20
+    source: https://raw.githubusercontent.com/anthropics/claude-code/main/CHANGELOG.md
+    date_source: https://registry.npmjs.org/@anthropic-ai/claude-code
+    evidence: "Updated MCP OAuth to support Client ID Metadata Document (CIMD / SEP-991)"
+    note: "v2.1.81"
+  - client: claude-code
+    capability: elicitation
+    since: 2026-03-14
+    source: https://raw.githubusercontent.com/anthropics/claude-code/main/CHANGELOG.md
+    date_source: https://registry.npmjs.org/@anthropic-ai/claude-code
+    evidence: "Added MCP elicitation support — MCP servers can now request structured input mid-task"
+    note: "v2.1.76; GA announced on claude.com/changelog 2026-11-24"
+
+  # ---------------- ChatGPT ----------------
+  - client: chatgpt
+    capability: mcp_remote
+    since: 2025-06-04
+    source: https://help.openai.com/en/articles/6825453-chatgpt-release-notes
+    evidence: "build and deploy custom connectors to proprietary systems using Model Context Protocol (MCP)"
+    note: "Initially deep research only, Pro/Team/Enterprise/Edu; 'Requires a remote MCP server'. ChatGPT has no local stdio support."
+  - client: chatgpt
+    capability: oauth
+    since: 2026-12-05
+    date_precision: observed
+    source: https://developers.openai.com/api/docs/guides/developer-mode
+    evidence: "Authentication options include OAuth, No authentication, and OAuth or no authentication."
+  - client: chatgpt
+    capability: dcr
+    since: 2026-12-05
+    date_precision: observed
+    source: https://developers.openai.com/api/docs/guides/developer-mode
+    evidence: "ChatGPT can also use DCR when configured."
+  - client: chatgpt
+    capability: prm
+    since: 2026-12-05
+    date_precision: observed
+    source: https://developers.openai.com/apps-sdk/build/auth
+    evidence: "Host protected resource metadata on your MCP server"
+    note: "Listed as an MCP authorization spec requirement for servers used by ChatGPT/Codex (implies client-side PRM discovery)"
+  - client: chatgpt
+    capability: cimd
+    since: 2026-12-05
+    date_precision: observed
+    source: https://developers.openai.com/api/docs/guides/developer-mode
+    evidence: "ChatGPT can use Client ID Metadata Documents when the authorization server advertises support"
+
+  # ---------------- OpenAI Codex CLI ----------------
+  - client: codex-cli
+    capability: mcp_stdio
+    since: 2025-05-06
+    source: https://github.com/openai/codex/pull/829
+    evidence: "feat: support mcp_servers in config.toml"
+    note: "PR merge date (Rust CLI); preceded by #822 'initial McpClient for Rust' (2025-05-05)"
+  - client: codex-cli
+    capability: mcp_remote
+    since: 2025-10-09
+    source: https://github.com/openai/codex/releases/tag/rust-v0.46.0
+    evidence: "including support for streamable http servers with optional bearer token or oauth login support"
+    note: "Behind experimental_use_rmcp_client flag at first"
+  - client: codex-cli
+    capability: oauth
+    since: 2025-10-09
+    source: https://github.com/openai/codex/releases/tag/rust-v0.46.0
+    evidence: "including support for streamable http servers with optional bearer token or oauth login support"
+    note: "Experimental flag; PR #4517 'Add support for MCP Oauth credentials' merged 2025-10-03"
+  - client: codex-cli
+    capability: dcr
+    since: 2026-05-14
+    source: https://github.com/openai/codex/pull/22575
+    evidence: "while preserving the existing dynamic-registration path when it is absent"
+    note: "Earliest explicit mention; says DCR path already existed (upper bound, likely since 0.46 OAuth via rmcp — unverified)"
+  - client: codex-cli
+    capability: prm
+    since: 2026-06-22
+    source: https://github.com/openai/codex/releases/tag/rust-v0.142.0
+    evidence: "[codex] Support protected resource OAuth discovery"
+    note: "PR #29022 says the login flow already used rmcp which follows PRM; this release extended it to plugin-install preflight. Upper bound."
+  - client: codex-cli
+    capability: cimd
+    since: 2026-08-18
+    source: https://github.com/openai/codex/releases/tag/rust-v0.148.0
+    evidence: "Add CIMD support to MCP OAuth registration"
+  - client: codex-cli
+    capability: elicitation
+    since: 2025-12-02
+    source: https://github.com/openai/codex/releases/tag/rust-v0.64.0
+    evidence: "support MCP elicitations by @nornagon-openai in #6947"
+
+  # ---------------- Cursor ----------------
+  - client: cursor
+    capability: mcp_stdio
+    since: 2025-01-01
+    date_precision: month
+    source: https://cursor.com/changelog/0-45-x
+    evidence: "Also adds MCP support, team-configurable blocklists"
+    note: "Added in a 0.45.x patch (UPDATE 0.45.1-0.45.11); 0.45 page dated Jan 23, 2025. Page does not name transports."
+  - client: cursor
+    capability: mcp_remote
+    since: 2026-12-05
+    date_precision: observed
+    source: https://cursor.com/docs/mcp
+    evidence: "MCP server using HTTP or SSE - runs on a server"
+    note: "Community forum posts suggest SSE worked from 0.45 (Jan 2025) but no primary changelog line found"
+  - client: cursor
+    capability: oauth
+    since: 2025-06-04
+    source: https://cursor.com/changelog/1-0
+    evidence: "together with OAuth support, you can easily authenticate servers that support it"
+  - client: cursor
+    capability: dcr
+    since: 2026-12-05
+    date_precision: observed
+    source: https://cursor.com/docs/mcp
+    evidence: "With dynamic client registration, Grok Build registers as a public client with no client secret"
+  - client: cursor
+    capability: prm
+    since: 2026-12-05
+    date_precision: observed
+    source: https://cursor.com/docs/mcp
+    evidence: "Grok Build reads the server's protected resource metadata (RFC 9728) to find its authorization server"
+  - client: cursor
+    capability: elicitation
+    since: 2025-08-21
+    source: https://cursor.com/changelog/1-5
+    evidence: "Cursor now supports MCP elicitation, a new feature in the MCP spec"
+
+  # ---------------- VS Code (GitHub Copilot) ----------------
+  - client: vscode-copilot
+    capability: mcp_stdio
+    since: 2025-04-04
+    source: https://code.visualstudio.com/updates/v1_99
+    date_source: https://github.com/microsoft/vscode/releases/tag/1.99.0
+    evidence: "This release supports Model Context Protocol (MCP) servers in agent mode."
+    note: "Release notes titled 'March 2025 (version 1.99)'; GitHub tag published 2025-04-04. Notes do not name transports."
+  - client: vscode-copilot
+    capability: mcp_remote
+    since: 2025-05-08
+    source: https://code.visualstudio.com/updates/v1_100
+    evidence: "Streamable HTTP servers are configured just like existing SSE servers"
+    note: "SSE servers already existed before 1.100; earliest SSE date not pinned"
+  - client: vscode-copilot
+    capability: oauth
+    since: 2025-06-12
+    source: https://code.visualstudio.com/updates/v1_101
+    evidence: "VS Code now supports MCP servers that require authentication"
+  - client: vscode-copilot
+    capability: dcr
+    since: 2025-06-12
+    source: https://code.visualstudio.com/updates/v1_101
+    evidence: "For other MCP servers that rely on dynamic client registration"
+  - client: vscode-copilot
+    capability: prm
+    since: 2025-06-12
+    source: https://code.visualstudio.com/updates/v1_101
+    evidence: "Draft spec, where the MCP server behaves as a resource server"
+    note: "The 'resource server' draft became the 2025-06-18 spec that uses RFC 9728; notes do not cite RFC 9728 by name"
+  - client: vscode-copilot
+    capability: cimd
+    since: 2025-11-12
+    source: https://code.visualstudio.com/updates/v1_106
+    evidence: "Authentication support for remote MCPs now supports the Client ID Metadata Document (CIMD) authentication flow"
+  - client: vscode-copilot
+    capability: elicitation
+    since: 2025-07-09
+    source: https://code.visualstudio.com/updates/v1_102
+    evidence: "The latest MCP specification added support for Elicitations as a way for MCP servers to request input from MCP clients"
+    note: "Same release declared MCP support generally available in VS Code"
+
+  # ---------------- Windsurf ----------------
+  - client: windsurf
+    capability: mcp_stdio
+    since: 2025-02-13
+    source: https://windsurf.com/blog/windsurf-wave-3
+    evidence: "As part of Wave 3, we are rolling out MCP server support to Cascade."
+    note: "Transport not named; SSE was added separately in v1.6.1, so Wave 3 support was command-based (inference)"
+  - client: windsurf
+    capability: mcp_remote
+    since: 2025-04-02
+    source: https://windsurf.com/changelog
+    evidence: "Cascade now supports SSE MCP servers in the JSON configuration"
+    note: "v1.6.1"
+  - client: windsurf
+    capability: oauth
+    since: 2025-11-04
+    source: https://windsurf.com/changelog
+    evidence: "Better OAuth flow for streamable HTTP MCPs"
+    note: "v1.12.28; 'improvements' implies earlier support. The v1.11.0 (2025-07-17) entry adding Streamable HTTP + MCP authentication sits under 'JetBrains Improvements', so not used for the editor."
+
+  # ---------------- Gemini CLI ----------------
+  - client: gemini-cli
+    capability: mcp_stdio
+    since: 2025-06-25
+    source: https://github.com/google-gemini/gemini-cli/blob/e613cbc448/docs/tools/mcp-server.md
+    date_source: https://blog.google/technology/developers/introducing-gemini-cli-open-source-ai-agent/
+    evidence: "Stdio Transport: Spawns a subprocess and communicates via stdin/stdout"
+    note: "Docs commit 2025-06-24, public launch 2025-06-25"
+  - client: gemini-cli
+    capability: mcp_remote
+    since: 2025-06-25
+    source: https://github.com/google-gemini/gemini-cli/blob/e613cbc448/docs/tools/mcp-server.md
+    date_source: https://blog.google/technology/developers/introducing-gemini-cli-open-source-ai-agent/
+    evidence: "SSE Transport: Connects to Server-Sent Events endpoints"
+    note: "Same doc also lists Streamable HTTP Transport"
+  - client: gemini-cli
+    capability: oauth
+    since: 2025-07-22
+    source: https://github.com/google-gemini/gemini-cli/pull/4318
+    evidence: "Support for both SSE and HTTP transports with OAuth tokens"
+    note: "PR merge date ('MCP OAuth Part 2 - MCP Client Integration')"
+  - client: gemini-cli
+    capability: dcr
+    since: 2025-07-18
+    source: https://github.com/google-gemini/gemini-cli/pull/4316
+    evidence: "OAuth 2.0 Dynamic Client Registration (RFC 7591)"
+    note: "PR merge date ('MCP OAuth Part 1 - OAuth Infrastructure'); user-facing with #4318 on 2025-07-22"
+  - client: gemini-cli
+    capability: prm
+    since: 2025-07-18
+    source: https://github.com/google-gemini/gemini-cli/pull/4316
+    evidence: "Protected resource metadata handling"
+    note: "PR merge date; quote is only 4 words (bullet item). Release v0.1.13-nightly.250730 also lists 'Fix typo in RFC 9728 impl'."
+
+  # ---------------- Zed ----------------
+  - client: zed
+    capability: mcp_stdio
+    since: 2024-11-25
+    source: https://zed.dev/blog/mcp
+    evidence: "These new extensions are built using the Model Context Protocol"
+    note: "Zed shipped 'context servers' (pre-public MCP, contributed by Anthropic) as early as v0.152.3 on 2024-09-10"
+  - client: zed
+    capability: mcp_remote
+    since: 2025-11-26
+    source: https://github.com/zed-industries/zed/releases/tag/v0.214.5
+    evidence: "Added support for configuring MCP servers that connect over HTTP in your settings file."
+  - client: zed
+    capability: oauth
+    since: 2026-04-01
+    source: https://github.com/zed-industries/zed/releases/tag/v0.230.0
+    evidence: "Added OAuth authentication support for remote MCP servers."
+  - client: zed
+    capability: prm
+    since: 2026-04-01
+    source: https://github.com/zed-industries/zed/pull/51768
+    date_source: https://github.com/zed-industries/zed/releases/tag/v0.230.0
+    evidence: "Protected Resource Metadata (RFC 9728) and Authorization Server Metadata (RFC 8414) are fetched"
+    note: "PR merged 2026-03-23; first stable release v0.230.0"
+  - client: zed
+    capability: dcr
+    since: 2026-04-01
+    source: https://github.com/zed-industries/zed/pull/51768
+    date_source: https://github.com/zed-industries/zed/releases/tag/v0.230.0
+    evidence: "If the server doesn't support CIMD, falls back to Dynamic Client Registration (DCR)."
+  - client: zed
+    capability: cimd
+    since: 2026-04-01
+    source: https://github.com/zed-industries/zed/pull/51768
+    date_source: https://github.com/zed-industries/zed/releases/tag/v0.230.0
+    evidence: "Zed first tries CIMD (Client ID Metadata Document) hosted at"
+
+  # ---------------- Goose ----------------
+  - client: goose
+    capability: mcp_stdio
+    since: 2025-01-28
+    source: https://block.xyz/inside/block-open-source-introduces-codename-goose
+    evidence: "goose can connect to these systems using Anthropic’s open source Model Context Protocol (MCP)"
+    note: "Launch post; v1.0.0 tagged 2025-01-28. Transport not named in the post."
+  - client: goose
+    capability: mcp_remote
+    since: 2025-01-31
+    source: https://github.com/aaif-goose/goose/releases/tag/v1.0.3
+    evidence: "fix: post endpoint url on sse endpoint event (#900)"
+    note: "A fix to the SSE client implies SSE existed at/before v1.0.3. Streamable HTTP added in v1.0.32 (2025-07-03)."
+  - client: goose
+    capability: oauth
+    since: 2025-07-03
+    source: https://github.com/aaif-goose/goose/releases/tag/v1.0.32
+    evidence: "Add native OAuth 2.0 authentication support to MCP client (#3213)"
+  - client: goose
+    capability: dcr
+    since: 2025-07-03
+    source: https://github.com/block/goose/pull/3213
+    date_source: https://github.com/aaif-goose/goose/releases/tag/v1.0.32
+    evidence: "The implementation supports dynamic client registration and uses the standard OAuth 2.0 Authorization Code flow with PKCE."
+    note: "PR merged 2025-07-02"
+  - client: goose
+    capability: cimd
+    since: 2026-04-23
+    source: https://github.com/aaif-goose/goose/releases/tag/v1.32.0
+    evidence: "Client ID Metadata Document (CIMD) support for OAuth"
+  - client: goose
+    capability: elicitation
+    since: 2025-12-18
+    source: https://github.com/aaif-goose/goose/releases/tag/v1.17.0
+    evidence: "Elicitation support for MCP, allowing interactive prompts during tool execution"
