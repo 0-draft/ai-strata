@@ -916,7 +916,7 @@
   title_en: AWS IAM previews unique identities for AI agents and workloads
   title_ja: AWS IAM が AI エージェントとワークロード固有の ID をプレビュー
   summary_en: AWS says IAM agent and workload identity gives each agent a SPIFFE-based identity, checked by STS before short-lived credentials are issued. The preview covers EKS and Bedrock AgentCore; CloudTrail records the workload identifier.
-  summary_ja: AWS によると、STS が検証した上で短命の認証情報を発行し、CloudTrail がワークロード ID を記録する。プレビューは EKS と Bedrock AgentCore が対象。
+  summary_ja: AWS によると、IAM agent and workload identity で各エージェントに SPIFFE ベースの ID を割り当て、STS が検証した上で短命の認証情報を発行し、CloudTrail がワークロード ID を記録する。プレビューは EKS と Bedrock AgentCore が対象。
   source: https://aws.amazon.com/blogs/security/aws-iam-now-gives-each-ai-agent-and-workload-its-own-identity-preview/
   evidence: a unique identity in AWS Identity and Access Management (IAM) with IAM agent and workload identity
   tags:

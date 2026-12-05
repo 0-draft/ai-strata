@@ -835,7 +835,7 @@
   track: security
   kind: defense
   subject: aws-credential-daemon
-  title_en: AWS releases Credential Daemon as open source to keep credentials from local AI agents
+  title_en: AWS releases Credential Daemon (credsd) as open source to keep credentials from local AI agents
   title_ja: AWS が Credential Daemon (credsd) をオープンソース公開、ローカルの AI エージェントから認証情報を隔離
   summary_en: AWS says credsd replaces plaintext credential files under ~/.aws/ with hardware-backed, on-demand session vending, so local coding agents running under the developer's user ID do not inherit them. The AWS CLI integration is in preview.
   summary_ja: AWS によると、平文の認証情報ファイルをハードウェア保護の都度発行セッションに置き換え、ローカルのコーディングエージェントが開発者の権限を丸ごと引き継ぐのを防ぐ。AWS CLI 連携はプレビュー。
@@ -854,7 +854,7 @@
   title_en: Anthropic describes honeytokens that halt agents which read planted data
   title_ja: Anthropic が、エージェントが罠データを読むと実行を止める honeytoken を解説
   summary_en: Anthropic combines honeytokens with inference hooks so a model request is refused once an agent reads a planted string. In its Siren sandbox-escape tests, Anthropic says this would have stopped about 93% of escapes.
-  summary_ja: Anthropic は honeytoken と推論フックを組み合わせ、エージェントが仕掛けた文字列を読むと応答を打ち切る。Siren の評価では脱出の約 93% を止められたと同社は述べる。
+  summary_ja: Anthropic は honeytoken と推論フックを組み合わせ、エージェントが仕掛けた文字列を読むと応答を打ち切る。Siren の評価記録に当てはめると、脱出の約 93% を止められたはずだと同社は試算する。
   source: https://www.anthropic.com/research/honeytokens
   evidence: The honeytokens in our evaluation would have stopped about 93% of all escapes
   tags:
