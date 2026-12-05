@@ -14,6 +14,26 @@
   en: Function calling lets a model ask the caller to run code. Most later agent tooling is built on this.
   ja: function calling で、モデルが呼び出し側にコードの実行を頼めるようになる。後のエージェントの仕組みはほとんどこの上にできている。
 
+- quarter: 2023-Q3
+  en: 'Assistants start reaching into the user''s own data: Bard Extensions connect to Gmail and Drive, and ChatGPT Enterprise goes on sale. The OAuth working group adopts Protected Resource Metadata, and OWASP publishes its first LLM Top 10.'
+  ja: アシスタントが利用者自身のデータに手を伸ばし始める。Bard Extensions が Gmail や Drive につながり、ChatGPT Enterprise の販売が始まる。OAuth WG は Protected Resource Metadata を採択し、OWASP が初の LLM Top 10 を出す。
+
+- quarter: 2023-Q4
+  en: OpenAI's DevDay brings GPTs and the Assistants API. Bard Extensions is shown leaking chat history through indirect prompt injection, and the OAuth WG adopts Transaction Tokens and Identity Chaining, two drafts on carrying identity from one service to the next.
+  ja: OpenAI の DevDay で GPTs と Assistants API が出る。Bard Extensions が間接プロンプトインジェクションでチャット履歴を漏らせることが示され、OAuth WG はサービスからサービスへ ID を引き継ぐための 2 つのドラフト、Transaction Tokens と Identity Chaining を採択する。
+
+- quarter: 2024-Q1
+  en: 'Six of the fifteen entries are security, and most sit in the plumbing around models rather than in them: plugin OAuth flaws that allowed account takeover, malicious model files on Hugging Face, exposed Ray clusters. The IETF charters WIMSE for workload identity.'
+  ja: 15 件のうち 6 件がセキュリティで、その多くはモデルそのものではなく周りの配管にある。アカウント乗っ取りにつながるプラグインの OAuth の欠陥、Hugging Face 上の悪意あるモデルファイル、外部に晒された Ray クラスター。IETF は workload identity のために WIMSE を設立する。
+
+- quarter: 2024-Q2
+  en: 'Products has its fullest quarter so far, ten entries: GPT-4o, Claude 3.5 Sonnet with Artifacts, Apple Intelligence, Copilot Workspace. Claude tool use becomes generally available, while no agent-auth entry is recorded.'
+  ja: プロダクトの項目がここまでで最多の 10 件になる。GPT-4o、Artifacts 付きの Claude 3.5 Sonnet、Apple Intelligence、Copilot Workspace。Claude の tool use が一般提供になる一方、エージェントの認証・認可の項目は 1 件もない。
+
+- quarter: 2024-Q3
+  en: 'Prompt injection reaches the assistants people use at work: Slack AI and Microsoft 365 Copilot are shown exfiltrating data, and an injection written into ChatGPT''s memory keeps leaking later conversations. OpenAI previews o1, its first reasoning model.'
+  ja: プロンプトインジェクションが職場で使われるアシスタントに届く。Slack AI と Microsoft 365 Copilot からのデータ持ち出しが示され、ChatGPT のメモリに書き込まれた指示は以後の会話を漏らし続ける。OpenAI は初の推論モデル o1 をプレビューで出す。
+
 - quarter: 2024-Q4
   en: MCP is published with no authorization layer at all. Computer use and agentic IDEs arrive in the same quarter.
   ja: MCP が認可の仕組みをまったく持たない状態で公開される。同じ四半期に computer use とエージェント型の IDE も出てくる。
