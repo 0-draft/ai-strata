@@ -73,8 +73,8 @@
   title_ja: Okta が Oktane で Auth for GenAI を発表
   summary_en: A Customer Identity Cloud (Auth0) product for GenAI apps covering user login, calling APIs on a user's behalf with consented scopes, and fine-grained authorization for RAG. It reached developer preview in April 2025 as Auth0 for AI Agents.
   summary_ja: GenAI アプリ向けの Customer Identity Cloud (Auth0) 製品。ユーザー認証、同意したスコープでのユーザー代理の API 呼び出し、RAG 向けの細粒度認可を扱う。2025 年 4 月に Auth0 for AI Agents として Developer Preview になった。
-  context_en: It came seven months after Salt Labs showed that OAuth flaws in ChatGPT plugins allowed account takeover on connected sites. The product, renamed Auth0 for AI Agents, became generally available in November 2025.
-  context_ja: Salt Labs が ChatGPT プラグインの OAuth の欠陥で連携先サイトのアカウント乗っ取りが可能だったと示してから 7 か月後の発表だった。製品は Auth0 for AI Agents と名を変え、2025 年 11 月に GA になった。
+  context_en: The product, renamed Auth0 for AI Agents, became generally available in November 2025.
+  context_ja: 製品は Auth0 for AI Agents と名を変え、2025 年 11 月に GA になった。
   source: https://www.okta.com/newsroom/press-releases/okta-helps-builders-easily-implement-auth-for-genai-apps-secure-how/
   evidence: a new Customer Identity Cloud product to help developers and organizations secure identity in GenAI applications
   tags:

@@ -237,8 +237,8 @@
   title_ja: Gemini アプリの月間アクティブユーザー数 (Google 公表値)
   unit: M users
   source_name: Alphabet earnings remarks and Google I/O keynotes (blog.google)
-  note_en: Each value is the figure Sundar Pichai gave for the Gemini app, most as "over" or "more than". The October 2026 figure was stated as "one billion users"; the slide on the same page says 1B+ monthly active users.
-  note_ja: Pichai が Gemini アプリについて示した値で、多くは「〜超」。2026 年 10 月は本文では「10 億人」、同じページのスライドでは月間アクティブ 10 億人超と書かれている。
+  note_en: Each value is the figure Sundar Pichai gave for the Gemini app, most as "over" or "more than". The October 2026 point quotes the slide on that page (1B+ monthly active users); the text says "one billion users".
+  note_ja: Pichai が Gemini アプリについて示した値で、多くは「〜超」。2026 年 10 月の点は同じページのスライド (月間アクティブ 10 億人超) から引いた。本文では「10 億人」。
   points:
     - date: 2025-05-20
       value: 400
@@ -267,7 +267,7 @@
     - date: 2026-10-28
       value: 1000
       source: https://blog.google/company-news/inside-google/message-ceo/alphabet-earnings-q3-2026/
-      evidence: The Gemini app is now at one billion users
+      evidence: Gemini App (1B+ monthly active users)
 
 - id: github-copilot-users
   title_en: GitHub Copilot users, all tiers (Microsoft-stated)
