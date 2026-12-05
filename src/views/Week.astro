@@ -2,6 +2,7 @@
 import { strata, weekRange, TRACKS } from "../lib/data.ts";
 import { weeks, type Week } from "../lib/weeks.ts";
 import { UI, TRACK_LABEL, href, fmtWeek, fmtDate, type Lang } from "../lib/i18n.ts";
+import EntryCard from "../components/EntryCard.astro";
 
 interface Props {
   lang: Lang;
@@ -21,8 +22,21 @@ const seriesTitle = new Map(series.map((s) => [s.id, s]));
 ---
 
 <section class="wrap intro">
-  <p class="range">{fmtDate(mon, lang)} – {fmtDate(sun, lang)}</p>
+  <p class="range kicker">{fmtDate(mon, lang)} – {fmtDate(sun, lang)}</p>
   <h1>{fmtWeek(week.week, lang)}</h1>
+  <ul class="tally">
+    {
+      TRACKS.map((tr) => [tr, week.events.filter((e) => e.track === tr).length] as const)
+        .filter(([, n]) => n > 0)
+        .map(([tr, n]) => (
+          <li data-track={tr}>
+            <a href={`#${tr}`}>{TRACK_LABEL[tr][lang]}</a> <span class="num">{n}</span>
+          </li>
+        ))
+    }
+    {week.cells.length > 0 && <li data-track="agent-auth"><a href="#cells">{t.nav.matrix}</a> <span class="num">{week.cells.length}</span></li>}
+    {week.points.length > 0 && <li data-track="usage"><a href="#points">{t.nav.numbers}</a> <span class="num">{week.points.length}</span></li>}
+  </ul>
   <nav class="pager" aria-label={lang === "ja" ? "週の移動" : "Weeks"}>
     {earlier ? <a href={href(lang, `weeks/${earlier.week}/`)}>{t.prevWeek}: {fmtWeek(earlier.week, lang)}</a> : <span />}
     {later && <a href={href(lang, `weeks/${later.week}/`)}>{t.nextWeek}: {fmtWeek(later.week, lang)}</a>}
@@ -32,31 +46,22 @@ const seriesTitle = new Map(series.map((s) => [s.id, s]));
 <section class="wrap entries">
   {
     TRACKS.filter((tr) => week.events.some((e) => e.track === tr)).map((tr) => (
-      <section class="track" data-track={tr}>
+      <section class="track" data-track={tr} id={tr}>
         <h2>{TRACK_LABEL[tr][lang]}</h2>
-        {week.events
-          .filter((e) => e.track === tr)
-          .map((e) => (
-            <article id={e.id} class="entry">
-              <p class="date">
-                <time datetime={e.date}>{fmtDate(e.date, lang, e.precision)}</time>
-                {e.cve && <span class="cve">{e.cve}</span>}
-              </p>
-              <h3>{e.title[lang]}</h3>
-              <p class="summary">{e.summary[lang]}</p>
-              <blockquote class={e.evidence ? "" : "missing"}>{e.evidence ?? t.unverified}</blockquote>
-              <p class="src">
-                {t.source}: <a href={e.source} rel="noopener" target="_blank">{e.source.replace(/^https?:\/\/(www\.)?/, "").slice(0, 80)}</a>
-              </p>
-            </article>
-          ))}
+        <div class="cards">
+          {week.events
+            .filter((e) => e.track === tr)
+            .map((e) => (
+              <EntryCard event={e} lang={lang} variant="full" showTrack={false} />
+            ))}
+        </div>
       </section>
     ))
   }
 
   {
     week.cells.length > 0 && (
-      <section class="track" data-track="agent-auth">
+      <section class="track" data-track="agent-auth" id="cells">
         <h2>{t.nav.matrix}</h2>
         <ul class="plain">
           {week.cells.map((c) => (
@@ -73,7 +78,7 @@ const seriesTitle = new Map(series.map((s) => [s.id, s]));
 
   {
     week.points.length > 0 && (
-      <section class="track" data-track="usage">
+      <section class="track" data-track="usage" id="points">
         <h2>{t.nav.numbers}</h2>
         <ul class="plain">
           {week.points.map(({ series: id, point }) => {
@@ -97,14 +102,29 @@ const seriesTitle = new Map(series.map((s) => [s.id, s]));
     display: grid;
     gap: 0.6rem;
   }
-  .range {
-    color: var(--ink-soft);
-  }
   h1 {
     font-size: clamp(2rem, 5vw, 3.75rem);
-    font-stretch: 100%;
     font-weight: 800;
     letter-spacing: -0.015em;
+  }
+  .tally {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1.4rem;
+    list-style: none;
+    margin: 0.4rem 0 0;
+    padding: 0;
+    font-size: 0.9375rem;
+  }
+  .tally li {
+    border-left: 4px solid var(--c);
+    padding-left: 0.45rem;
+  }
+  .tally a {
+    text-decoration: none;
+  }
+  .tally .num {
+    color: var(--ink-soft);
   }
   .pager {
     display: flex;
@@ -118,56 +138,29 @@ const seriesTitle = new Map(series.map((s) => [s.id, s]));
     display: grid;
     gap: 2.5rem;
   }
+  .track {
+    display: grid;
+    grid-template-columns: 12rem minmax(0, 1fr);
+    gap: 0.5rem 2rem;
+    border-top: 6px solid var(--c);
+    padding-top: 0.6rem;
+    scroll-margin-top: 1rem;
+  }
   .track h2 {
     font-size: 1.25rem;
-    font-stretch: 92%;
-    padding-top: 0.5rem;
-    border-top: 6px solid var(--c);
-    margin-bottom: 1rem;
+    font-weight: 750;
   }
-  .entry {
-    max-width: var(--measure);
-    padding: 0 0 1.5rem 1rem;
-    border-left: 2px solid var(--c);
-    margin-bottom: 1.5rem;
-    scroll-margin-top: 1.5rem;
+  .cards {
     display: grid;
-    gap: 0.5rem;
-  }
-  .entry:target {
-    background: color-mix(in oklab, var(--c) 14%, var(--paper));
-  }
-  .date {
-    color: var(--ink-soft);
-    font-size: 0.875rem;
-    display: flex;
-    gap: 0.8rem;
-  }
-  .cve {
-    font-weight: 700;
-    color: var(--ink);
-  }
-  h3 {
-    font-size: 1.25rem;
-    font-stretch: 95%;
-    line-height: 1.25;
-  }
-  blockquote {
-    margin: 0;
-    font-style: italic;
-    color: var(--ink-soft);
-  }
-  blockquote.missing {
-    font-style: normal;
-    color: var(--security);
-  }
-  .src {
-    font-size: 0.8125rem;
-    color: var(--ink-soft);
-    overflow-wrap: anywhere;
+    gap: 1.25rem;
   }
   .plain {
     margin: 0;
     padding-left: 1.1rem;
+  }
+  @media (max-width: 52rem) {
+    .track {
+      grid-template-columns: 1fr;
+    }
   }
 </style>

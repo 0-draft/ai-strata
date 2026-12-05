@@ -1,0 +1,141 @@
+---
+import { TRACKS } from "../lib/data.ts";
+import { type Topic, topics } from "../lib/graph.ts";
+import { UI, TRACK_LABEL, href, fmtDate, type Lang } from "../lib/i18n.ts";
+import Strip from "../components/Strip.astro";
+import EntryCard from "../components/EntryCard.astro";
+
+interface Props {
+  lang: Lang;
+  topic: Topic;
+}
+const { lang, topic } = Astro.props;
+const t = UI[lang];
+const newest = [...topic.events].reverse();
+const years = [...new Set(newest.map((e) => e.date.slice(0, 4)))];
+const byTrack = TRACKS.map((tr) => [tr, topic.events.filter((e) => e.track === tr).length] as const).filter(([, n]) => n > 0);
+
+// Tags that most often appear on the same entries as this one.
+const co = new Map<string, number>();
+for (const e of topic.events) for (const tg of e.tags) if (tg !== topic.tag) co.set(tg, (co.get(tg) ?? 0) + 1);
+const pages = new Set(topics().map((x) => x.tag));
+const near = [...co.entries()].filter(([tg, n]) => pages.has(tg) && n >= 2).sort((a, b) => b[1] - a[1]).slice(0, 10);
+---
+
+<section class="wrap intro">
+  <p class="kicker"><a href={href(lang, "topics/")}>{t.topics}</a></p>
+  <h1>{topic.tag}</h1>
+  <p class="facts">
+    <span class="num">{t.events(topic.events.length)}</span>
+    <span class="kicker">{fmtDate(topic.first, lang)} – {fmtDate(topic.last, lang)}</span>
+  </p>
+  <ul class="split">
+    {
+      byTrack.map(([tr, n]) => (
+        <li data-track={tr}>
+          {TRACK_LABEL[tr][lang]} <span class="num">{n}</span>
+        </li>
+      ))
+    }
+  </ul>
+  <div class="viz"><Strip events={topic.events} lang={lang} height={56} labels /></div>
+  {
+    near.length > 0 && (
+      <p class="near">
+        <span class="kicker">{lang === "ja" ? "よく一緒に付くタグ" : "Often tagged with"}</span>
+        {near.map(([tg, n]) => (
+          <a href={href(lang, `topics/${tg}/`)}>
+            {tg} <span class="num">{n}</span>
+          </a>
+        ))}
+      </p>
+    )
+  }
+</section>
+
+<section class="wrap list">
+  {
+    years.map((y) => (
+      <section class="year">
+        <h2 class="num">{y}</h2>
+        <div class="cards">
+          {newest
+            .filter((e) => e.date.startsWith(y))
+            .map((e) => (
+              <EntryCard event={e} lang={lang} />
+            ))}
+        </div>
+      </section>
+    ))
+  }
+</section>
+
+<style>
+  .intro {
+    padding-block: clamp(2rem, 5vw, 3.5rem) 2rem;
+    display: grid;
+    gap: 0.7rem;
+  }
+  h1 {
+    font-family: var(--mono);
+    font-size: clamp(1.75rem, 4.5vw, 3rem);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+  .facts {
+    display: flex;
+    gap: 1rem;
+    align-items: baseline;
+  }
+  .split {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1.2rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    font-size: 0.875rem;
+  }
+  .split li {
+    border-left: 4px solid var(--c);
+    padding-left: 0.4rem;
+  }
+  .viz {
+    max-width: 44rem;
+    margin-top: 0.5rem;
+  }
+  .near {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.35rem 0.8rem;
+    font-size: 0.875rem;
+  }
+  .near a {
+    font-family: var(--mono);
+    font-size: 0.8125rem;
+  }
+  .near .num {
+    color: var(--ink-soft);
+  }
+  .year {
+    display: grid;
+    grid-template-columns: 6rem 1fr;
+    gap: 1rem;
+    border-top: 2px solid var(--ink);
+    padding-top: 0.6rem;
+    margin-bottom: 2rem;
+  }
+  .year h2 {
+    font-size: 1.5rem;
+  }
+  .cards {
+    display: grid;
+    gap: 0.6rem;
+  }
+  @media (max-width: 40rem) {
+    .year {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

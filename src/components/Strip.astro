@@ -1,0 +1,83 @@
+---
+// A small histogram of entries per quarter, stacked by track, from the first
+// quarter on record to today. The same shape as the column, turned sideways.
+import { strata, quarterOf, quartersBetween, TRACKS, type StrataEvent } from "../lib/data.ts";
+import { fmtQuarter, type Lang } from "../lib/i18n.ts";
+
+interface Props {
+  events: StrataEvent[];
+  lang: Lang;
+  height?: number;
+  labels?: boolean;
+}
+const { events, lang, height = 36, labels = false } = Astro.props;
+const all = strata().events;
+const quarters = quartersBetween(quarterOf(all[0].date), quarterOf(new Date().toISOString().slice(0, 10)));
+const counts = new Map<string, Record<string, number>>();
+for (const e of events) {
+  const q = quarterOf(e.date);
+  const c = counts.get(q) ?? {};
+  c[e.track] = (c[e.track] ?? 0) + 1;
+  counts.set(q, c);
+}
+const max = Math.max(1, ...[...counts.values()].map((c) => Object.values(c).reduce((a, b) => a + b, 0)));
+---
+
+<figure class="strip" style={`--h:${height}px`}>
+  <div class="bars">
+    {
+      quarters.map((q) => {
+        const c = counts.get(q) ?? {};
+        const n = Object.values(c).reduce((a, b) => a + b, 0);
+        return (
+          <span class="q" title={`${fmtQuarter(q, lang)}: ${n}`} data-year-start={q.endsWith("Q1") ? "" : undefined}>
+            {TRACKS.filter((tr) => c[tr]).map((tr) => (
+              <i data-track={tr} style={`height:${(c[tr] / max) * 100}%`} />
+            ))}
+          </span>
+        );
+      })
+    }
+  </div>
+  {
+    labels && (
+      <figcaption class="years kicker">
+        {quarters.map((q) => <span>{q.endsWith("Q1") ? q.slice(0, 4) : ""}</span>)}
+      </figcaption>
+    )
+  }
+</figure>
+
+<style>
+  .strip {
+    margin: 0;
+  }
+  .bars,
+  .years {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+    gap: 2px;
+  }
+  .bars {
+    height: var(--h);
+    align-items: end;
+    border-bottom: 1px solid var(--ink);
+  }
+  .q {
+    height: 100%;
+    display: flex;
+    flex-direction: column-reverse;
+  }
+  .q[data-year-start] {
+    box-shadow: -1px 0 0 0 var(--rule);
+  }
+  .q i {
+    display: block;
+    background: var(--c);
+  }
+  .years span {
+    overflow: visible;
+    white-space: nowrap;
+  }
+</style>

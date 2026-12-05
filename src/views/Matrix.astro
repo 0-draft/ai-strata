@@ -84,6 +84,9 @@ const monthLabel = (ym: string) => fmtDate(`${ym}-01`, lang, "month");
               <th scope="col">
                 <span class="cap">{c.label[lang]}</span>
                 <span class="capnote">{c.note[lang]}</span>
+                <span class="tallied kicker">
+                  {lang === "ja" ? `${cells.filter((x) => x.capability === c.id).length} / ${clients.length} クライアント` : `${cells.filter((x) => x.capability === c.id).length} of ${clients.length} clients`}
+                </span>
               </th>
             ))
           }
@@ -96,6 +99,9 @@ const monthLabel = (ym: string) => fmtDate(`${ym}-01`, lang, "month");
               <th scope="row">
                 <span class="client">{cl.name}</span>
                 <span class="vendor">{cl.vendor}</span>
+                <span class="tallied kicker">
+                  {capabilities.filter((cap) => cellOf.has(`${cl.id}|${cap.id}`)).length} / {capabilities.length}
+                </span>
               </th>
               {capabilities.map((cap) => {
                 const c = cellOf.get(`${cl.id}|${cap.id}`);
@@ -111,7 +117,8 @@ const monthLabel = (ym: string) => fmtDate(`${ym}-01`, lang, "month");
                     </a>
                   </td>
                 ) : (
-                  <td class="unknown">
+                  <td class="unknown" title={lang === "ja" ? "出典が見つかっていない（未対応とは限らない）" : "No source found (not the same as unsupported)"}>
+                    <span aria-hidden="true">?</span>
                     <span class="visually-hidden">{lang === "ja" ? "出典なし" : "no source"}</span>
                   </td>
                 );
@@ -160,6 +167,17 @@ const monthLabel = (ym: string) => fmtDate(`${ym}-01`, lang, "month");
 </script>
 
 <style>
+  .tallied {
+    display: block;
+    margin-top: 0.3rem;
+  }
+  td.unknown {
+    text-align: center;
+    color: var(--ink-soft);
+    font-family: var(--mono);
+    font-size: 0.75rem;
+  }
+
   .intro {
     padding-block: clamp(2.5rem, 6vw, 4rem) 1.5rem;
     display: grid;

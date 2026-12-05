@@ -33,6 +33,8 @@ export interface StrataEvent {
   subject: string;
   title: { en: string; ja: string };
   summary: { en: string; ja: string };
+  /** Why it mattered or how it connects, grounded in the source or other entries. Optional. */
+  context?: { en: string; ja: string };
   source: string;
   evidence: string | null;
   cve?: string;
@@ -165,6 +167,9 @@ function loadEvents(p: Problems, today: string): StrataEvent[] {
       if (e.date_precision !== undefined && e.date_precision !== "month") p.add(at, "date_precision is only 'month'");
       if (e.date_precision === "month" && !e.date.endsWith("-01")) p.add(at, "month precision dates use day 01");
       if (e.tags !== undefined && !Array.isArray(e.tags)) p.add(at, "tags must be a list");
+      if ((e.context_en === undefined) !== (e.context_ja === undefined)) p.add(at, "context_en and context_ja go together");
+      if (e.context_en !== undefined && (!str(e.context_en) || !str(e.context_ja))) p.add(at, "context must be text");
+      if (str(e.context_en) && e.context_en.split(/\s+/).length > 60) p.add(at, "context_en is over 60 words");
 
       const key = `${e.track}|${e.source}|${e.title_en}`;
       if (seenKey.has(key)) p.add(at, "duplicate entry");
@@ -183,6 +188,7 @@ function loadEvents(p: Problems, today: string): StrataEvent[] {
         subject: e.subject,
         title: { en: e.title_en, ja: e.title_ja },
         summary: { en: e.summary_en, ja: e.summary_ja },
+        context: str(e.context_en) ? { en: e.context_en, ja: e.context_ja } : undefined,
         source: e.source,
         evidence: e.evidence ?? null,
         cve: e.cve,

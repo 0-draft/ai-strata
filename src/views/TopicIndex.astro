@@ -1,0 +1,88 @@
+---
+import { topics } from "../lib/graph.ts";
+import { UI, href, fmtDate, type Lang } from "../lib/i18n.ts";
+import Strip from "../components/Strip.astro";
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = UI[lang];
+const list = topics();
+---
+
+<section class="wrap intro">
+  <h1>{t.topics}</h1>
+  <p class="lead">{t.topicsLead}</p>
+</section>
+
+<section class="wrap">
+  <ol class="topics">
+    {
+      list.map((tp) => (
+        <li>
+          <a href={href(lang, `topics/${tp.tag}/`)}>
+            <span class="tag">{tp.tag}</span>
+            <span class="n num">{tp.events.length}</span>
+            <span class="range kicker">
+              {fmtDate(tp.first, lang, "month")} – {fmtDate(tp.last, lang, "month")}
+            </span>
+            <span class="viz">
+              <Strip events={tp.events} lang={lang} height={22} />
+            </span>
+          </a>
+        </li>
+      ))
+    }
+  </ol>
+</section>
+
+<style>
+  .intro {
+    padding-block: clamp(2.5rem, 6vw, 4rem) 2rem;
+    display: grid;
+    gap: 1rem;
+  }
+  h1 {
+    font-size: clamp(2rem, 5vw, 3.75rem);
+    font-weight: 800;
+    letter-spacing: -0.015em;
+  }
+  .topics {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 26rem), 1fr));
+    column-gap: 2.5rem;
+    border-top: 2px solid var(--ink);
+  }
+  li a {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    grid-template-areas: "tag n" "range range" "viz viz";
+    gap: 0.15rem 1rem;
+    padding: 0.7rem 0 0.8rem;
+    border-bottom: 1px solid var(--rule);
+    text-decoration: none;
+  }
+  li a:hover .tag {
+    text-decoration: underline;
+  }
+  .tag {
+    grid-area: tag;
+    font-family: var(--mono);
+    font-weight: 600;
+  }
+  .n {
+    grid-area: n;
+    font-weight: 600;
+  }
+  .range {
+    grid-area: range;
+  }
+  .viz {
+    grid-area: viz;
+    margin-top: 0.3rem;
+  }
+</style>

@@ -1,6 +1,8 @@
 ---
 import "../styles/global.css";
-import { UI, href, type Lang } from "../lib/i18n.ts";
+import { UI, href, fmtDate, type Lang } from "../lib/i18n.ts";
+import { strata } from "../lib/data.ts";
+import markSvg from "../assets/mark.svg?raw";
 
 interface Props {
   lang: Lang;
@@ -8,7 +10,7 @@ interface Props {
   description?: string;
   /** Path of this page without the language prefix, e.g. "matrix/". */
   path: string;
-  current?: "column" | "matrix" | "numbers" | "weeks" | "about";
+  current?: "column" | "matrix" | "numbers" | "weeks" | "topics" | "about";
 }
 
 const { lang, title, description, path, current } = Astro.props;
@@ -20,8 +22,12 @@ const nav = [
   ["matrix", "matrix/"],
   ["numbers", "numbers/"],
   ["weeks", "weeks/"],
+  ["topics", "topics/"],
   ["about", "about/"],
 ] as const;
+const { events } = strata();
+const lastEntry = events.reduce((m, e) => (e.date > m ? e.date : m), "");
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 const canonical = new URL(href(lang, path), Astro.site ?? "https://0-draft.github.io");
 ---
 
@@ -35,17 +41,20 @@ const canonical = new URL(href(lang, path), Astro.site ?? "https://0-draft.githu
     <link rel="canonical" href={canonical.href} />
     <link rel="alternate" hreflang="en" href={new URL(href("en", path), canonical).href} />
     <link rel="alternate" hreflang="ja" href={new URL(href("ja", path), canonical).href} />
-    <link rel="icon" href={`${import.meta.env.BASE_URL.replace(/\/$/, "")}/favicon.svg`} type="image/svg+xml" />
+    <link rel="icon" href={`${base}/favicon.svg`} type="image/svg+xml" />
+    <link rel="alternate" type="application/atom+xml" title={t.siteName} href={href(lang, "feed.xml")} />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description ?? t.tagline} />
     <meta name="theme-color" content="#e4e8e2" />
   </head>
   <body>
     <header class="masthead wrap">
-      <a class="mark" href={href(lang)}>
-        <span class="word">AI strata</span>
-        <span class="beds" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-      </a>
+      <div class="brand">
+        <a class="mark" href={href(lang)} aria-label={t.siteName} set:html={markSvg} />
+        <p class="fresh kicker">
+          {t.lastEntry} <time datetime={lastEntry}>{fmtDate(lastEntry, lang)}</time>
+        </p>
+      </div>
       <nav aria-label={lang === "ja" ? "サイト内" : "Site"}>
         <ul>
           {
@@ -75,7 +84,11 @@ const canonical = new URL(href(lang, path), Astro.site ?? "https://0-draft.githu
       <p>
         <a href="https://github.com/0-draft/ai-strata">GitHub</a>{" "}
         <span aria-hidden="true">/</span>{" "}
-        <a href={href(lang, "about/")}>{t.nav.about}</a>
+        <a href={href(lang, "about/")}>{t.nav.about}</a>{" "}
+        <span aria-hidden="true">/</span>{" "}
+        <a href={href(lang, "feed.xml")}>{t.feed}</a>{" "}
+        <span aria-hidden="true">/</span>{" "}
+        <a href={`${base}/data/events.json`}>{t.download}</a>
       </p>
     </footer>
   </body>
@@ -92,44 +105,25 @@ const canonical = new URL(href(lang, path), Astro.site ?? "https://0-draft.githu
     border-bottom: 1px solid var(--rule);
   }
 
-  .mark {
-    text-decoration: none;
-    display: inline-grid;
-    gap: 3px;
-  }
-
-  .word {
-    font-size: 1.5rem;
-    font-weight: 820;
-    font-stretch: 100%;
-    letter-spacing: -0.01em;
-    line-height: 1;
-  }
-
-  .beds {
+  .brand {
     display: grid;
-    gap: 2px;
+    gap: 0.35rem;
   }
 
-  .beds i {
+  .mark {
     display: block;
-    height: 3px;
+    color: var(--ink);
+    width: 11rem;
   }
-  .beds i:nth-child(1) {
-    background: var(--auth);
+
+  .mark :global(svg) {
+    display: block;
     width: 100%;
+    height: auto;
   }
-  .beds i:nth-child(2) {
-    background: var(--products);
-    width: 86%;
-  }
-  .beds i:nth-child(3) {
-    background: var(--usage);
-    width: 94%;
-  }
-  .beds i:nth-child(4) {
-    background: var(--security);
-    width: 72%;
+
+  .fresh {
+    margin: 0;
   }
 
   nav {
