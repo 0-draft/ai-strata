@@ -1299,3 +1299,19 @@
     - copilot
     - pricing
     - multi-agent
+
+- date: 2026-12-03
+  track: products
+  kind: platform
+  subject: google
+  title_en: Gemini API adds mid-conversation system instructions and tool changes in preview
+  title_ja: Gemini API が会話途中のシステム指示とツール変更をプレビュー提供
+  summary_en: Google says the Interactions API now accepts a system_input step at any turn to change instructions or tools while earlier turns stay cached. It ranks above user messages, and Google says apps must still authorize every function call on the backend.
+  summary_ja: Interactions API で任意のターンに system_input ステップを送り、指示やツールを変更できる。以前のターンのキャッシュは維持され、ユーザー発話より優先される。関数呼び出しの認可はバックエンドで行う必要があると Google は述べる。
+  source: https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-mid-conversation-updates/
+  evidence: It carries the same authority as your top-level system instruction and takes precedence over user messages
+  tags:
+    - gemini-api
+    - interactions-api
+    - system-instructions
+    - prompt-cache

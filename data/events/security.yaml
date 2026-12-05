@@ -814,3 +814,19 @@
     - mcp
     - argument-injection
     - gemini
+
+- date: 2026-12-04
+  track: security
+  kind: defense
+  subject: codeql
+  title_en: CodeQL 2.27.5 tracks model-generated input to MCP server handlers
+  title_ja: CodeQL 2.27.5 が MCP サーバーのハンドラへの入力を追跡
+  summary_en: With the ai threat model enabled, CodeQL follows model-generated arguments into tool, resource and prompt handlers in the official MCP SDKs and fastmcp for JavaScript, TypeScript and Python, so code scanning can flag unsafe use of them.
+  summary_ja: ai 脅威モデルを有効にすると、公式 MCP SDK と fastmcp のツール・リソース・プロンプトのハンドラに渡るモデル生成の引数を追跡する。JavaScript、TypeScript、Python が対象。
+  source: https://blog.github.com/changelog/2026-12-04-codeql-2-27-5-6-improves-precision-and-updates-bundled-jdk/
+  evidence: tracks input to Model Context Protocol (MCP) servers in JavaScript, TypeScript, and Python
+  tags:
+    - codeql
+    - mcp
+    - code-scanning
+    - github
