@@ -274,8 +274,8 @@
   title_ja: GitHub Copilot の利用者数、全プラン (Microsoft 公表値)
   unit: M users
   source_name: Microsoft earnings call remarks (Satya Nadella)
-  note_en: All-up users including the free tier, as Nadella stated them on earnings calls. Paid-subscriber counts (1.3M in January 2024, 1.8M in April 2024, 4.7M in January 2026) are a different measure and are left out.
-  note_ja: 決算説明会で Nadella が示した、無料プランを含む全利用者数。有料ユーザー数 (2024 年 1 月 130 万、4 月 180 万、2026 年 1 月 470 万) は別の指標なので入れていない。
+  note_en: All-up users, as Nadella stated them on earnings calls. Paid-subscriber counts (1.3M in January 2024, 1.8M in April 2024, 4.7M in January 2026) are a different measure and are left out.
+  note_ja: 決算説明会で Nadella が示した全利用者数 (all-up)。有料ユーザー数 (2024 年 1 月 130 万、4 月 180 万、2026 年 1 月 470 万) は別の指標なので入れていない。
   points:
     - date: 2025-04-30
       value: 15
@@ -335,8 +335,8 @@
   title_ja: 生成 AI サービスを使ったことがある日本の個人の割合
   unit: "%"
   source_name: MIC Information and Communications White Paper (総務省 情報通信白書)
-  note_en: Survey fiscal year. The FY2025 value is the 20-and-over figure (58.8% with the newly added 15–19 year-olds). The FY2023 and FY2024 values come from the 2025 white paper, which does not state their age base; FY2023 asked about "generative AI" rather than "any generative AI service".
-  note_ja: 調査年度ごとの値。2025 年度は 20 歳以上の値 (新たに加わった 15〜19 歳を含めると 58.8%)。2023・2024 年度の値は令和 7 年版によるもので、対象年齢は書かれていない。2023 年度の設問は「何らかの生成AIサービス」ではなく「生成AI」。
+  note_en: Survey fiscal year, ages 20 and over. The 2026 white paper says the FY2023 and FY2024 surveys covered 20 and over, and FY2025 added 15–19 year-olds (58.8% with them). FY2023 asked about "generative AI" rather than "any generative AI service".
+  note_ja: 調査年度ごとの 20 歳以上の値。令和 8 年版によると 2023・2024 年度の調査対象は 20 歳以上で、2025 年度から 15〜19 歳が加わった (含めると 58.8%)。2023 年度の設問は「何らかの生成AIサービス」ではなく「生成AI」。
   points:
     - date: 2023-01-01
       date_precision: year

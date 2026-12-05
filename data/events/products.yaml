@@ -557,8 +557,8 @@
   title_ja: GitHub が Copilot Workspace のテクニカルプレビューを開始
   summary_en: A task-centric environment where Copilot agents go from an issue to a plan, code and tests in natural language, with the developer editing each step.
   summary_ja: Issue から計画、コード、テストまでを自然言語で進めるタスク中心の環境。各段階は開発者が編集できる。
-  context_en: GitHub first showed Workspace at Universe 2023; a session starts from an issue, pull request or repository. A year later the Copilot coding agent took assigned issues, worked in a GitHub Actions environment and opened pull requests for review.
-  context_ja: GitHub は Universe 2023 で Workspace を初公開しており、Issue、PR、リポジトリのいずれかから始める。1 年後の Copilot coding agent では、割り当てた Issue を Copilot が GitHub Actions 環境で処理し、レビュー用の PR を出すようになった。
+  context_en: GitHub first showed Workspace at Universe 2023; a session starts from an issue or a repository. A year later the Copilot coding agent took assigned issues, worked in a GitHub Actions environment and opened pull requests for review.
+  context_ja: GitHub は Universe 2023 で Workspace を初公開しており、Issue かリポジトリから始める。1 年後の Copilot coding agent では、割り当てた Issue を Copilot が GitHub Actions 環境で処理し、レビュー用の PR を出すようになった。
   source: https://github.blog/news-insights/product-news/github-copilot-workspace/
   evidence: Within Copilot Workspace, developers can now brainstorm, plan, build, test, and run code in natural language.
   tags:
@@ -605,8 +605,8 @@
   title_ja: GitHub が Copilot Extensions を発表
   summary_en: Third-party tools from Docker, Sentry, Stripe, Azure and others can be called from Copilot Chat, and organizations can build private extensions for internal tools.
   summary_ja: Docker、Sentry、Stripe、Azure などの外部ツールを Copilot Chat から呼べるようになり、組織は社内ツール向けのプライベート拡張も作れる。
-  context_en: Extensions started as a limited beta with 16 partners and listings on GitHub Marketplace, working in Copilot Chat on GitHub.com, Visual Studio and VS Code. With Agent HQ in October 2025, third-party coding agents themselves came to run inside GitHub.
-  context_ja: Extensions は 16 社のパートナーと GitHub Marketplace での公開による限定ベータで始まり、GitHub.com、Visual Studio、VS Code の Copilot Chat で動いた。2025 年 10 月の Agent HQ では、他社のコーディングエージェントそのものが GitHub 内で動くことになった。
+  context_en: Extensions started invite-only, with extensions from 14 partners on GitHub Marketplace, working in Copilot Chat on GitHub.com, Visual Studio and VS Code. With Agent HQ in October 2025, third-party coding agents themselves came to run inside GitHub.
+  context_ja: Extensions は招待制で、14 社のパートナーの拡張を GitHub Marketplace で公開して始まり、GitHub.com、Visual Studio、VS Code の Copilot Chat で動いた。2025 年 10 月の Agent HQ では、他社のコーディングエージェントそのものが GitHub 内で動くことになった。
   source: https://github.blog/news-insights/product-news/introducing-github-copilot-extensions/
   evidence: Today, we're introducing GitHub Copilot Extensions to bring the world's knowledge into the most widely adopted AI developer tool
   tags:
@@ -667,10 +667,10 @@
   subject: anthropic
   title_en: Anthropic adds Projects to Claude.ai
   title_ja: Anthropic が Claude.ai に Projects を追加
-  summary_en: Pro and Team users can group chats with a 200K-token knowledge base and custom instructions per project, and share chats with teammates.
-  summary_ja: Pro と Team ユーザーは、200K トークンのナレッジとプロジェクトごとのカスタム指示でチャットをまとめ、チームと共有できる。
-  context_en: Each project's 200K-token knowledge base holds about a 500-page book, per Anthropic, and projects ran on Claude 3.5 Sonnet, released four days earlier. OpenAI's GPTs had combined instructions with uploaded knowledge since November 2023.
-  context_ja: Anthropic によると、各プロジェクトの 200K トークンの知識ベースは 500 ページの本 1 冊分にあたり、4 日前に出た Claude 3.5 Sonnet で動いた。指示と知識ファイルを組み合わせる仕組みは、OpenAI が 2023 年 11 月から GPTs で提供していた。
+  summary_en: Pro and Team users can group chats with a 200K-token knowledge base and custom instructions per project; Team users can also share chats to a team activity feed.
+  summary_ja: Pro と Team ユーザーは、200K トークンのナレッジとプロジェクトごとのカスタム指示でチャットをまとめられ、Team ユーザーはチャットをチームのアクティビティフィードに共有できる。
+  context_en: Each project's 200K-token knowledge base holds about a 500-page book, per Anthropic, and projects ran on Claude 3.5 Sonnet, released five days earlier. OpenAI's GPTs had combined instructions with uploaded knowledge since November 2023.
+  context_ja: Anthropic によると、各プロジェクトの 200K トークンの知識ベースは 500 ページの本 1 冊分にあたり、5 日前に出た Claude 3.5 Sonnet で動いた。指示と知識ファイルを組み合わせる仕組みは、OpenAI が 2023 年 11 月から GPTs で提供していた。
   source: https://www.anthropic.com/news/projects
   evidence: Claude.ai Pro and Team users can now organize their chats into Projects
   tags:
@@ -759,8 +759,8 @@
   subject: openai
   title_en: OpenAI opens the Realtime API in public beta
   title_ja: OpenAI が Realtime API をパブリックベータで公開
-  summary_en: At DevDay 2024, paid developers got low-latency speech-to-speech over a persistent connection, similar to ChatGPT's Advanced Voice Mode.
-  summary_ja: DevDay 2024 で、有料開発者が常時接続の低遅延な音声対音声 API を使えるようになった。ChatGPT の Advanced Voice Mode に近い体験。
+  summary_en: Paid developers got low-latency speech-to-speech over a persistent connection, similar to ChatGPT's Advanced Voice Mode.
+  summary_ja: 有料開発者が常時接続の低遅延な音声対音声 API を使えるようになった。ChatGPT の Advanced Voice Mode に近い体験。
   context_en: Developers had previously chained speech recognition, a text model and text-to-speech. The API used one WebSocket connection with function calling, at about $0.06 per minute of input audio and $0.24 of output; December added WebRTC and a 60% audio price cut.
   context_ja: それまで開発者は音声認識、テキストモデル、音声合成をつなぎ合わせていた。Realtime API は 1 本の WebSocket 接続と関数呼び出しに対応し、音声入力は 1 分約 0.06 ドル、出力は約 0.24 ドル。12 月に WebRTC 対応と音声の 60% 値下げが続いた。
   source: https://openai.com/index/introducing-the-realtime-api/

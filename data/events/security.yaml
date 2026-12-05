@@ -56,8 +56,8 @@
   subject: chatgpt-redis-bug
   title_en: OpenAI discloses the March 20 ChatGPT bug that exposed chat titles and payment data
   title_ja: OpenAI が 3 月 20 日の ChatGPT 障害で会話タイトルと支払い情報が漏れたと公表
-  summary_en: A bug in an open-source library (the Redis client) let some users see other users' chat titles, and exposed payment details such as name, email and last four card digits of 1.2% of Plus subscribers active in a nine-hour window.
-  summary_ja: オープンソースライブラリ (Redis クライアント) のバグで、一部ユーザーに他人の会話タイトルが見え、9 時間の間に利用していた Plus 加入者の 1.2% の氏名、メール、カード下 4 桁などの支払い情報が露出した。
+  summary_en: A bug in an open-source library (the Redis client) let some users see other users' chat titles, and may have exposed payment details such as name, email and last four card digits of 1.2% of Plus subscribers active in a nine-hour window.
+  summary_ja: オープンソースライブラリ (Redis クライアント) のバグで、一部ユーザーに他人の会話タイトルが見え、9 時間の間に利用していた Plus 加入者の 1.2% の氏名、メール、カード下 4 桁などの支払い情報が露出した可能性がある。
   context_en: "OpenAI traced it to redis-py: a request canceled mid-flight left a pooled connection holding data that the next, unrelated request read. A server change at 1 a.m. Pacific on March 20 spiked such cancellations."
   context_ja: OpenAI は原因を redis-py と特定した。途中でキャンセルされたリクエストが共有コネクションにデータを残し、無関係な次のリクエストがそれを受け取った。3 月 20 日太平洋時間午前 1 時のサーバー変更で、こうしたキャンセルが急増していた。
   source: https://openai.com/index/march-20-chatgpt-outage/
@@ -73,8 +73,8 @@
   cve: CVE-2023-29374
   title_en: "CVE-2023-29374: prompt injection in LangChain's LLMMathChain runs arbitrary code"
   title_ja: "CVE-2023-29374: LangChain の LLMMathChain でプロンプトインジェクションから任意コード実行"
-  summary_en: LLMMathChain passed model output to Python exec(), so a prompt could execute code on the host. It was one of the first CVEs where prompt injection led to code execution.
-  summary_ja: LLMMathChain がモデル出力を Python の exec() に渡していたため、プロンプトでホスト上のコードを実行できた。プロンプトインジェクションがコード実行につながった最初期の CVE の一つ。
+  summary_en: LLMMathChain passed model output to Python exec(), so a prompt could execute code on the host.
+  summary_ja: LLMMathChain がモデル出力を Python の exec() に渡していたため、プロンプトでホスト上のコードを実行できた。
   context_en: It affected LangChain through 0.0.131. Seven months after prompt injection was named as a way to hijack a model's text output, here it reached a Python interpreter on the host.
   context_ja: 影響は LangChain 0.0.131 以前。プロンプトインジェクションがモデルの出力を乗っ取る手口として命名されてから 7 か月で、ホスト上の Python インタプリタまで届いた。
   source: https://github.com/advisories/GHSA-fprp-p869-w6q2
@@ -284,8 +284,8 @@
   title_ja: Salt Labs が ChatGPT プラグインの OAuth に乗っ取り可能な欠陥を発見
   summary_en: Flaws in ChatGPT's plugin install flow and in plugins' OAuth implementations could install an attacker's plugin on a victim or take over accounts on connected sites, including GitHub repositories.
   summary_ja: ChatGPT のプラグイン導入フローと各プラグインの OAuth 実装の欠陥により、被害者に攻撃者のプラグインを入れさせたり、GitHub リポジトリを含む連携先アカウントを乗っ取ったりできた。
-  context_en: Salt did the research in July 2023, four months after ChatGPT added plugins. ChatGPT's OAuth state value was guessable, and PluginLab, a framework behind many plugins, allowed account takeover. Salt says GPT Actions later fixed many of these issues.
-  context_ja: Salt の調査は、ChatGPT にプラグインが加わって 4 か月後の 2023 年 7 月に行われた。ChatGPT の OAuth の state 値は推測でき、多くのプラグインが使う PluginLab ではアカウントを乗っ取れた。Salt は、後の GPT Actions でこれらの多くが解決されたとしている。
+  context_en: Salt did the research in July 2023, four months after ChatGPT added plugins. ChatGPT's OAuth state value was guessable, and PluginLab, a framework behind many plugins, allowed account takeover. Salt says OpenAI's GPTs, which replaced plugins in November 2023, solved many of these issues.
+  context_ja: Salt の調査は、ChatGPT にプラグインが加わって 4 か月後の 2023 年 7 月に行われた。ChatGPT の OAuth の state 値は推測でき、多くのプラグインが使う PluginLab ではアカウントを乗っ取れた。Salt は、2023 年 11 月にプラグインの後継として出た GPTs でこれらの多くが解決されたとしている。
   source: https://salt.security/blog/security-flaws-within-chatgpt-extensions-allowed-access-to-accounts-on-third-party-websites-and-sensitive-data
   evidence: vulnerabilities found during this research on ChatGPT ecosystem could have granted access to accounts of users, including GitHub repositories
   tags:
@@ -382,8 +382,8 @@
   title_ja: "CVE-2024-37032 (Probllama): Ollama のリモートコード実行"
   summary_en: Wiz found a path traversal in Ollama's model pull API that led to RCE. It was fixed in 0.1.34, but many internet-exposed instances were still vulnerable.
   summary_ja: Wiz が Ollama のモデル取得 API にパストラバーサルを見つけ、RCE につながることを示した。0.1.34 で修正されたが、インターネットに公開された多くのインスタンスが未修正だった。
-  context_en: Ollama had no built-in authentication. Its default Linux install binds to localhost, but the Docker image exposes the API publicly. Wiz groups it with Ray and TorchServe as AI tools that run code for anyone who can reach them.
-  context_ja: Ollama には認証機能が組み込まれていなかった。Linux の既定インストールは localhost でだけ待ち受けるが、Docker イメージでは API が外部に公開される。Wiz は Ray や TorchServe と並べ、到達できる者なら誰でもコードを実行できる AI ツールの例として挙げた。
+  context_en: Ollama had no built-in authentication. Its default Linux install binds to localhost, but the Docker image exposes the API publicly. Wiz groups it with Ray and TorchServe as AI inference tools that ship without authentication, open to anyone who can reach them.
+  context_ja: Ollama には認証機能が組み込まれていなかった。Linux の既定インストールは localhost でだけ待ち受けるが、Docker イメージでは API が外部に公開される。Wiz は Ray や TorchServe と並べ、認証機能がなく、到達できる者なら誰でも攻撃できる AI 推論ツールの例として挙げた。
   source: https://www.wiz.io/blog/probllama-ollama-vulnerability-cve-2024-37032
   evidence: an easy-to-exploit Remote Code Execution vulnerability in the open-source AI Infrastructure project Ollama
   tags:

@@ -41,8 +41,8 @@
   title_ja: OAuth WG がドメイン間の Identity and Authorization Chaining (draft-ietf-oauth-identity-chaining-00) を採択
   summary_en: The draft combines token exchange and JWT authorization grants so identity and call-chain information survive across trust domains.
   summary_ja: トークン交換と JWT 認可グラントを組み合わせ、信頼ドメインをまたいでも識別情報と呼び出しチェーンの情報を保つドラフト。
-  context_en: The draft was revised through -17 before the IESG approved it as a Proposed Standard in June 2026. ID-JAG, adopted by the OAuth WG in 2025, uses the same Token Exchange plus JWT grant combination for enterprise IdPs.
-  context_ja: -17 まで改訂を重ね、2026 年 6 月に IESG が Proposed Standard として承認した。2025 年に OAuth WG が採択した ID-JAG も、企業 IdP 向けに同じ Token Exchange と JWT グラントの組み合わせを使う。
+  context_en: The IESG approved it as a Proposed Standard in June 2026 at -15; it reached -17 in the RFC Editor queue. ID-JAG, adopted by the OAuth WG in 2025, uses the same Token Exchange plus JWT grant combination for enterprise IdPs.
+  context_ja: 2026 年 6 月に -15 の時点で IESG が Proposed Standard として承認し、その後 RFC Editor のキューで -17 まで改訂された。2025 年に OAuth WG が採択した ID-JAG も、企業 IdP 向けに同じ Token Exchange と JWT グラントの組み合わせを使う。
   source: https://datatracker.ietf.org/doc/draft-ietf-oauth-identity-chaining/00/
   evidence: a mechanism to preserve identity and call chain information across trust domains that use the OAuth 2.0 Framework
   tags:
@@ -55,10 +55,10 @@
   subject: ietf-wimse
   title_en: IETF charters the WIMSE working group for workload identity
   title_ja: IETF がワークロード ID の WIMSE ワーキンググループを設立
-  summary_en: The IESG approved the charter of Workload Identity in Multi System Environments, which covers how workload identities are propagated, represented and processed. Its documents are later used as a base for agent identity work.
-  summary_ja: IESG が Workload Identity in Multi System Environments の憲章を承認。ワークロード ID の伝搬、表現、処理を扱う。その成果はのちにエージェント ID の議論の土台として使われている。
-  context_en: The charter says workload credential formats such as JWT and SPIFFE had been combined in relative isolation, causing interoperability problems. In September 2026 the WG adopted an AI agent auth draft as draft-ietf-wimse-aims-00.
-  context_ja: 憲章によると、JWT や SPIFFE などワークロードの資格情報はそれぞれ孤立した形で組み合わされ、相互運用性の問題を生んでいた。2026 年 9 月、WG は AI エージェント認証のドラフトを draft-ietf-wimse-aims-00 として採択した。
+  summary_en: The IESG approved the charter of Workload Identity in Multi System Environments, which covers how workload identities are propagated, represented and processed.
+  summary_ja: IESG が Workload Identity in Multi System Environments の憲章を承認。ワークロード ID の伝搬、表現、処理を扱う。
+  context_en: The charter says OAuth, JWT and SPIFFE had been combined in many ways in practice, but the solutions existed in relative isolation, which can lead to interoperability issues. In September 2026 the WG adopted an AI agent auth draft as draft-ietf-wimse-aims-00.
+  context_ja: 憲章によると、OAuth、JWT、SPIFFE は実際にはさまざまに組み合わされてきたが、解決策は互いに孤立しており、相互運用性の問題につながりうる。2026 年 9 月、WG は AI エージェント認証のドラフトを draft-ietf-wimse-aims-00 として採択した。
   source: https://datatracker.ietf.org/wg/wimse/about/
   evidence: This working group will focus on the unique identity and access management aspects of workloads at runtime
   tags:
@@ -69,8 +69,8 @@
   track: agent-auth
   kind: product
   subject: auth0
-  title_en: Okta announces Auth for GenAI at Oktane
-  title_ja: Okta が Oktane で Auth for GenAI を発表
+  title_en: Okta announces Auth for GenAI
+  title_ja: Okta が Auth for GenAI を発表
   summary_en: A Customer Identity Cloud (Auth0) product for GenAI apps covering user login, calling APIs on a user's behalf with consented scopes, and fine-grained authorization for RAG. It reached developer preview in April 2025 as Auth0 for AI Agents.
   summary_ja: GenAI アプリ向けの Customer Identity Cloud (Auth0) 製品。ユーザー認証、同意したスコープでのユーザー代理の API 呼び出し、RAG 向けの細粒度認可を扱う。2025 年 4 月に Auth0 for AI Agents として Developer Preview になった。
   context_en: The product, renamed Auth0 for AI Agents, became generally available in November 2025.
@@ -138,8 +138,8 @@
   title_ja: Auth0 for AI Agents が Developer Preview に
   summary_en: Okta's Auth0 launched a product line for agent builders covering user login, Token Vault for third-party API tokens, async (CIBA-style) human approval, and fine-grained authorization for RAG.
   summary_ja: Auth0 がエージェント開発者向け製品を公開。ユーザー認証、外部 API トークンを預かる Token Vault、CIBA による非同期承認、RAG 向けの細粒度認可をまとめて提供。
-  context_en: This is the Auth for GenAI product Okta announced at Oktane in October 2024, under a new name. AWS's AgentCore Identity, previewed in July 2025, also holds OAuth credentials for agents; Auth0's product reached GA in November 2025.
-  context_ja: Okta が 2024 年 10 月の Oktane で発表した Auth for GenAI の改称版。2025 年 7 月にプレビューされた AWS の AgentCore Identity もエージェントの OAuth 資格情報を預かる。Auth0 の製品は 2025 年 11 月に GA になった。
+  context_en: This is the Auth for GenAI product Okta announced in October 2024, under a new name. AWS's AgentCore Identity, previewed in July 2025, also holds OAuth credentials for agents; Auth0's product reached GA in November 2025.
+  context_ja: Okta が 2024 年 10 月に発表した Auth for GenAI の改称版。2025 年 7 月にプレビューされた AWS の AgentCore Identity もエージェントの OAuth 資格情報を預かる。Auth0 の製品は 2025 年 11 月に GA になった。
   source: https://auth0.com/blog/introducing-auth0-for-ai-agents/
   evidence: Auth0 for AI Agents is now available in Developer Preview.
   tags:

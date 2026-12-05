@@ -73,8 +73,8 @@
   title_ja: GitHub Copilot の有料ユーザーが 130 万人を突破
   summary_en: On Microsoft's FY24 Q2 earnings call, Satya Nadella says GitHub Copilot has over 1.3M paid subscribers, up 30% quarter over quarter, and over 50,000 organizations use Copilot Business.
   summary_ja: Microsoft の FY24 Q2 決算説明会で Nadella が、GitHub Copilot の有料ユーザーが 130 万人超 (前四半期比 30% 増)、Copilot Business の利用組織が 5 万超と発表。
-  context_en: "Nadella said Accenture alone would roll Copilot out to 50,000 of its developers that year. Later Microsoft figures: 4.7M paid subscribers in January 2026, and all-tier users of 15M in April 2025 and 50M in July 2026."
-  context_ja: Nadella は Accenture だけでその年に開発者 5 万人へ Copilot を展開すると述べた。その後の Microsoft の数字は、有料ユーザーが 2026 年 1 月に 470 万、無料プランを含む全利用者が 2025 年 4 月に 1,500 万、2026 年 7 月に 5,000 万。
+  context_en: "Nadella said Accenture alone would roll Copilot out to 50,000 of its developers that year. Later Microsoft figures: 4.7M paid subscribers in January 2026, and all-up users of 15M in April 2025 and 50M in July 2026."
+  context_ja: Nadella は Accenture だけでその年に開発者 5 万人へ Copilot を展開すると述べた。その後の Microsoft の数字は、有料ユーザーが 2026 年 1 月に 470 万、全利用者 (all-up) が 2025 年 4 月に 1,500 万、2026 年 7 月に 5,000 万。
   source: https://www.microsoft.com/en-us/investor/events/fy-2024/earnings-fy-2024-q2
   evidence: We now have over 1.3 million paid GitHub Copilot subscribers, up 30% quarter-over-quarter.
   tags:
@@ -126,8 +126,8 @@
   title_ja: "Stack Overflow 2024 年調査: 76% が AI を使用中または予定、信頼は 43%"
   summary_en: 76% of respondents use or plan to use AI tools, but only 43% trust their accuracy and 45% say they struggle with complex tasks.
   summary_ja: 回答者の 76% が AI ツールを使用中または使用予定。一方、精度を信頼するのは 43% で、45% は複雑なタスクには弱いと答えた。
-  context_en: Developers currently using AI tools rose from 44% to 62% in a year. The 2025 survey put use-or-plan at 84% but trust at 32%, down from the 43% here.
-  context_ja: AI ツールを現在使っている開発者は 1 年で 44% から 62% に増えた。2025 年調査では使用中または予定が 84% に増える一方、信頼はここでの 43% から 32% に下がった。
+  context_en: Professional developers currently using AI tools rose from 44% to 62% in a year. The 2025 survey put use-or-plan at 84% but trust at 32%, down from the 43% here.
+  context_ja: AI ツールを現在使っているプロの開発者は 1 年で 44% から 62% に増えた。2025 年調査では使用中または予定が 84% に増える一方、信頼はここでの 43% から 32% に下がった。
   source: https://stackoverflow.blog/2024/07/24/developers-want-more-more-more-the-2024-results-from-stack-overflow-s-annual-developer-survey/
   evidence: 76% of respondents shared they are using or planning to use AI tools, but only 43%
   tags:
@@ -311,8 +311,8 @@
   title_ja: "Anthropic Economic Index: Claude Code の会話の 79% が自動化"
   summary_en: Anthropic's software development report finds 79% of Claude Code conversations are automation, against 49% on Claude.ai.
   summary_ja: Anthropic のソフトウェア開発レポートで、Claude Code の会話の 79% が自動化に分類された。Claude.ai では 49%。
-  context_en: From 500,000 coding interactions, Anthropic estimated 33% of Claude Code conversations served startup work against 13% for enterprise. Claude Code was still the preview launched in February; it became generally available in May 2025.
-  context_ja: コーディング関連の対話 50 万件から、Anthropic は Claude Code の会話の 33% がスタートアップの仕事、13% が企業向けと推計した。Claude Code は 2 月に出たプレビューの段階で、一般提供は 2025 年 5 月。
+  context_en: From 500,000 coding interactions, Anthropic preliminarily estimated 32.9% of Claude Code conversations served startup work against 23.8% for enterprise. Claude Code was still the preview launched in February; it became generally available in May 2025.
+  context_ja: コーディング関連の対話 50 万件から、Anthropic は Claude Code の会話の 32.9% がスタートアップの仕事、23.8% が企業向けと暫定的に推計した。Claude Code は 2 月に出たプレビューの段階で、一般提供は 2025 年 5 月。
   source: https://www.anthropic.com/research/impact-software-development
   evidence: 79% of conversations on Claude Code were identified as "automation"
   tags:
@@ -528,8 +528,8 @@
   subject: cursor-revenue
   title_en: Cursor crosses $1B in annualized revenue
   title_ja: Cursor の年換算売上が 10 億ドルを突破
-  summary_en: Announcing its $2.3B Series D, Cursor says it has crossed $1B in annualized revenue, up from over $500M in June.
-  summary_ja: 23 億ドルの Series D 発表で、Cursor が年換算売上 10 億ドル突破を公表。6 月時点では 5 億ドル超だった。
+  summary_en: Announcing its $2.3B Series D, Cursor says it has crossed $1B in annualized revenue.
+  summary_ja: 23 億ドルの Series D 発表で、Cursor が年換算売上 10 億ドル突破を公表。
   context_en: The round valued Cursor at $29.3B post-money, and Cursor says its in-house models generate more code than almost any other LLM. It had launched its Composer model two weeks earlier; SpaceX acquired Cursor in August 2026.
   context_ja: 評価額は調達後 293 億ドル。Cursor は自社モデルがほぼどの LLM よりも多くのコードを生成していると述べる。2 週間前に Composer モデルを出しており、2026 年 8 月に SpaceX に買収された。
   source: https://cursor.com/blog/series-d
@@ -630,8 +630,8 @@
   title_ja: GitHub Copilot の有料ユーザーが 470 万人に
   summary_en: On Microsoft's FY26 Q2 call, Nadella says GitHub Copilot has over 4.7M paid subscribers, up 75% year over year, and Microsoft 365 Copilot has 15M paid seats.
   summary_ja: Microsoft の FY26 Q2 決算説明会で Nadella が、GitHub Copilot の有料ユーザーが 470 万人超 (前年比 75% 増)、Microsoft 365 Copilot の有料シートが 1,500 万と発表。
-  context_en: Individual Copilot Pro+ subscriptions rose 77% quarter over quarter, and Microsoft 365 Copilot seat adds rose over 160% year over year. Microsoft's all-tier Copilot count was 26M in October 2025 and reached 50M in July 2026.
-  context_ja: 個人向け Copilot Pro+ は前四半期比 77% 増、Microsoft 365 Copilot の席の追加は前年比 160% 超増。無料を含む Copilot の全利用者数は 2025 年 10 月に 2,600 万、2026 年 7 月に 5,000 万となった。
+  context_en: Individual Copilot Pro+ subscriptions rose 77% quarter over quarter, and Microsoft 365 Copilot seat adds rose over 160% year over year. Microsoft's all-up GitHub Copilot user count was 26M in October 2025 and reached 50M in July 2026.
+  context_ja: 個人向け Copilot Pro+ は前四半期比 77% 増、Microsoft 365 Copilot の席の追加は前年比 160% 超増。GitHub Copilot の全利用者数 (all-up) は 2025 年 10 月に 2,600 万、2026 年 7 月に 5,000 万となった。
   source: https://www.microsoft.com/en-us/investor/events/fy-2026/earnings-fy-2026-q2
   evidence: we have over 4.7 million paid Copilot subscribers, up 75% year-over-year
   tags:
