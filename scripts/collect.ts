@@ -16,9 +16,11 @@ import { fetchText, htmlToText, pool } from "./lib/text.ts";
 interface Source {
   id: string;
   track: string;
-  kind: "atom" | "rss" | "datatracker" | "nvd";
+  kind: "atom" | "rss" | "datatracker" | "nvd" | "sitemap";
   url: string;
   match?: string;
+  /** sitemap only: regex a page URL must match. */
+  include?: string;
 }
 
 interface Item {
@@ -51,7 +53,7 @@ const txt = (v: unknown): string => (typeof v === "string" ? v : v && typeof v =
 async function read(src: Source): Promise<Item[]> {
   const base = { feed: src.id, track: src.track };
   let body = "";
-  if (src.kind === "atom" || src.kind === "rss") {
+  if (src.kind === "atom" || src.kind === "rss" || src.kind === "sitemap") {
     const res = await fetch(src.url, { headers: { "user-agent": "ai-strata-bot/0.1 (+https://github.com/0-draft/ai-strata)" }, signal: AbortSignal.timeout(30000) });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     body = await res.text();
@@ -75,6 +77,17 @@ async function read(src: Source): Promise<Item[]> {
       published: txt(e.pubDate),
       summary: htmlToText(txt(e["content:encoded"]) || txt(e.description)).slice(0, 1500),
     }));
+  }
+  if (src.kind === "sitemap") {
+    // For sites without a feed. lastmod is the last edit, not the publication
+    // date, so old pages that were touched come through too; the sort step
+    // skips anything whose page shows an old date, and seen.txt keeps them out
+    // afterwards.
+    const inc = src.include ? new RegExp(src.include) : null;
+    return arr(xml.parse(body).urlset?.url)
+      .map((u: any) => ({ loc: txt(u.loc).trim(), lastmod: txt(u.lastmod).trim() }))
+      .filter((u) => u.loc && (!inc || inc.test(u.loc)))
+      .map((u) => ({ ...base, title: u.loc.replace(/^https?:\/\/[^/]+/, ""), url: u.loc, published: u.lastmod, summary: "" }));
   }
   if (src.kind === "datatracker") {
     // The API cannot order by time, so ask only for documents changed in the
@@ -124,7 +137,7 @@ for (const src of sources) {
     const re = src.match ? new RegExp(src.match, "i") : null;
     const fresh = got.filter((i) => {
       const t = Date.parse(i.published);
-      return i.url && Number.isFinite(t) && t >= since.getTime() && !seen.has(i.url) && (!re || re.test(`${i.title} ${i.summary}`));
+      return i.url && Number.isFinite(t) && t >= since.getTime() && !seen.has(i.url) && (!re || src.kind === "sitemap" || re.test(`${i.title} ${i.summary}`));
     });
     console.log(`${src.id}: ${got.length} items, ${fresh.length} new`);
     items.push(...fresh);
@@ -137,7 +150,7 @@ for (const src of sources) {
 const uniq = [...new Map(items.map((i) => [i.url, i])).values()];
 const withText = await pool(uniq, 5, async (i) => {
   const page = await fetchText(i.url);
-  return { ...i, page_status: page.status, page_text: page.ok ? page.text.slice(0, 12000) : "" };
+  return { ...i, page_status: page.status, page_text: page.ok ? page.text.slice(0, 9000) : "" };
 });
 
 mkdirSync(out, { recursive: true });

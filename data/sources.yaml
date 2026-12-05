@@ -3,12 +3,21 @@
 # sort. `match` (case-insensitive regex on title + summary) keeps busy feeds on
 # topic. Add a feed here before adding a one-off entry from the same place twice.
 #
-# kind: atom | rss | datatracker | nvd
+# kind: atom | rss | datatracker | nvd | sitemap
+# sitemap is for sites without a feed: `include` picks the page URLs, and the
+# sitemap's lastmod stands in for the publication date.
+
+# ---- agent-auth ----------------------------------------------------------
 
 - id: mcp-spec
   track: agent-auth
   kind: atom
   url: https://github.com/modelcontextprotocol/modelcontextprotocol/releases.atom
+
+- id: mcp-blog
+  track: agent-auth
+  kind: rss
+  url: https://blog.modelcontextprotocol.io/index.xml
 
 - id: a2a
   track: agent-auth
@@ -20,13 +29,38 @@
   kind: datatracker
   # Working-group drafts only: dozens of individual agent drafts appear every week.
   url: https://datatracker.ietf.org/api/v1/doc/document/?type=draft&name__startswith=draft-ietf-&title__icontains=agent&limit=100&format=json
-  match: "\\b(ai|llm|agent(s|ic)?)\\b.*\\b(auth|oauth|identity|token|delegat|credential)"
 
 - id: openid
   track: agent-auth
   kind: rss
   url: https://openid.net/feed/
   match: "\\b(ai|agent(s|ic)?|mcp)\\b"
+
+- id: auth0
+  track: agent-auth
+  kind: rss
+  url: https://auth0.com/blog/rss.xml
+  match: "\\b(agent(s|ic)?|mcp|ai)\\b"
+
+- id: aws-security
+  track: agent-auth
+  kind: rss
+  url: https://aws.amazon.com/blogs/security/feed/
+  match: "agentcore|\\bagent(s|ic)?\\b|bedrock|mcp"
+
+- id: cloudflare
+  track: agent-auth
+  kind: rss
+  url: https://blog.cloudflare.com/rss/
+  match: "\\bagent(s|ic)?\\b|\\bmcp\\b|web bot auth|oauth"
+
+# ---- products ------------------------------------------------------------
+
+- id: anthropic
+  track: products
+  kind: sitemap
+  url: https://www.anthropic.com/sitemap.xml
+  include: "/(news|research|engineering)/"
 
 - id: openai-news
   track: products
@@ -39,24 +73,100 @@
   url: https://blog.google/technology/ai/rss/
   match: "gemini|agent|model"
 
+- id: deepmind
+  track: products
+  kind: rss
+  url: https://deepmind.google/blog/rss.xml
+  match: "gemini|agent|security"
+
 - id: github-changelog
   track: products
   kind: rss
   url: https://github.blog/changelog/feed/
-  match: "copilot|agent|mcp|model"
+  match: "copilot|agent|mcp|model|codeql"
+
+# The client releases below also feed the support table (data/matrix.yaml).
 
 - id: claude-code
   track: products
   kind: atom
   url: https://github.com/anthropics/claude-code/releases.atom
-  match: "mcp|oauth|sandbox|permission|plugin|skill|agent"
+  match: "mcp|oauth|sandbox|permission|plugin|skill|agent|elicitation"
+
+- id: codex
+  track: products
+  kind: atom
+  url: https://github.com/openai/codex/releases.atom
+  match: "mcp|oauth|elicitation|sandbox|client id metadata|dynamic client"
+
+- id: gemini-cli
+  track: products
+  kind: atom
+  url: https://github.com/google-gemini/gemini-cli/releases.atom
+  match: "mcp|oauth|elicitation|client id metadata|dynamic client"
+
+- id: zed
+  track: products
+  kind: atom
+  url: https://github.com/zed-industries/zed/releases.atom
+  match: "mcp|context server|oauth"
+
+- id: goose
+  track: products
+  kind: atom
+  url: https://github.com/aaif-goose/goose/releases.atom
+  match: "mcp|oauth|elicitation|client id metadata"
+
+- id: vscode
+  track: products
+  kind: atom
+  url: https://code.visualstudio.com/feed.xml
+  match: "mcp|agent|copilot"
+
+- id: cursor
+  track: products
+  kind: rss
+  url: https://cursor.com/changelog/rss.xml
+  match: "mcp|oauth|agent"
+
+# ---- usage ---------------------------------------------------------------
+
+- id: stackoverflow
+  track: usage
+  kind: rss
+  url: https://stackoverflow.blog/feed/
+  match: "survey|\\bai\\b|agent"
+
+# ---- security ------------------------------------------------------------
 
 - id: willison-prompt-injection
   track: security
   kind: atom
   url: https://simonwillison.net/tags/prompt-injection.atom
 
+- id: embracethered
+  track: security
+  kind: rss
+  url: https://embracethered.com/blog/index.xml
+
+- id: owasp-genai
+  track: security
+  kind: rss
+  url: https://genai.owasp.org/feed/
+  match: "top 10|agentic|release|published"
+
+- id: microsoft-security
+  track: security
+  kind: rss
+  url: https://www.microsoft.com/en-us/security/blog/feed/
+  match: "\\bai\\b|agent|copilot|prompt injection|mcp"
+
 - id: nvd-mcp
   track: security
   kind: nvd
   url: https://services.nvd.nist.gov/rest/json/cves/2.0?keywordSearch=Model%20Context%20Protocol
+
+- id: nvd-prompt-injection
+  track: security
+  kind: nvd
+  url: https://services.nvd.nist.gov/rest/json/cves/2.0?keywordSearch=prompt%20injection
