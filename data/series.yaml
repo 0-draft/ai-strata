@@ -297,7 +297,7 @@
 - id: anthropic-run-rate-revenue
   title_en: Anthropic run-rate revenue (Anthropic-stated)
   title_ja: Anthropic の年換算売上 (Anthropic 公表値)
-  unit: $B/year
+  unit: B USD/year
   source_name: Anthropic announcements (anthropic.com/news)
   note_en: Annualized run-rate revenue as Anthropic stated it, not reported annual revenue. Month-precision points are the month Anthropic named; the end-2025 value comes from the April 2026 announcement.
   note_ja: Anthropic が公表した年換算の売上で、決算上の年間売上ではない。月単位の点は Anthropic が示した月。2025 年末の値は 2026 年 4 月の発表から取った。
@@ -335,8 +335,8 @@
   title_ja: 生成 AI サービスを使ったことがある日本の個人の割合
   unit: "%"
   source_name: MIC Information and Communications White Paper (総務省 情報通信白書)
-  note_en: Survey fiscal year. The FY2025 survey added 15–19 year-olds (58.8% overall); the value plotted is the 20-and-over figure, matching earlier years. The pages are Shift_JIS, which verify.ts does not decode yet.
-  note_ja: 調査年度ごとの値。2025 年度調査から 15〜19 歳が加わった (全体では 58.8%)。前年までと揃えるため 20 歳以上の値を使った。ページが Shift_JIS で、verify.ts はまだ読めない。
+  note_en: Survey fiscal year. The FY2025 survey added 15–19 year-olds (58.8% overall); the value plotted is the 20-and-over figure, matching earlier years.
+  note_ja: 調査年度ごとの値。2025 年度調査から 15〜19 歳が加わった (全体では 58.8%)。前年までと揃えるため 20 歳以上の値を使った。
   points:
     - date: 2023-01-01
       date_precision: year

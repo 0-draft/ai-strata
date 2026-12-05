@@ -28,6 +28,10 @@ const ja = lang === "ja";
             どの項目にも、出典のページから一字一句そのまま写した短い引用が付いています。毎週日曜にスクリプトが元のページを取りにいき、引用がまだ載っているかを確かめます。
             消えていたら issue が立ちます。ページが取得を拒んだ場合は「確認できなかった」として別に挙げ、主張が間違っている扱いにはしません。
           </p>
+          <p>
+            出典には種類を付けています（当事者の企業のページ、標準化団体、脆弱性の記録、第三者の調査、報道、調査の発行元）。企業が自社の発表について書いたものと、外部の研究者の報告とでは、引用の重みが違うからです。
+            一部の項目には「背景と意味」があります。書いてよいのは、出典のページか、この記録のほかの項目で確かめられることだけで、予想は書きません。
+          </p>
         </>
       ) : (
         <>
@@ -38,6 +42,10 @@ const ja = lang === "ja";
           <p>
             Each entry carries a short phrase copied word for word from its source. Every Sunday a script fetches the pages again and checks the phrases are still there.
             If one is gone, an issue opens. A page that refuses the script is listed as unchecked, which is not the same as wrong.
+          </p>
+          <p>
+            Each source is labelled by kind: the company's own page, a standards body, a vulnerability record, outside research, a press report or a survey publisher. A company describing its own launch carries different weight from an outside researcher's write-up.
+            Some entries have a "Why it matters" line. It may only say what the source page or other entries in this record show, and makes no forecasts.
           </p>
         </>
       )

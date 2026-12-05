@@ -64,6 +64,12 @@
           "summary_ja": {
             "type": "string"
           },
+          "context_en": {
+            "type": "string"
+          },
+          "context_ja": {
+            "type": "string"
+          },
           "source": {
             "type": "string"
           },

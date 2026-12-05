@@ -10,6 +10,9 @@ A dated record of AI products, how people use them, their security incidents, an
 - **Client support**: which AI clients can use remote MCP servers, OAuth, DCR, CIMD and so on, and since when. Drag the date slider to watch support spread.
 - **Numbers**: published figures over time (ChatGPT weekly users, developer survey results, MCP SDK downloads and others), each point linked to its page.
 - **Weekly**: one page per week with everything recorded that week.
+- **Entry pages**: one page per entry with its summary, why it matters, the quote and what kind of page it came from, related entries, and what happened elsewhere the same days.
+- **Topics**: every tag used on three or more entries, with its entries across all tracks and a per-quarter histogram.
+- **Feeds and data**: an Atom feed per language (`/feed.xml`, `/ja/feed.xml`) and every entry as `/data/events.json` and `/data/events.csv`.
 
 ## Tracks
 
@@ -62,7 +65,11 @@ Append to `data/events/<track>.yaml`:
   source: https://modelcontextprotocol.io/specification/2025-06-18/changelog
   evidence: "5 to 20 words copied exactly from the source page"
   tags: [oauth, rfc9728]
+  context_en: Optional. Why it mattered or how it connects, in at most two sentences.
+  context_ja: 任意。同じ内容を日本語で。
 ```
+
+`context_en`/`context_ja` may only say what the source page or other entries in `data/` show: what changed from before, what a later entry records as following, or a detail from the source that explains its weight. No forecasts.
 
 `npm run validate` lists the allowed `kind` values per track. A pull request runs `verify.ts --diff` on the quotes it adds.
 
@@ -76,6 +83,7 @@ data/notes.yaml    margin notes on the column, one per quarter at most
 data/sources.yaml  feeds the weekly collector reads
 scripts/           validate, verify, collect, and the weekly draft step
 src/               the Astro site
+scripts/mark.mjs   redraws the wordmark and favicon from Source Serif 4 (not part of the build)
 ```
 
 ## License
