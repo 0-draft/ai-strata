@@ -24,12 +24,15 @@ AI のプロダクト、その使われ方、セキュリティ上の出来事�
 
 ```text
 月曜     collect.ts      data/sources.yaml のフィードから候補を集める
-         Claude          候補を項目に仕分ける（読み取り専用のツールだけ）
-         apply.ts        引用がページにない項目を捨てる
-                         -> draft のプルリクエスト。人が確認してマージ
+         Claude          候補をイベント、対応表のセル、数値の点に仕分ける
+         apply.ts        引用がページにないものを捨てる
+                         -> draft のプルリクエスト。PR checks と Claude のレビューが走る
+                         -> 人が出典を読んでマージ
 日曜     verify.ts       すべての引用を確認し直す。消えていたら issue を立てる
 push     deploy-pages    サイトをビルドして GitHub Pages に出す
 ```
+
+npm のパッケージと固定した actions は Dependabot が更新する。毎週・四半期ごとに人がやることは [docs/upkeep.md](docs/upkeep.md) にまとめてある（英語）。
 
 週次のジョブには `CLAUDE_CODE_OAUTH_TOKEN` シークレット（`claude setup-token` で作る）と、リポジトリ設定の "Allow GitHub Actions to create and approve pull requests" が必要。
 

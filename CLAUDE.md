@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-Guidance for Claude Code in this repo. What the site shows and how it updates is in [README.md](README.md); the data schema is enforced by `src/lib/data.ts`.
+Guidance for Claude Code in this repo. What the site shows and how it updates is in [README.md](README.md); what needs doing each week and each quarter is in [docs/upkeep.md](docs/upkeep.md); the data schema is enforced by `src/lib/data.ts`.
 
 ## Checks
 

@@ -24,12 +24,15 @@ A dated record of AI products, how people use them, their security incidents, an
 
 ```text
 Monday   collect.ts      feeds in data/sources.yaml -> candidates
-         Claude          sorts candidates into entries (read-only tools)
-         apply.ts        drops entries whose quote is not on the page
-                         -> draft pull request, merged by a person
+         Claude          sorts them into events, support-table cells and series points
+         apply.ts        drops anything whose quote is not on the page
+                         -> draft pull request, PR checks and Claude review
+                         -> a person reads the sources and merges
 Sunday   verify.ts       re-checks every quote; opens an issue if one is gone
 push     deploy-pages    builds the site to GitHub Pages
 ```
+
+Dependabot keeps npm packages and pinned actions current. What still needs a person each week and each quarter is in [docs/upkeep.md](docs/upkeep.md).
 
 The weekly job needs a `CLAUDE_CODE_OAUTH_TOKEN` secret (`claude setup-token`) and "Allow GitHub Actions to create and approve pull requests" turned on in the repository settings.
 
