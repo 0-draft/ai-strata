@@ -830,3 +830,51 @@
     - mcp
     - code-scanning
     - github
+
+- date: 2026-12-04
+  track: security
+  kind: defense
+  subject: aws-credential-daemon
+  title_en: AWS releases Credential Daemon as open source to keep credentials from local AI agents
+  title_ja: AWS が Credential Daemon (credsd) をオープンソース公開、ローカルの AI エージェントから認証情報を隔離
+  summary_en: AWS says credsd replaces plaintext credential files under ~/.aws/ with hardware-backed, on-demand session vending, so local coding agents running under the developer's user ID do not inherit them. The AWS CLI integration is in preview.
+  summary_ja: AWS によると、平文の認証情報ファイルをハードウェア保護の都度発行セッションに置き換え、ローカルのコーディングエージェントが開発者の権限を丸ごと引き継ぐのを防ぐ。AWS CLI 連携はプレビュー。
+  source: https://aws.amazon.com/blogs/security/introducing-aws-credential-daemon/
+  evidence: the open source release of AWS Credential Daemon (credsd), along with preview integration in the AWS Command Line Interface
+  tags:
+    - aws
+    - credentials
+    - coding-agents
+    - sandbox
+
+- date: 2026-12-03
+  track: security
+  kind: defense
+  subject: anthropic-honeytokens
+  title_en: Anthropic describes honeytokens that halt agents which read planted data
+  title_ja: Anthropic が、エージェントが罠データを読むと実行を止める honeytoken を解説
+  summary_en: Anthropic combines honeytokens with inference hooks so a model request is refused once an agent reads a planted string. In its Siren sandbox-escape tests, Anthropic says this would have stopped about 93% of escapes.
+  summary_ja: Anthropic は honeytoken と推論フックを組み合わせ、エージェントが仕掛けた文字列を読むと応答を打ち切る。Siren の評価では脱出の約 93% を止められたと同社は述べる。
+  source: https://www.anthropic.com/research/honeytokens
+  evidence: The honeytokens in our evaluation would have stopped about 93% of all escapes
+  tags:
+    - anthropic
+    - honeytokens
+    - sandbox
+    - agent-containment
+
+- date: 2026-11-25
+  track: security
+  kind: research
+  subject: artex
+  title_en: Microsoft reports threat actors abusing ARTEX, an AI penetration testing framework
+  title_ja: Microsoft が AI ペネトレーションテストフレームワーク ARTEX の攻撃者による悪用を報告
+  summary_en: Microsoft Threat Intelligence says state-sponsored and financially motivated actors, including Storm-0940 and Salt Typhoon, use ARTEX, released in July 2026, to automate reconnaissance, credential attacks and web exploitation with LLM agents.
+  summary_ja: Microsoft によると、7 月公開の ARTEX を Storm-0940 や Salt Typhoon など国家支援・金銭目的の攻撃者が使い、偵察や資格情報攻撃、Web 悪用を LLM エージェントで自動化している。
+  source: https://www.microsoft.com/en-us/security/blog/2026/11/25/what-defenders-need-to-know-artex-agentic-ai-framework-threat-actors-abuse/
+  evidence: the AI-powered penetration testing framework ARTEX has been abused by many threat actors
+  tags:
+    - artex
+    - threat-intelligence
+    - ai-agents
+    - microsoft

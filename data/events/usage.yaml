@@ -302,3 +302,19 @@
     - chatgpt
     - reasoning-models
     - enterprise
+
+- date: 2026-12-03
+  track: usage
+  kind: report
+  subject: anthropic-midterms-2026
+  title_en: Anthropic reports the share of Claude.ai conversations about politics on US midterm Election Day
+  title_ja: Anthropic が米中間選挙当日の Claude.ai の政治関連会話の割合を公表
+  summary_en: Anthropic says about 10% of US Claude.ai conversations on Election Day touched on politics and more than 5% were about elections or voting, based on its privacy-preserving analysis of sampled conversations.
+  summary_ja: Anthropic によると、投票日の米国 Claude.ai の会話の約 10% が政治に、5% 超が選挙・投票に関するものだった。プライバシー保護型の分析による標本調査。
+  source: https://www.anthropic.com/research/2026-midterms
+  evidence: about 10% of US Claude.ai conversations touched on politics, broadly defined
+  tags:
+    - anthropic
+    - claude-ai
+    - elections
+    - usage
