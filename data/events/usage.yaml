@@ -286,3 +286,18 @@
     - mcp
     - sdk
     - agents
+
+- date: 2026-12-02
+  track: usage
+  kind: report
+  subject: openai-economic-research
+  title_en: OpenAI reports business requests to frontier reasoning models up 3.5x since April
+  title_ja: OpenAI、法人ユーザーのフロンティア推論モデルへのリクエストが4月比3.5倍と報告
+  summary_en: OpenAI Economic Research says that between April 20 and November 22, weekly frontier-model requests per active business user rose 3.5x, against 1.4x for all requests. The sample is ChatGPT Business and Enterprise users, and technical roles used frontier models more often.
+  summary_ja: OpenAI Economic Researchによると、4月20日から11月22日の間に、アクティブな法人ユーザー1人あたりの週次フロンティアモデルへのリクエストは3.5倍、全リクエストは1.4倍になった。対象はChatGPT BusinessとEnterpriseのユーザーで、技術職ほどフロンティアモデルを多く使っていた。
+  source: https://openai.com/index/the-demand-for-frontier-intelligence
+  evidence: Business users now send three times as many requests to large reasoning models as they did seven months ago.
+  tags:
+    - openai
+    - business-usage
+    - reasoning-models

@@ -860,3 +860,35 @@
     - aauth
     - delegation
     - agent-identity
+
+- date: 2026-11-20
+  track: agent-auth
+  kind: draft
+  subject: ietf
+  title_en: IETF agentproto WG publishes agentic AI use cases and requirements draft -00
+  title_ja: IETF agentproto WGがエージェントAIのユースケースと要件のドラフト-00を公開
+  summary_en: draft-ietf-agentproto-usecases-requirements-00 lists use cases for agent-to-agent and agent-to-tool communication and derives protocol requirements, including agent identity, authentication and delegation. It replaces an earlier individual draft and is intended to guide the WG's protocol work.
+  summary_ja: draft-ietf-agentproto-usecases-requirements-00は、エージェント間およびエージェント・ツール間通信のユースケースを整理し、エージェントのIDと認証、委任を含むプロトコル要件を導く。先行する個人ドラフトを置き換えるもので、WGのプロトコル策定の指針となる位置づけ。
+  source: https://datatracker.ietf.org/doc/draft-ietf-agentproto-usecases-requirements/
+  evidence: This document describes use cases for agentic AI communication
+  tags:
+    - ietf
+    - agentproto
+    - agent-identity
+    - delegation
+
+- date: 2026-12-03
+  track: agent-auth
+  kind: product
+  subject: github
+  title_en: GitHub Copilot server-to-server authentication reaches general availability
+  title_ja: GitHub Copilotのサーバー間認証が一般提供に
+  summary_en: Services and agents built with the Copilot SDK can use short-lived GitHub App installation tokens to act for an organization without a signed-in user's credentials. Usage is attributed and billed to the installing organization, and owners can cut off access by suspending or uninstalling the app.
+  summary_ja: Copilot SDKで作るサービスやエージェントは、サインイン中のユーザーの資格情報を使わず、短期間有効なGitHub Appインストールトークンで組織の代わりにリクエストできる。利用は導入先の組織に帰属して課金され、組織オーナーはアプリの停止またはアンインストールでアクセスを止められる。
+  source: https://blog.github.com/changelog/2026-12-03-github-copilot-server-to-server-authentication-is-now-generally-available/
+  evidence: use short-lived GitHub App installation tokens to make requests on behalf of an organization
+  tags:
+    - copilot
+    - github-app
+    - delegation
+    - tokens

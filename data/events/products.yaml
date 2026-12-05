@@ -1299,3 +1299,67 @@
     - copilot
     - pricing
     - multi-agent
+
+- date: 2026-12-03
+  track: products
+  kind: platform
+  subject: google
+  title_en: Gemini API Interactions API adds mid-conversation system instructions and tool changes in preview
+  title_ja: Gemini APIのInteractions APIがプレビューで会話途中のシステム指示とツール変更に対応
+  summary_en: A system_input step lets developers change system instructions or add and remove function tools at any turn without invalidating the prompt cache. Google says it carries the same authority as the top-level system instruction, and advises still authorizing every function call on the backend.
+  summary_ja: system_inputステップにより、プロンプトキャッシュを無効にせずに、任意のターンでシステム指示の変更や関数ツールの追加・削除ができる。Googleはトップレベルのシステム指示と同じ権限を持つとしており、関数呼び出しは引き続きバックエンドで認可するよう助言している。
+  source: https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-mid-conversation-updates/
+  evidence: Today, mid-conversation system instruction and tool changes are available in preview in the Gemini API through the Interactions API.
+  tags:
+    - gemini-api
+    - interactions-api
+    - prompt-caching
+    - tools
+
+- date: 2026-12-02
+  track: products
+  kind: agent
+  subject: openai
+  title_en: OpenAI makes dots available on ChatGPT Plus worldwide
+  title_ja: OpenAIがdotsをChatGPT Plusで世界展開
+  summary_en: OpenAI says dots, its proactive personal agents, are now on Plus, Pro, Business Standard and Business Premium plans globally, and on by default in ChatGPT Enterprise. The post adds ChatGPT Wallet checkout, which OpenAI says requires user approval of every purchase, and password-manager logins.
+  summary_ja: OpenAIによると、プロアクティブな個人向けエージェントdotsがPlus、Pro、Business Standard、Business Premiumで世界的に利用可能になり、ChatGPT Enterpriseでは既定で有効となる。あわせてChatGPT Walletによる決済と、パスワードマネージャー経由のログインが加わり、OpenAIは購入のたびにユーザーの承認が必要だとしている。
+  source: https://openai.com/index/bringing-dots-to-more-people-in-chatgpt
+  evidence: Dots are now available globally on Plus, Pro, Business Standard, and Business Premium plans
+  tags:
+    - dots
+    - chatgpt
+    - agents
+    - wallet
+
+- date: 2026-12-01
+  track: products
+  kind: platform
+  subject: openai
+  title_en: OpenAI and AWS add Bedrock Managed Agents for OpenAI in public preview
+  title_ja: OpenAIとAWSがBedrock Managed Agents for OpenAIをパブリックプレビューで提供
+  summary_en: Amazon Bedrock Managed Agents for OpenAI enters public preview, and eligible AWS customers get GPT-6 Cyber through Daybreak Red and GPT-6 Sol and Luna through Daybreak Blue. OpenAI also describes on-premises deployment through AWS AI Factories.
+  summary_ja: Amazon Bedrock Managed Agents for OpenAIがパブリックプレビューとなり、対象のAWS顧客はDaybreak Red経由でGPT-6 Cyber、Daybreak Blue経由でGPT-6 SolとLunaを利用できる。AWS AI Factories経由のオンプレミス提供にも言及している。
+  source: https://openai.com/index/openai-aws-reinvent-2026
+  evidence: Amazon Bedrock Managed Agents for OpenAI is available in public preview to help teams build agents
+  tags:
+    - aws
+    - bedrock
+    - agents
+    - daybreak
+
+- date: 2026-12-02
+  track: products
+  kind: agent
+  subject: openai
+  title_en: OpenAI ships enhanced Salesforce plugin in beta for ChatGPT and dots
+  title_ja: OpenAIがChatGPTとdots向けの強化版Salesforceプラグインをベータ提供
+  summary_en: The plugin adds Marketing Cloud and Revenue Cloud workflows and lets dots work with Salesforce data. Workspace admins control plugin access and write actions, Salesforce applies the connected account's permissions, and users approve record updates on screen.
+  summary_ja: プラグインはMarketing CloudとRevenue Cloudのワークフローを加え、dotsがSalesforceのデータを扱えるようにする。ワークスペース管理者がプラグインへのアクセスと書き込み操作を制御し、Salesforceは接続アカウントの権限を適用し、レコード更新は画面上でユーザーが承認する。
+  source: https://openai.com/index/expanding-our-salesforce-partnership
+  evidence: ChatGPT workspace admins control access to the plugin and whether write actions are enabled.
+  tags:
+    - salesforce
+    - plugins
+    - dots
+    - permissions
