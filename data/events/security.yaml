@@ -1313,3 +1313,58 @@
     - threat-intelligence
     - ai-agents
     - microsoft
+
+- date: 2026-12-05
+  track: security
+  kind: research
+  subject: openai
+  title_en: OpenAI and Anthropic say unreleased models found weaknesses in internet cryptography
+  title_ja: OpenAI と Anthropic が、未公開モデルの試験でインターネットの暗号に弱点を見つけたと共同声明
+  summary_en: The two labs say their researchers separately found weaknesses in the mathematics under some widely used cryptography while testing unreleased models, reported them to the US government, and are moving their own systems to post-quantum cryptography by the first half of 2027.
+  summary_ja: 両社によると、未公開モデルの試験中にそれぞれ、広く使われる暗号の数学的な弱点を見つけ、米政府に報告した。NIST の耐量子暗号には影響しないとし、自社システムの移行を 2027 年上半期に前倒しする。
+  context_en: The labs say the findings do not affect NIST's post-quantum standards, that they are not publishing methods or discovery timelines, and that they are tightening safeguards so their models do not help build attacks on widely used cryptography.
+  context_ja: 両社は、手法や発見の時期は公表せず、広く使われる暗号への攻撃作りにモデルが手を貸さないよう安全策を強めるとしている。
+  source: https://openai.com/index/joint-statement-recent-advances-cryptography
+  evidence: researchers at OpenAI and Anthropic separately found weaknesses in some of the cryptography that protects the internet
+  tags:
+    - openai
+    - anthropic
+    - cryptography
+    - post-quantum
+
+- date: 2026-12-08
+  track: security
+  kind: defense
+  subject: openai
+  title_en: OpenAI uses Codex to scope NemesIIS, a .NET flaw in Exchange and SharePoint
+  title_ja: OpenAI が Codex で .NET の脆弱性 NemesIIS の影響範囲を調査
+  summary_en: "OpenAI says it used Codex to analyse Exchange and SharePoint binaries after Searchlight Cyber found NemesIIS with Codex and Daybreak models: unauthenticated RCE on the Exchange server it tested, an account with edit rights needed on SharePoint."
+  summary_ja: Searchlight Cyber が Codex と Daybreak モデルで見つけた NemesIIS について、OpenAI は Codex で Exchange と SharePoint のバイナリを解析した。試した Exchange では認証なしの RCE、SharePoint では編集権限を持つアカウントが要ったという。
+  context_en: OpenAI and Searchlight Cyber reported it jointly to Microsoft and notified CISA; Microsoft's update says the flaw reaches beyond Exchange and SharePoint to other .NET Framework installs.
+  context_ja: OpenAI と Searchlight Cyber は Microsoft に共同で報告し、CISA にも通知した。Microsoft の更新情報では、影響は Exchange と SharePoint 以外の .NET Framework 環境にも及ぶ。
+  source: https://openai.com/index/vulnerability-response-with-ai
+  evidence: known as NemesIIS, involved a chain of logic flaws in software shared by Microsoft Exchange Server
+  tags:
+    - openai
+    - codex
+    - vulnerability-response
+    - dotnet
+
+- date: 2026-12-08
+  track: security
+  kind: research
+  subject: opencode-clickfix
+  title_en: Microsoft reports a ClickFix campaign that runs attacker prompts through OpenCode
+  title_ja: Microsoft が、攻撃者のプロンプトを OpenCode で実行させる ClickFix 攻撃を報告
+  summary_en: Microsoft Threat Intelligence says a fake CAPTCHA aimed at cryptocurrency users installs a malicious browser extension plus a PowerShell task runner that periodically feeds attacker-controlled instructions to OpenCode, a legitimate AI coding agent, on the victim's machine.
+  summary_ja: Microsoft によると、暗号資産の利用者を狙う偽 CAPTCHA が、悪性のブラウザ拡張と、正規の AI コーディングエージェント OpenCode に攻撃者の指示を定期的に渡す PowerShell のタスクランナーを仕込む。
+  context_en: Microsoft says removing the extension alone leaves persistence in place; the AI task runner and the scheduled task must also be deleted.
+  context_ja: Microsoft は、拡張を消すだけでは永続化が残り、AI タスクランナーとスケジュールタスクも削除する必要があるとしている。
+  source: https://www.microsoft.com/en-us/security/blog/2026/12/08/clickfix-campaign-targets-crypto-users-with-ai-coding-agent/
+  evidence: a ClickFix campaign targeting cryptocurrency users that installs a malicious browser extension and abuses OpenCode
+  tags:
+    - clickfix
+    - opencode
+    - coding-agents
+    - microsoft
+    - threat-intelligence
