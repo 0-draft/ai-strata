@@ -1135,3 +1135,21 @@
     - id-jag
     - ema
     - okta
+
+- date: 2026-12-07
+  track: agent-auth
+  kind: product
+  subject: cursor
+  title_en: Cursor runs shared cloud agents as team service accounts, acting as whoever steers them
+  title_ja: Cursor の共有クラウドエージェントがチームのサービスアカウントで動き、操作中の人として振る舞う
+  summary_en: Agents started from Slack, Teams, Linear, GitHub or Jira run under a team-owned service account, so personal secrets never reach the VM, and use the auth, attribution and billing of the teammate currently steering them.
+  summary_ja: Slack、Teams、Linear、GitHub、Jira から起動したエージェントはチーム所有のサービスアカウントで動き、個人の秘密情報は VM に載らない。認証、コミットの帰属、課金は、その時点で操作しているメンバーのものを使う。
+  context_en: Approval prompts go privately to the steering user, and a teammate can steer only with their own access to the repository. Personal secrets, files and skills no longer load in these agents.
+  context_ja: 承認の確認は操作中の本人にだけ届き、メンバーが操作できるのは自分でそのリポジトリにアクセスできる場合に限られる。こうしたエージェントでは個人の秘密情報、ファイル、スキルは読み込まれなくなった。
+  source: https://cursor.com/changelog/multiplayer-slack
+  evidence: agents run under team-owned service accounts and use each user's auth, attribution, and billing for the work
+  tags:
+    - cursor
+    - delegation
+    - service-accounts
+    - cloud-agents
