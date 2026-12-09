@@ -83,7 +83,7 @@ const canonical = new URL(href(lang, path), Astro.site ?? "https://0-draft.githu
         }
       </p>
       <p>
-        <a href="https://github.com/0-draft/ai-strata">GitHub</a>{" "}
+        <a href="https://github.com/0-draft/ai-timeline">GitHub</a>{" "}
         <span aria-hidden="true">/</span>{" "}
         <a href={href(lang, "about/")}>{t.nav.about}</a>{" "}
         <span aria-hidden="true">/</span>{" "}
@@ -114,7 +114,7 @@ const canonical = new URL(href(lang, path), Astro.site ?? "https://0-draft.githu
   .mark {
     display: block;
     color: var(--ink);
-    width: 11rem;
+    width: 14.25rem; /* the "AI timeline" wordmark at the cap height the old 11rem mark had */
   }
 
   .mark :global(svg) {

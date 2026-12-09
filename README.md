@@ -1,8 +1,8 @@
-# AI strata
+# AI timeline
 
 A dated record of AI products, how people use them, their security incidents, and how agents authenticate and get authorized. Each entry has a source and a phrase quoted from it. New entries are added every week.
 
-**Site: <https://0-draft.github.io/ai-strata/>** ([日本語](https://0-draft.github.io/ai-strata/ja/)). README: [日本語](README.ja.md)
+**Site: <https://0-draft.github.io/ai-timeline/>** ([日本語](https://0-draft.github.io/ai-timeline/ja/)). README: [日本語](README.ja.md)
 
 ## What the site shows
 
@@ -45,7 +45,7 @@ The weekly job needs a `CLAUDE_CODE_OAUTH_TOKEN` secret (`claude setup-token`) a
 npm ci
 npm run validate          # schema check of data/
 npm run build             # validate + static build into dist/
-npm run preview           # serve dist/ at /ai-strata/
+npm run preview           # serve dist/ at /ai-timeline/
 node scripts/verify.ts    # fetch every source and check its quote
 ```
 

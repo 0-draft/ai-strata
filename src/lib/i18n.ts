@@ -6,7 +6,7 @@ export const LANGS: Lang[] = ["en", "ja"];
 
 const BASE = import.meta.env.BASE_URL.replace(/\/$/, "");
 
-/** Site path for a page in a language: href("ja", "matrix/") -> /ai-strata/ja/matrix/ */
+/** Site path for a page in a language: href("ja", "matrix/") -> /ai-timeline/ja/matrix/ */
 export function href(lang: Lang, path = ""): string {
   const p = path.replace(/^\//, "");
   return `${BASE}/${lang === "ja" ? "ja/" : ""}${p}`;
@@ -79,7 +79,7 @@ export function fmtQuarter(q: string, lang: Lang): string {
 
 export const UI = {
   en: {
-    siteName: "AI strata",
+    siteName: "AI timeline",
     tagline: "AI products, how people use them, and how agents get their keys, recorded week by week since 2022.",
     nav: { column: "Column", matrix: "Client support", numbers: "Numbers", weeks: "Weekly", topics: "Topics", about: "Method" },
     otherLang: "日本語",
@@ -115,7 +115,7 @@ export const UI = {
     download: "Data (JSON)",
   },
   ja: {
-    siteName: "AI strata",
+    siteName: "AI timeline",
     tagline: "AI のプロダクト、使われ方、そしてエージェントがどう鍵を持つようになったか。2022 年から週ごとに記録しています。",
     nav: { column: "柱状図", matrix: "クライアント対応表", numbers: "数字", weeks: "週ごと", topics: "トピック", about: "方法" },
     otherLang: "English",

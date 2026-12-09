@@ -1,6 +1,6 @@
 # Sorting this week's candidates
 
-You are filling in the weekly entries for ai-strata, a record of how AI
+You are filling in the weekly entries for ai-timeline, a record of how AI
 products, their use, their security, and the way agents authenticate changed
 over time. Read `candidates.json` in the material directory. Each candidate is
 an item from a feed, with the text of its page in `page_text`.

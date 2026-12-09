@@ -1,8 +1,8 @@
-# AI strata
+# AI timeline
 
 AI のプロダクト、その使われ方、セキュリティ上の出来事、そしてエージェントの認証・認可がどう変わってきたかを、日付付きで記録するリポジトリ。どの項目にも出典と、出典から写した引用が付いている。毎週、新しい項目が足される。
 
-**サイト: <https://0-draft.github.io/ai-strata/ja/>** ([English](https://0-draft.github.io/ai-strata/))。README: [English](README.md)
+**サイト: <https://0-draft.github.io/ai-timeline/ja/>** ([English](https://0-draft.github.io/ai-timeline/))。README: [English](README.md)
 
 ## サイトで見られるもの
 
@@ -45,7 +45,7 @@ npm のパッケージと固定した actions は Dependabot が更新する。�
 npm ci
 npm run validate          # data/ のスキーマ確認
 npm run build             # validate のあと dist/ に静的ビルド
-npm run preview           # dist/ を /ai-strata/ で配信
+npm run preview           # dist/ を /ai-timeline/ で配信
 node scripts/verify.ts    # すべての出典を取りにいって引用を確認
 ```
 

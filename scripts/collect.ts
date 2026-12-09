@@ -54,7 +54,7 @@ async function read(src: Source): Promise<Item[]> {
   const base = { feed: src.id, track: src.track };
   let body = "";
   if (src.kind === "atom" || src.kind === "rss" || src.kind === "sitemap") {
-    const res = await fetch(src.url, { headers: { "user-agent": "ai-strata-bot/0.1 (+https://github.com/0-draft/ai-strata)" }, signal: AbortSignal.timeout(30000) });
+    const res = await fetch(src.url, { headers: { "user-agent": "ai-timeline-bot/0.1 (+https://github.com/0-draft/ai-timeline)" }, signal: AbortSignal.timeout(30000) });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     body = await res.text();
   }

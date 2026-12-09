@@ -4,7 +4,7 @@ import { strata } from "../../lib/data.ts";
 
 export const GET: APIRoute = () => {
   const events = strata().events;
-  return new Response(JSON.stringify({ license: "MIT, see LICENSE in github.com/0-draft/ai-strata", count: events.length, events }, null, 1), {
+  return new Response(JSON.stringify({ license: "MIT, see LICENSE in github.com/0-draft/ai-timeline", count: events.length, events }, null, 1), {
     headers: { "Content-Type": "application/json; charset=utf-8" },
   });
 };

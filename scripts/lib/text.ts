@@ -1,6 +1,6 @@
 // Page fetching and text normalisation shared by collect.ts and verify.ts.
 
-const UA = "ai-strata-bot/0.1 (+https://github.com/0-draft/ai-strata)";
+const UA = "ai-timeline-bot/0.1 (+https://github.com/0-draft/ai-timeline)";
 
 const ENTITIES: Record<string, string> = {
   amp: "&",

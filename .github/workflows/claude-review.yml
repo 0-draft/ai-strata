@@ -83,7 +83,7 @@ jobs:
             REPO: ${{ github.repository }}
             PR: ${{ env.PR }}
 
-            This repository (0-draft/ai-strata) is a dated record of AI products,
+            This repository (0-draft/ai-timeline) is a dated record of AI products,
             their use, their security, and agent authentication and authorization.
             Every entry carries a source URL and a phrase quoted from that page.
 
